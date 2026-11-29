@@ -185,6 +185,7 @@ window.TALK_FACES_V1={
 "ART_V2/full_body/enomoto_sara.png":[0.511,0.094,0.13],
 "ART_V2/full_body/mishima_yuuka.png":[0.483,0.096,0.13],
 "ART_V2/full_body/takamine_sayaka.png":[0.473,0.108,0.13],
+"ART_V2/full_body/takamine_sayaka.webp":[0.473,0.108,0.13],
 "ART_V2/full_body/shiratori_kanade.png":[0.505,0.108,0.13],
 "ART_V2/full_body/yaku_homura.png":[0.432,0.104,0.13],
 "ART_V2/full_body/saeki_tomoka.png":[0.482,0.08,0.13],
