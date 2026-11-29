@@ -1,6 +1,6 @@
 // 気づき6番・22番: 経験値システム＋周回ダンジョン
 // - クエストクリアで、編成していた4人全員に経験値が入る。
-// - 経験値が「今のレベル×10」たまると自動でレベルアップし、余りは持ち越す（上限Lv30）。
+// - 経験値が「今のレベル×10」たまると自動でレベルアップし、余りは持ち越す（上限は限界突破で上昇）。
 // - 育成コインで上げる従来の育成はそのまま残る。
 // - ダンジョン本体は game.js の DUNGEON_QUESTS_V1。報酬の上乗せと入口はここで担う。
 // 項目57・58: 経験値ダンジョンは1日5回まで無料、超過分は入場アイテム「ムキムキー」1個で入れる。
@@ -39,10 +39,10 @@
       var id=ids[k]; if(!id||seen[id])continue; seen[id]=1;
       var d=null; try{d=data(id);}catch(_){d=null;}
       if(!d)continue;
-      if(d.lv>=30){d.exp=0;continue;}
+      if(d.lv>=levelCapFor(d)){d.exp=0;continue;}
       var exp=(Number(d.exp)||0)+xp, lv=d.lv, before=lv;
-      while(lv<30&&exp>=lv*10){exp-=lv*10;lv++;}
-      d.lv=lv; d.exp=lv>=30?0:exp;
+      while(lv<levelCapFor(d)&&exp>=lv*10){exp-=lv*10;lv++;}
+      d.lv=lv; d.exp=lv>=levelCapFor(d)?0:exp;
       if(lv>before){
         var nm=id;
         try{var u=unit(id); if(u&&u.person&&PEOPLE[u.person])nm=PEOPLE[u.person].name;}catch(_){}
@@ -168,7 +168,7 @@
   function xpRowHtml(id){
     var d=null; try{d=data(id);}catch(_){d=null;}
     if(!d)return '';
-    if(d.lv>=30){
+    if(d.lv>=levelCapFor(d)){
       return '<div class="train-xp-row" style="margin-top:8px;font-size:13px">経験値 <b>MAX</b> <span>（レベル上限に到達）</span></div>';
     }
     var need=d.lv*10, exp=Number(d.exp)||0, pct=Math.max(0,Math.min(100,Math.round(exp/need*100)));
