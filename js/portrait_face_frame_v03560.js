@@ -11,18 +11,31 @@
   {sel:'.roster-vnew-portrait img',faceH:0.5,faceY:0.34},
   {sel:'.train-unit-art img',faceH:0.5,faceY:0.34},
   {sel:'.train-hero img',faceH:0.45,faceY:0.32},
-  {sel:'.pullcard img',faceH:0.5,faceY:0.34,wrap:true}
+  {sel:'.pullcard img',faceH:0.5,faceY:0.34,wrap:true,fallback:true},
+  {sel:'.gacha-v030-unit-item img',faceH:0.5,faceY:0.5,wrap:true,fallback:true,square:true}
  ];
  function face(src){
   var map=window.PORTRAIT_FACES_V03560;if(!map||!src)return null;
   var key=src.split('?')[0].replace(/^\.?\//,'').replace(/^assets\//,'');
   return map[key]||null;
  }
+ function fallbackFace(src,nw,nh,scene){
+  // 顔データが無い絵の受け皿（募集結果・一覧の小さい枠だけ）。縦長の絵に限り、種類ごとの標準値で顔を合わせる
+  // シーン絵（unit-scene-art）は全体表示が前提なので対象外
+  if(!src||!nw||!nh||nh<=nw||scene)return null;
+  if(src.indexOf('/upper_body/')>=0)return [0.5,0.21,0.11];
+  if(src.indexOf('/full_body')>=0||src.indexOf('_full_body')>=0)return [0.5,0.13,0.115];
+  return [0.5,0.115,0.11];
+ }
  function place(img,t){
-  var f=face(img.getAttribute('src'));
+  var src=img.getAttribute('src');
+  var f=face(src);
   var box=img.parentElement;
-  if(!f||!box){img.classList.remove('pf-frame');return;}
-  var nw=img.naturalWidth,nh=img.naturalHeight,bw=box.clientWidth,bh=box.clientHeight;
+  if(!box){img.classList.remove('pf-frame');return;}
+  var nw=img.naturalWidth,nh=img.naturalHeight;
+  if(!f&&t.fallback)f=fallbackFace(src,nw,nh,img.classList.contains('unit-scene-art'));
+  if(!f){img.classList.remove('pf-frame');return;}
+  var bw=box.clientWidth,bh=box.clientHeight;
   if(!nw||!nh||!bw||!bh)return;
   // 顔の高さを目標に合わせる倍率。ただし枠を埋めきれない縮小はしない
   var s=t.faceH*bh/(f[2]*nh);
@@ -48,18 +61,20 @@
  function wrap(img){
   // 画像と文字が同じ枠に入っている場所は、画像だけを元の大きさの箱に入れてから合わせる
   if(img.parentElement&&img.parentElement.classList.contains('pf-wrap'))return;
-  var cs=getComputedStyle(img),w=img.getBoundingClientRect().width,h=img.getBoundingClientRect().height;
+  var cs=getComputedStyle(img),w=img.getBoundingClientRect().width,h=img.__pfDesignH||img.getBoundingClientRect().height;
   if(!w||!h)return false;
+  var sq=img.__pfT&&img.__pfT.square;if(sq)w=h;
   var box=document.createElement('span');box.className='pf-wrap';
-  box.style.cssText='display:block;width:'+w.toFixed(1)+'px;max-width:100%;height:'+h.toFixed(1)+'px;margin:'+cs.margin+';border-radius:'+cs.borderRadius;
+  box.style.cssText='display:block;width:'+w.toFixed(1)+'px;max-width:100%;height:'+h.toFixed(1)+'px;margin:'+cs.margin+';border-radius:'+cs.borderRadius+(sq?';flex:none':'');
   img.parentNode.insertBefore(box,img);box.appendChild(img);
   return true;
  }
  function bind(img,t){
   if(img.__pfT===t&&img.__pfSrc===img.getAttribute('src'))return;
+  if(t.wrap&&!img.__pfDesignH){var dh0=parseFloat(getComputedStyle(img).height);if(dh0>0)img.__pfDesignH=dh0;}
   if(t.wrap&&!(img.parentElement&&img.parentElement.classList.contains('pf-wrap'))){
    if(!(img.complete&&img.naturalWidth)){img.addEventListener('load',function(){bind(img,t);},{once:true});return;}
-   if(wrap(img)===false)return;
+   img.__pfT=t;if(wrap(img)===false){img.__pfT=null;return;}
   }
   img.__pfT=t;img.__pfSrc=img.getAttribute('src');
   var go=function(){place(img,t);};
