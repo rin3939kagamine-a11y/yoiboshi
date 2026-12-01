@@ -30,3 +30,17 @@ const NEW_UNIT_ARTWORK_SSRUR_BATCH1=Object.freeze({
   "kaede_sky": {"scene": "assets/UNIT_ART/kaede_sky.webp?v=20261201-ssrur-batch1"},
   "kaede_star": {"scene": "assets/UNIT_ART/kaede_star.webp?v=20261201-ssrur-batch1"},
 });
+
+/* 2026-12-01: per-costume face icons for these units (unitIcon falls back to the person's icon when absent). */
+if (typeof ART_V2 !== "undefined") {
+  ART_V2.unit_icons = Object.assign(ART_V2.unit_icons || {}, {
+    "kaname_sky": "assets/ART_V2/unit_icons/kaname_sky.webp?v=20261201-unit-icons",
+    "kaname_star": "assets/ART_V2/unit_icons/kaname_star.webp?v=20261201-unit-icons",
+    "erika_sky": "assets/ART_V2/unit_icons/erika_sky.webp?v=20261201-unit-icons",
+    "erika_star": "assets/ART_V2/unit_icons/erika_star.webp?v=20261201-unit-icons",
+    "tsubaki_sky": "assets/ART_V2/unit_icons/tsubaki_sky.webp?v=20261201-unit-icons",
+    "tsubaki_star": "assets/ART_V2/unit_icons/tsubaki_star.webp?v=20261201-unit-icons",
+    "kaede_sky": "assets/ART_V2/unit_icons/kaede_sky.webp?v=20261201-unit-icons",
+    "kaede_star": "assets/ART_V2/unit_icons/kaede_star.webp?v=20261201-unit-icons"
+  });
+}
