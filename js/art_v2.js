@@ -258,6 +258,7 @@ const ART_V2=Object.freeze({
     "takizawa_eri": "assets/ART_V2/face_icons/takizawa_eri.webp",
     "takagi_amu": "assets/ART_V2/face_icons/takagi_amu.webp"
   },
+  "unit_icons": {},
   "reference": {
     "sena": "assets/ART_V2/reference/sena.webp",
     "mizuki": "assets/ART_V2/reference/mizuki.webp",
@@ -348,6 +349,7 @@ function characterPortrait(personId){return ART_V2.upper_body[personId]||charact
 // Ver.0.55.0.0: 顔アイコンを作り直したR（新ヒロインは立ち絵）から顔中心の正方形で切り直した。古い画像が残らないよう版を付ける
 const FACE_ICON_VERSION='0.55.2.1';
 function characterIcon(personId){const p=ART_V2.face_icons[personId];if(!p)return characterArt(personId);const base=p.split('?')[0];return base+'?v='+FACE_ICON_VERSION;}
+function unitIcon(u){if(!u)return '';const p=(ART_V2.unit_icons||{})[u.id];if(p)return p;return characterIcon(u.person);}
 // Keep the helper for older integrations, but the optional dynamic pose UI is retired.
 function hasDrivePose(personId){return false;}
 function expressionArt(personId,face='normal'){
