@@ -73,4 +73,7 @@ grid.addEventListener('click', e => {
   ov.style.display = 'flex';
 });
 ov.addEventListener('click', () => { const v = document.getElementById('ovvid'); v.pause(); v.removeAttribute('src'); v.load(); ov.style.display = 'none'; });
+const ovv = document.getElementById('ovvid');
+ovv.addEventListener('click', e => e.stopPropagation());
+ovv.addEventListener('ended', () => { ovv.currentTime = 0; ovv.play().catch(()=>{}); });
 </script></body></html>
