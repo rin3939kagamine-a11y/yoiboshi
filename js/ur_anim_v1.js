@@ -1,0 +1,4 @@
+// UR動画レジストリ
+// 動画ファイルは assets/UR_ANIM/<unitId>.webm
+const UR_ANIM_IDS = ["ageha_star", "akane_star", "anzu_star", "aoi_star", "arisa_star", "ayane_star", "chinatsu_star", "erika_star", "hiyori_star", "jun_star", "kaede_star", "kaname_star", "kei_star", "kohaku_star", "koharu_star", "koyori_star", "lilith_star", "lira_star", "marin_star", "milku_star", "mio_star", "momoka_star", "noel_star", "nonoka_star", "rara_star", "reina_star", "riko_star", "ruru_star", "ryo_star", "shino_star", "shio_star", "tsubaki_star", "yume_star"];
+(function(){var st=document.createElement('style');st.textContent='.v675-portrait-stage video.v675-portrait{width:100%;height:100%;object-fit:cover;object-position:50% 8%}.recruit-stagecard video{width:100%;height:min(37vh,265px);object-fit:cover;object-position:center 18%;display:block}';document.head.appendChild(st);})();
