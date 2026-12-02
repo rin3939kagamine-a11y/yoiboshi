@@ -1,4 +1,5 @@
 // UR動画レジストリ
 // 動画ファイルは assets/UR_ANIM/<unitId>.webm
-const UR_ANIM_IDS = ["ageha_star", "akane_star", "anzu_star", "aoi_star", "chinatsu_star", "cocoa_star", "ena_star", "erika_star", "fumika_star", "hiyori_star", "jun_star", "kaede_star", "kaname_star", "kei_star", "kirari_star", "kohaku_star", "koharu_star", "koyori_star", "kyoko_star", "lilith_star", "lira_star", "luna_star", "mai_star", "makoto_star", "marin_star", "milku_star", "mio_star", "momoka_star", "noel_star", "nonoka_star", "rara_star", "reina_star", "riko_star", "ruru_star", "ryo_star", "shino_star", "shio_star", "shizuku_star", "suiran_star", "tsubaki_star", "yui_star", "yume_star"];
+// 2026-12-02 ユーザー判断で一旦停止：動画は元絵と見た目が変わってしまうため全て外した。ファイルは残置し、再開時はここへIDを戻す。
+const UR_ANIM_IDS = [];
 (function(){var st=document.createElement('style');st.textContent='.v675-portrait-stage video.v675-portrait{width:100%;height:100%;object-fit:cover;object-position:50% 8%}.recruit-stagecard video{width:100%;height:min(37vh,265px);object-fit:cover;object-position:center 18%;display:block}';document.head.appendChild(st);})();
