@@ -19,7 +19,8 @@
                    'tanabe_hinata','yano_sana','kuroda_yuki','futaba_hiiro','futaba_shiroha','hasebe_kairi','hayashi_meirei','ishikawa_an','miyoshi_amane','oikawa_shion','ogawa_haruhi','shirai_tsubasa','tomita_natsuki','yasuhara_ito','yanagida_kotone','ninomiya_sayo','suzuhara_hinano','enomoto_sara','mishima_yuuka',  // 新規21人
                    'saki','yuzu','reiko','chiyo','sena','mizuki','meru','kagari','nazuna','anzu','natsume','hotaru','minori','ichika','saeko','juri','takizawa_eri','takagi_amu',
                    'kaname_sky','kaname_star','erika_sky','erika_star','tsubaki_sky','tsubaki_star','kaede_sky','kaede_star',
-                   'ruru_sky','ruru_star','kei_sky','kei_star','rara_sky','rara_star','ryo_sky','ryo_star']; // SSR/UR衣装ちび（2026-12-01追加） // えり・あむ（2026-11-27追加） // クラブ組・追加ヒロイン
+                   'ruru_sky','ruru_star','kei_sky','kei_star','rara_sky','rara_star','ryo_sky','ryo_star',
+                   'momoka_sky','momoka_star','milku_sky','milku_star','akane_sky','akane_star','aoi_sky','aoi_star','reina_sky','reina_star','chinatsu_sky','chinatsu_star']; // SSR/UR衣装ちび（2026-12-01追加） // えり・あむ（2026-11-27追加） // クラブ組・追加ヒロイン
   // ユニットIDで呼ばれても、キャラIDの画像を使う
   var ALIASES = { hiyori:'hiyori', koyori:'koyori', kirari:'kirari', maron:'maron',
                   suiran:'suiran', cocoa:'cocoa', ageha:'ageha', lilith:'lilith',
