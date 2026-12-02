@@ -4318,7 +4318,7 @@ function unitDetail(){
  return `${heading('CHARACTER ARCHIVE / PROFILE','キャラクター詳細','立ち絵・能力の確認と育成ができます。')}<nav class="v0241-detail-nav" aria-label="キャラ画面内の案内"><button type="button" class="btn outline" onclick="change('roster')">‹ キャラ一覧へ</button><a class="v0241-shortcut" href="#v0241-skills">スキルへ ↓</a></nav>
  <section class="v675-profile" aria-label="${esc(p.name)}のキャラクター詳細">
   <div class="v675-portrait-stage ${unitHasScene(u)?'unit-full-illustration':''} ${NEW_VISUAL_LABELS[u.person]?'new-candidate-portrait':''}">
-   <img src="${unitArt(u,'scene')}" alt="${esc(p.name)}のキャラクター画像" class="v675-portrait ${unitHasScene(u)?'unit-scene-art':''} ${u.person==='chinatsu'?'portrait-top':''}">
+   ${urDetailMedia(u)}
    <span class="v675-portrait-label">YOIBOSHI · CHARACTER FILE</span>
    <span class="v675-portrait-role">${ROLES[u.role].name}${temp?'（仮）':''}</span>
   </div>
@@ -4461,6 +4461,9 @@ persist();render();openRecruitReveal(drawResults.slice());}
 // Transient UI only: no write to save data here; pull() already commits its full result.
 let recruitPresentation=null;
 function rarityColor(r){return ({R:'#83a2b2',SR:'#619dd8',SSR:'#a274d4',UR:'#d8a953'})[r]||'#83a2b2'}
+function urAnimSrc(u){return (u&&typeof UR_ANIM_IDS!=='undefined'&&UR_ANIM_IDS.indexOf(u.id)>=0)?'assets/UR_ANIM/'+u.id+'.webm':null}
+function urRevealMedia(u){const s=urAnimSrc(u),art=unitArt(u,'scene');return s?'<video src="'+s+'" poster="'+art+'" autoplay muted loop playsinline></video>':'<img src="'+art+'" alt="'+esc(person(u).name)+'のイラスト">'}
+function urDetailMedia(u){const s=urAnimSrc(u),art=unitArt(u,'scene'),cls='v675-portrait '+(unitHasScene(u)?'unit-scene-art':'')+' '+(u.person==='chinatsu'?'portrait-top':'');return s?'<video src="'+s+'" poster="'+art+'" class="'+cls+'" autoplay muted loop playsinline></video>':'<img src="'+art+'" alt="'+esc(person(u).name)+'のキャラクター画像" class="'+cls+'">'}
 function openRecruitReveal(results){
  if(!Array.isArray(results)||!results.length)return;
  recruitPresentation={results,index:-1,done:false};
@@ -4468,7 +4471,7 @@ function openRecruitReveal(results){
  document.body.appendChild(root);root.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();skipRecruitReveal()}});
  root.tabIndex=-1;renderRecruitReveal();root.focus();
 }
-function recruitCardMarkup(result){const u=unit(result.id),p=person(u);return `<article class="recruit-stagecard v024-stagecard ${unitHasScene(u)?'unit-full-illustration':''}"><div class="v024-reveal-flare" aria-hidden="true"></div><img src="${unitArt(u,'scene')}" alt="${esc(p.name)}のイラスト"><div class="detail"><span class="recruit-rarity">${u.rarity}</span><b>${esc(p.name)}</b><small>${esc(u.title)} ｜ ${result.isCopy?'重複（限界突破素材）':'新しい仲間'}</small><p class="v016-recruit-effects">${esc(u.s[0])}：${esc(skillDescription(u,0,skillRank(u.id)))}<br>${esc(u.s[1])}：${esc(skillDescription(u,1,skillRank(u.id)))}<br>特性：${esc(passiveDescription(u))}</p></div></article>`}
+function recruitCardMarkup(result){const u=unit(result.id),p=person(u);return `<article class="recruit-stagecard v024-stagecard ${unitHasScene(u)?'unit-full-illustration':''}"><div class="v024-reveal-flare" aria-hidden="true"></div>${urRevealMedia(u)}<div class="detail"><span class="recruit-rarity">${u.rarity}</span><b>${esc(p.name)}</b><small>${esc(u.title)} ｜ ${result.isCopy?'重複（限界突破素材）':'新しい仲間'}</small><p class="v016-recruit-effects">${esc(u.s[0])}：${esc(skillDescription(u,0,skillRank(u.id)))}<br>${esc(u.s[1])}：${esc(skillDescription(u,1,skillRank(u.id)))}<br>特性：${esc(passiveDescription(u))}</p></div></article>`}
 function recruitSummaryMarkup(results){return `<div class="recruit-all-grid" aria-label="${results.length}件の募集結果">${results.map(r=>{const u=unit(r.id);return `<div class="recruit-mini-card" style="--mini-color:${rarityColor(u.rarity)}"><img src="${unitCardArt(u)}" class="${unitHasScene(u)?'unit-card-scene':''}" alt="${esc(person(u).name)}"><b>${u.rarity} ${esc(person(u).name)}</b><small>${r.isCopy?'重複':'新加入'}</small></div>`}).join('')}</div>`}
 function renderRecruitReveal(){const state=recruitPresentation,root=$('recruit-reveal');if(!root||!state)return;const index=state.index,all=index>=state.results.length, r=!all&&index>=0?state.results[index]:null,rar=r?unit(r.id).rarity:'';root.dataset.rarity=rar;const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  root.innerHTML=`<div class="recruit-box v024-recruit-box"><div class="v024-summon-circles" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="caption">✦ YOIBOSHI CONTRACT · STELLAR RECRUIT ✦</div><h2>${all?'募集結果一覧':index<0?'星灯の契約':'新たな出会い'}</h2>${all?recruitSummaryMarkup(state.results):index<0?`<div class="recruit-spark v024-recruit-spark" aria-hidden="true"><span class="v024-spark-orbit">✦</span>✧</div><p>星灯の輝きが、あなたと仲間を結びます。</p>`:recruitCardMarkup(r)}<p class="recruit-progress" aria-live="polite">${all?`${state.results.length}件の結果を確認できます`:index<0?`募集 ${state.results.length}回・演出を省略できます`:`${index+1} / ${state.results.length}`}</p><div class="recruit-reveal-actions">${all?`<button type="button" onclick="closeRecruitReveal()">結果を閉じる</button>`:`<button type="button" onclick="nextRecruitReveal()">${index<0?'結果を見る':index===state.results.length-1?'一覧を見る':'次の仲間へ'}</button><button type="button" class="secondary" onclick="skipRecruitReveal()">演出を省略</button>`}</div></div>`;
