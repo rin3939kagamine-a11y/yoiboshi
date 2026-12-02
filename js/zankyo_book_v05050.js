@@ -4,6 +4,7 @@
  * 1) 通常の残響（ボス・エリート以外）の戦闘での名前を、割り当てられた絵の図鑑名にする。
  * 2) 戦闘で出会った残響を S.zankyoBook に記録する（初めて出会った場所・回数）。
  * 3) 「記録・設定」から開く図鑑画面（zankyoBook）。
+ * Ver.1.09.0.0: 幕間「面祭りの夜」の「お面の残響」5体を追加（ボス戦で出会うと登録）。
  * ダメージ計算・行動順・報酬は変えない。セーブには S.zankyoBook を追加するだけ。
  */
 const ZANKYO_BOOK=Object.freeze([
@@ -43,7 +44,13 @@ const ZANKYO_BOOK=Object.freeze([
  {id:'part2-014',name:'言いそびれた言葉',en:'Iisobireta Kotoba',text:'言おうとして、言えなかった言葉のかけら。文字にならないまま、くるくると回り続けている。'},
  {id:'part2-015',name:'重なった嘘の群れ',en:'Kasanatta Uso no Mure',text:'その場しのぎの小さな嘘。一枚ずつは軽いのに、重なるほど目が増えていく。'},
  {id:'part2-016',name:'飲み込まれた叫び',en:'Nomikomareta Sakebi',text:'誰にも聞こえないように飲み込んだ叫び。渦の奥で、届かなかった声がまだ反響している。'},
- {id:'part2-017',name:'すれ違ったふたり',en:'Surechigatta Futari',text:'同じ場所にいたのに、すれ違ったまま離れたふたり。こぼした涙の色が、片方ずつ違う。'}
+ {id:'part2-017',name:'すれ違ったふたり',en:'Surechigatta Futari',text:'同じ場所にいたのに、すれ違ったまま離れたふたり。こぼした涙の色が、片方ずつ違う。'},
+ // お面の残響（Ver.1.09.0.0・幕間「面祭りの夜」のボス。戦ったときに登録）
+ {id:'omen-kitsune',name:'狐の残響',en:'Fox Mask Echo',text:'縁日のお面屋で売られていた、子どもの顔の大きさの狐面。自分を買ってくれた女の子に、もう一度かぶってほしくて夜道を歩いた。人を化かして道に迷わせ、こわい人の口まねもするが、すぐに素が出る。',omen:true},
+ {id:'omen-okame',name:'おかめの残響',en:'Okame Mask Echo',text:'福を呼ぶお多福の面。「わらって」と言われ続け、人のために笑い続けた誰かの想いがしみこんでいる。まわりの顔を笑顔のまま固めてしまうが、本当は、泣き方を忘れてしまっただけ。',omen:true},
+ {id:'omen-kumadori',name:'隈取の残響',en:'Kumadori Mask Echo',text:'歌舞伎の荒事の隈取。一度も主役を張れなかった役者の「幕まで演じたい」が、赤い隈を燃やしている。通りすがりの人に役を与え、芝居を最後まで演じさせようとする。',omen:true},
+ {id:'omen-agyo',name:'阿形の残響',en:'Agyo Mask Echo',text:'口を開けた狛犬の面。二つでひとつのはずの「吽形」がいないまま、八年間、相方を呼んで吠え続けた。吐く息しか持たないので、ひとりでは静まることができない。吽形の行方は、まだわからない。',omen:true},
+ {id:'omen-hannya',name:'般若の残響',en:'Hannya Mask Echo',text:'能の般若面。置いていかれた悲しみが、長い年月のうちに鬼の怒りの形になった。いちばん有名な演目「葵上」にちなんで、葵の名前に引き寄せられた。角の下には、迎えを待つ泣き顔が隠れている。',omen:true}
 ]);
 const ZANKYO_BY_ID=Object.freeze(Object.fromEntries(ZANKYO_BOOK.map(z=>[z.id,z])));
 let zankyoSelected='';
@@ -75,6 +82,9 @@ let zankyoSelected='';
     e.zankyoId=art.catalogueId;
     if(record(art.catalogueId,q))fresh=true;
    });
+   // お面の残響：幕間のボス戦で出会ったら登録する
+   const omen=({q907:'omen-kitsune',q911:'omen-okame',q915:'omen-kumadori',q919:'omen-agyo',q923:'omen-hannya'})[q&&q.id];
+   if(omen&&ZANKYO_BY_ID[omen]&&(list||[]).some(function(e){return e&&e.kind==='boss';})){if(record(omen,q))fresh=true;}
   }catch(error){console.error('[宵星 残響図鑑]',error);}
   return list;
  };
@@ -92,5 +102,6 @@ function zankyoBookPage(){
  <div class="v680-jumpbar"><button class="btn" onclick="change('records')">記録・設定へ戻る</button><span class="chip">登録 ${seen.length} / ${ZANKYO_BOOK.length}体</span></div>
  ${sel?`<section class="zk-detail card"><div class="zk-detail-art"><img src="${src(sel.id)}" alt="${esc(sel.name)}"></div><div class="zk-detail-copy"><small>${esc(sel.en)}</small><h2>${esc(sel.name)}</h2><p>${esc(sel.text)}</p><dl><div><dt>出会った回数</dt><dd>${Number(rec.count)||1}回</dd></div><div><dt>初めて出会った場所</dt><dd>${esc(rec.first||'不明')}</dd></div></dl></div></section>`:`<section class="zk-detail zk-empty card"><p>まだ登録された残響はいません。依頼の戦闘で残響と出会うと、ここに記録されます。</p></section>`}
  ${section('大きな残響',ZANKYO_BOOK.slice(0,17))}
- ${section('小さな残響',ZANKYO_BOOK.slice(17))}`;
+ ${section('小さな残響',ZANKYO_BOOK.filter(z=>!z.omen).slice(17))}
+ ${section('お面の残響',ZANKYO_BOOK.filter(z=>z.omen))}`;
 }
