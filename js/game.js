@@ -1531,7 +1531,17 @@ const TITLE_VISUALS=Object.freeze([
 let titleVisualPick=null;
 function titleVisual(){if(!titleVisualPick)titleVisualPick=TITLE_VISUALS[Math.floor(Math.random()*TITLE_VISUALS.length)];return titleVisualPick;}
 function titleVersionText(){const m=String(document.title||'').match(/Ver\.[0-9.]+/);return m?m[0]:'';}
+
+// 起動時の注意画面（フィクション表記・音量注意）。タイトルの前に一度だけ出す。
+let bootNoticeDone=false;
+let bootNoticeTimer=null;
+function dismissBootNotice(){if(bootNoticeTimer){clearTimeout(bootNoticeTimer);bootNoticeTimer=null;}bootNoticeDone=true;render();}
+function bootNoticePage(){
+ if(!bootNoticeTimer){bootNoticeTimer=setTimeout(()=>{bootNoticeTimer=null;dismissBootNotice();},4000);}
+ return `<main class="boot-notice" onclick="dismissBootNotice()" role="button" aria-label="注意事項" style="position:fixed;inset:0;background:#ffffff;color:#17507e;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:60;"><div style="text-align:center;padding:24px;max-width:640px;"><p style="font-size:clamp(17px,2.6vw,24px);line-height:2.1;margin:0 0 3.2em;">この作品はフィクションです。<br>実在の人物、団体、事件などには関係ありません。<br>登場人物は全て18歳以上です。</p><p style="font-size:clamp(17px,2.6vw,24px);line-height:2.1;margin:0;">このゲームでは音声が再生されます。<br>音量にはご注意ください。</p></div></main>`;
+}
 function titlePage(){
+ if(!bootNoticeDone)return bootNoticePage();
  const hasSave=!!S.gameStarted&&SaveStore.read()!==null;
  const tv=titleVisual();
  const options=titleConfirm?`<div class="title-confirm" role="alertdialog" aria-label="はじめからの確認"><strong>今のデータは消えます</strong><p>現在のセーブが上書きされます。本当にはじめから遊びますか？</p><div><button type="button" onclick="cancelNewGame()">やめる</button><button type="button" class="danger" onclick="startNewGame()">削除してはじめる</button></div></div>`:'';
