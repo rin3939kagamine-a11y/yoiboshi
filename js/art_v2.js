@@ -138,7 +138,7 @@ const ART_V2=Object.freeze({
     "nazuna": "assets/ART_V2/face_icons/nazuna.webp",
     "koharu": "assets/ART_V2/face_icons/koharu.webp",
     "lilith": "assets/ART_V2/face_icons/lilith.webp",
-    "shio": "assets/ART_V2/face_icons/shio.webp",
+    "shio": "assets/ART_V2/face_icons/shio.webp?v=20261203",
     "kaname": "assets/ART_V2/face_icons/kaname.webp",
     "koyori": "assets/ART_V2/face_icons/koyori.webp",
     "marin": "assets/ART_V2/face_icons/marin.webp",
