@@ -2542,7 +2542,18 @@ function hero74EncounterScript(id,save){
  if(id==='hero74_backlog'){
   const pending=hero74PendingQuestIds(save);
   if(!pending.length)return null;
-  return {title:'街で出会った人',place:'宵星市・出会いの記録',requires:[],lines:pending.flatMap(qid=>[{who:'narrator',text:'―― '+HERO74_ENCOUNTERS[qid].place+'での出会い。'},...HERO74_ENCOUNTERS[qid].lines])};
+  return {title:'街で出会った人',place:'宵星市・出会いの記録',requires:[],lines:pending.flatMap(qid=>{
+   // v1.09.1.13: 出会いごとに、その場所の背景を各行へ付ける（まとめ読みでも背景が出るように）。
+   let bg='';
+   try{
+    if(typeof resolveStoryBackground==='function'&&typeof STORY_BG_FILES!=='undefined'){
+     const path=resolveStoryBackground('hero74_'+qid,-1);
+     if(path)for(const k in STORY_BG_FILES)if(STORY_BG_FILES[k]===path){bg=k;break;}
+    }
+   }catch(_){}
+   const lines=[{who:'narrator',text:'―― '+HERO74_ENCOUNTERS[qid].place+'での出会い。'},...HERO74_ENCOUNTERS[qid].lines];
+   return bg?lines.map(l=>({...l,bg})):lines;
+  })};
  }
  const qid=id.startsWith('hero74_')?id.slice('hero74_'.length):'';
  return HERO74_ENCOUNTERS[qid]||null;
