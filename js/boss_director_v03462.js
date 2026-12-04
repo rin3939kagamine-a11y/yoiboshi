@@ -200,7 +200,7 @@
    ult:{name:'名前の火',warn:'イブキの胸から、何千もの名前をのせた白い火が、夜市いっぱいに広がる……！',mul:1.9},
    retort:[['akane','「呼んだよ！　イブキさん！」'],['aoi','「灯台の光と、私たちの星灯で、白い火を弱めます！」'],['noel','「……どうして、涙が止まらないの」'],['you','「イブキさんの白い火を、止める！」']],
    defeat:'「……あれ。あたし、まだ、いる」'},
-  q521:{id:'haruka',name:'燃えるハルカ',title:'最後の一針',art:'assets/enemies/boss_stand/haruka.webp',hp:3.0,
+  q521:{id:'haruka',name:'燃えるハルカ',title:'最後の一針',art:'assets/enemies/boss_stand/haruka_smolder.webp',hp:3.0,
    intro:'「……どいて。……ちがう、どかないで。止めて」',
    hp75:'「針……針は、どこ。まだ、結んでないの」',
    hp50:'「あつい……でも、手は、ちゃんと覚えてる」',
