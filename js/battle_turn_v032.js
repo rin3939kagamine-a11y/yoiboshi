@@ -115,10 +115,10 @@ function tbStrike(i,e,base,pierce=false){
 }
 function tbHeal(i,j,base){const b=battle,a=b.allies[i],target=b.allies[j];if(!target||target.hp<=0)return 0;
  const factor=a.effects.heal>0?1+TB_BALANCE.attackBuff:1;
- const amount=Math.round(base*TB_BALANCE.healEffect*factor*passiveHealMultiplier(a,target));const gain=Math.max(0,Math.min(target.max-target.hp,amount));target.hp+=gain;bstatAdd(a,'healed',gain);logBattle(`${person(unit(target.id)).name} HP +${gain}`);return gain;
+ const amount=Math.round(base*20*TB_BALANCE.healEffect*factor*passiveHealMultiplier(a,target));const gain=Math.max(0,Math.min(target.max-target.hp,amount));target.hp+=gain;bstatAdd(a,'healed',gain);logBattle(`${person(unit(target.id)).name} HP +${gain}`);return gain;
 }
 function tbShield(i,j,base){const a=battle.allies[i],target=battle.allies[j];if(!target||target.hp<=0)return;
- const n=Math.round(base*TB_BALANCE.shieldEffect*passiveShieldMultiplier(a,target));target.shield+=n;bstatAdd(a,'shield',n);}
+ const n=Math.round(base*20*TB_BALANCE.shieldEffect*passiveShieldMultiplier(a,target));target.shield+=n;bstatAdd(a,'shield',n);}
 function tbSkill(i,j,target){
  const b=tbCurrent(),a=b?.allies[i];if(!a||a.hp<=0||a.cooldowns[j]>0)return false;
  const u=unit(a.id),type=unitSkillType(u,j),kind=skillTarget(u,j),rank=skillRank(a.id),boost=1+rank*.13;
