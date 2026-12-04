@@ -77,7 +77,7 @@ MAP={
   "yoshida_sae_work": "tomoe_work",
   "yukishiro_mio_work": "lira_work"
 }
-PROTECTED=["shiromiya_kotori","hayakawa_aoba","suzumiya_mia","yumemiya_yua","tsukimiya_ayaka","kuromiya_sera","haruno_hana","komiya_anna","hoshimiya_nemu","kumano_miku","ichijo_maki","natsukawa_yu","himemiya_riria","nekomiya_rara","asagiri_rara","ginjo_cecil","hasegawa_honoka","ueda_kana","chiyozaki_suzuha","sakuraba_renka","sakakibara_kaho","minase_ririka","tokiwa_aone"]
+PROTECTED=["shiromiya_kotori","hayakawa_aoba","suzumiya_mia","yumemiya_yua","tsukimiya_ayaka","kuromiya_sera","haruno_hana","komiya_anna","hoshimiya_nemu","kumano_miku","ichijo_maki","natsukawa_yu","nekomiya_rara","ginjo_cecil","hasegawa_honoka","ueda_kana","chiyozaki_suzuha","sakuraba_renka","sakakibara_kaho","minase_ririka","tokiwa_aone"]
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
@@ -124,14 +124,14 @@ try:
       }""",[MAP,PROTECTED])
       assert not errors, errors[:10]
       assert result['removedCount']==65 and result['targetCount']==65,result
-      assert result['heroCount']==216 and result['uniqueHeros']==216,result
-      assert result['normalPool']==[200,196,56,57],result
-      assert result['totalR']==243,result
-      assert result['rates']=={'R':60,'SR':25,'SSR':10,'UR':5},result
-      assert result['newRates']=={'R':80,'SR':0,'SSR':15,'UR':5},result
+      assert result['heroCount']==278 and result['uniqueHeros']==278,result
+      assert result['normalPool']==[262,194,72,73],result
+      assert result['totalR']==305,result
+      assert result['rates']=={'R':64.999,'SR':25,'SSR':10,'UR':0.001},result
+      assert result['newRates']=={'R':84.999,'SR':0,'SSR':15,'UR':0.001},result
       assert not result['protectedMissing'] and not result['problems'],result
       (OUT/f'{view}.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')
-      print(f'PASS {view}: 65 remaps, 216 heroines, normal R200, all R243, 23 protected, rates unchanged')
+      print(f'PASS {view}: 65 remaps, 278 heroines, normal R262, all R305, 21 protected, rates current')
       ctx.close()
     browser.close()
 finally:

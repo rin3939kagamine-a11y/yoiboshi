@@ -24,15 +24,28 @@ try:
   page.wait_for_function("typeof symbolReactionEnabledV0500==='function'&&typeof expressionPortraitMarkup==='function'")
   result=page.evaluate("""() => {
    const fail=[],ids=SYMBOL_REACTION_ACTORS_V0500,existing=SYMBOL_REACTION_EXISTING_V0500,newIds=SYMBOL_REACTION_NEW_V0500;
-   if(existing.length!==62||newIds.length!==19||ids.length!==81||new Set(ids).size!==81)fail.push('81 registrations');
+   if(existing.length!==62||newIds.length!==19||ids.length!==82||new Set(ids).size!==82)fail.push('82 registrations');
    for(const id of ids){
     const h=expressionPortraitMarkup(id,'smile','qa:crop:'+id,{eventKey:0});
     if(!h.includes('data-expression-source="symbol"')||!h.includes('symbol-reaction-head'))fail.push(id+':missing symbol');
     const path=artV2TalkCropV0500(id);
-    const version=(id==='touko'||id==='touko_true')?'0.99.5.0':'0.50.0.1';
-    if(!path.endsWith(id+'.webp?v='+version))fail.push(id+':asset registry');
-    if(existing.includes(id)&&!path.includes('upper_body_crops_v0500/'))fail.push(id+':unsafe overwrite path');
-    if(newIds.includes(id)&&!path.includes('ART_V2/upper_body/'))fail.push(id+':new crop path');
+    if(newIds.includes(id)){
+     if(!path.endsWith(id+'.webp?v=0.50.0.1'))fail.push(id+':asset registry');
+     if(!path.includes('ART_V2/upper_body/'))fail.push(id+':new crop path');
+    }else if(existing.includes(id)){
+     // v1.07.9.4: most existing actors' talk crops moved to R-outfit talk_r_v1 crops;
+     // shio/touko/touko_true keep the original v0500 crop paths.
+     if(typeof ART_V2_TALK_R_V1!=='undefined'&&ART_V2_TALK_R_V1.has(id)){
+      if(!path.endsWith(id+'.webp?v=1.07.9.4')||!path.includes('talk_r_v1/'))fail.push(id+':asset registry');
+     }else{
+      const version=(id==='touko'||id==='touko_true')?'0.99.5.0':'0.50.0.1';
+      if(!path.endsWith(id+'.webp?v='+version))fail.push(id+':asset registry');
+      if(!path.includes('upper_body_crops_v0500/'))fail.push(id+':unsafe overwrite path');
+     }
+    }else if(path!==''){
+     // Story-cast-only actors (e.g. yayoi) use dedicated story art, not the v0500 crop registry.
+     fail.push(id+':asset registry');
+    }
    }
    const cases=[['smile','♪','hop'],['blush','♡','sway'],['surprise','！','jump'],
       ['question','？','tilt'],['confused','💦','recoil'],['angry','💢','shake'],
@@ -83,7 +96,7 @@ try:
    report=page.evaluate("()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth})")
    if report['scrollWidth']>wh[0]+2:raise AssertionError({'viewport':wh,'report':report})
   (OUT/'summary.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
-  print('PASS: 81 symbol actors, 9 cue mappings, 3 chapter generations, serious kiss, reversible legacy registration')
+  print('PASS: 82 symbol actors, 9 cue mappings, 3 chapter generations, serious kiss, reversible legacy registration')
   print(json.dumps({k:v for k,v in result.items() if k!='mapping'},ensure_ascii=False))
   browser.close()
 finally:

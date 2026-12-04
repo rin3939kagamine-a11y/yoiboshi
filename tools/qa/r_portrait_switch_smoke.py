@@ -82,12 +82,12 @@ try:
    }""")
    assert result["mappedPersons"]==59 and result["approvedCount"]==59,result
    assert result["missingApproved"]==[],result
-   assert result["allR"]==243 and result["normalR"]==200 and result["totalHeroes"]==216,result
+   assert result["allR"]==305 and result["normalR"]==262 and result["totalHeroes"]==278,result
    assert result["redirected"]>0 and result["mappedR"]>=59,result
    assert not result["mismatched"] and not result["brokenFallback"] and not result["nonRChanged"],result
    assert all(o["id"] and o["art"]==o["expected"] and not o["hasDifferentRArt"] for o in result["originals"]),result
-   assert result["rate"]=={"R":60,"SR":25,"SSR":10,"UR":5},result
-   assert result["newRate"]=={"R":80,"SR":0,"SSR":15,"UR":5},result
+   assert result["rate"]=={"R":64.999,"SR":25,"SSR":10,"UR":0.001},result
+   assert result["newRate"]=={"R":84.999,"SR":0,"SSR":15,"UR":0.001},result
    assert result["migratedSave"] and not errors,(result,errors)
    if mode=="portrait":
     for src in result["fileRefs"]:

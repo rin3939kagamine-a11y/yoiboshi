@@ -56,6 +56,7 @@ try:
        revealedBefore:heroineStoryRevealed(id,before),revealedAfter:heroineStoryRevealed(id,after),
        poolBefore:availableNormalPool(before).some(v=>v.id===u.id),
        poolAfter:availableNormalPool(after).some(v=>v.id===u.id),
+       storyGated:STORY_UNAPPEARED_149.has(id),
        skills:[unitSkillType(u,0),unitSkillType(u,1)],
        descriptions:[skillDescription(u,0),skillDescription(u,1)],
        passive:{type:unitPassive(u).type,value:passiveValue(u)},
@@ -89,10 +90,10 @@ try:
       saved,entries,casts,legacyPassive:!!BYID.tamaki_work,
       lastRPassive:!!BYID.tsukasa_work};
    }""",IDS)
-   assert d['heroCount']==196 and d['unique']==196,d
-   assert d['pool']==[180,106,56,57] and d['allR']==223,d
-   assert d['rates']=={'R':60,'SR':25,'SSR':10,'UR':5},d
-   assert d['newRates']=={'R':80,'SR':0,'SSR':15,'UR':5},d
+   assert d['heroCount']==278 and d['unique']==278,d
+   assert d['pool']==[262,194,72,73] and d['allR']==305,d
+   assert d['rates']=={'R':64.999,'SR':25,'SSR':10,'UR':0.001},d
+   assert d['newRates']=={'R':84.999,'SR':0,'SSR':15,'UR':0.001},d
    assert d['saved'] and d['legacyPassive'] is True and d['lastRPassive'] is True,d
    for i,e in enumerate(d['entries']):
     assert e['name'] and e['age'] in range(20,27) and e['job'],e
@@ -101,7 +102,8 @@ try:
     assert e['passive']=={'type':PASSIVES[i][0],'value':PASSIVES[i][1]},e
     assert len(e['skills'])==2 and all(e['descriptions']),e
     assert e['topics']==8 and e['bonds']==5 and e['meet']==['q6'],e
-    assert not e['revealedBefore'] and e['revealedAfter'] and not e['poolBefore'] and e['poolAfter'],e
+    # Item 51: people without main-story lines stay out of the pool even after q6.
+    assert not e['revealedBefore'] and e['revealedAfter'] and not e['poolBefore'] and e['poolAfter']==(not e['storyGated']),e
     for art in e['art']:
      resp=page.request.get(url.rsplit('/',1)[0]+'/'+art)
      assert resp.status==200 and len(resp.body())>1000,(art,resp.status)

@@ -66,9 +66,11 @@ try:
         records.append(dict(makoto_portrait=portrait))
         ck("Makoto original approved full body selected","style_candidates/makoto_v1_full.webp" in portrait["full"],portrait["full"])
         ck("Makoto approved upper body selected","style_candidates/makoto_v1_upper.webp" in portrait["upper"],portrait["upper"])
-        ck("Makoto portrait icon uses matching upper image",portrait["icon"].split("?")[0]==portrait["upper"].split("?")[0],portrait["icon"])
+        # Makoto now has her own dedicated face icon (per-person icon set);
+        # dialogue uses the v1.07.9.4 talk_r_v1 crop like the other legacy cast.
+        ck("Makoto portrait icon is her dedicated face icon","assets/ART_V2/face_icons/makoto.webp" in portrait["icon"],portrait["icon"])
         ck("Makoto dialogue uses the same user-approved versioned crop",
-           all("upper_body_crops_v0500/makoto.webp" in d["src"] for d in portrait["dialogue"]),portrait["dialogue"])
+           all("talk_r_v1/makoto.webp" in d["src"] for d in portrait["dialogue"]),portrait["dialogue"])
         ck("Makoto single-crop symbol mode replaces all six face-image references",
            all(d["symbolMode"] and not d["fallback"] and d["emotionOverlay"] for d in portrait["dialogue"]),portrait["dialogue"])
         ck("Makoto images load with transparent edges",
@@ -107,7 +109,7 @@ try:
             body:el?.outerHTML.slice(0,1300)||document.querySelector('.v676-talk-portrait')?.outerHTML.slice(0,1300)||''}
         }""")
         ck("Makoto heroine talk uses approved new crop",
-           "upper_body_crops_v0500/makoto.webp" in (stage_before["src"] or ""),stage_before)
+           "talk_r_v1/makoto.webp" in (stage_before["src"] or ""),stage_before)
         ck("Makoto heroine talk starts neutral",stage_before["face"]=="normal",stage_before)
         ck("Makoto neutral crop is stationary by design",
            stage_before["anim"]=="none",stage_before)
