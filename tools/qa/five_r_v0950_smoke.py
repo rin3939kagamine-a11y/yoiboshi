@@ -49,6 +49,7 @@ try:
       gate:u?.gate,stats:(()=>{S=fresh();S.owned[u.id]={lv:1,aff:0,lb:0,copies:0};let st=unitPower(u.id);return [st.hp,st.atk,st.def]})(),
       topics:r.topics.length,bonds:Object.keys(r.stories).length,
       freshLocked:!heroineStoryRevealed(id,old)&&!availableNormalPool(old).some(x=>x.id===u.id),
+      storyGated:STORY_UNAPPEARED_149.has(id),
       cleared:heroineStoryRevealed(id,cleared)&&availableNormalPool(cleared).some(x=>x.id===u.id),
       skills:[unitSkillType(u,0),unitSkillType(u,1)],
       descriptions:[skillDescription(u,0),skillDescription(u,1)],
@@ -91,10 +92,10 @@ try:
       entries,castResults,saveOk,existingLegacyPassive:!!BYID.tamaki_work,
       existingRecentRPassive:!!BYID.tsukasa_work};
    }""")
-   assert data['heroCount']==196 and data['uniqueHeros']==196,data
-   assert data['normalR']==180 and data['normalOther']==[56,56,57],data
-   assert data['normalRates']=={'R':60,'SR':25,'SSR':10,'UR':5},data
-   assert data['newRates']=={'R':80,'SR':0,'SSR':15,'UR':5},data
+   assert data['heroCount']==278 and data['uniqueHeros']==278,data
+   assert data['normalR']==262 and data['normalOther']==[194,72,73],data
+   assert data['normalRates']=={'R':64.999,'SR':25,'SSR':10,'UR':0.001},data
+   assert data['newRates']=={'R':84.999,'SR':0,'SSR':15,'UR':0.001},data
    assert data['saveOk'] and data['existingLegacyPassive'] is True and data['existingRecentRPassive'] is True,data
    expected_roles=['healer','attacker','support','attacker','healer']
    expected_stats=[[148,9,5],[125,19,3],[165,11,5],[125,19,3],[148,9,5]]
@@ -104,7 +105,9 @@ try:
     assert x['stats']==expected_stats[i],x
     assert x['passive']==dict(zip(['type','value'],expected_passives[i])),x
     assert x['topics']==8 and x['bonds']==5 and x['meet']==['q6'],x
-    assert x['freshLocked'] and x['cleared'],x
+    # Item 51: people without main-story lines stay out of the pool even after q6;
+    # everyone else must become recruitable once revealed.
+    assert x['freshLocked'] and x['cleared']==(not x['storyGated']),x
     assert len(x['paths'])==4,x
     for path in x['paths']:
      response=page.request.get(url.rsplit('/',1)[0]+'/'+path)

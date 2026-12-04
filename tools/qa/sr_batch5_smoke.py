@@ -46,7 +46,7 @@ try:
                    migrated.gems===1234 && migrated.gold===5678 && migrated.gachaPity===7;
                const entries=ids.map((id,i)=>{
                  const u=BYID[unitIds[i]],old=BYID[id+'_work'];
-                 const unlocked=fresh();unlocked.quests[gates[i]]={complete:true};
+                 const unlocked=fresh();unlocked.quests[gates[i]]={complete:true};unlocked.hero74MeetSeen[gates[i]]=true;
                  S=fresh();S.owned[u.id]={lv:1,aff:0,lb:0,copies:0};
                  const power=unitPower(u.id);
                  return {id:u.id,person:u.person,rarity:u.rarity,role:u.role,
@@ -90,11 +90,11 @@ try:
                  allR:UNITS.filter(u=>u.rarity==='R').length,rates:{...RATE},newRates:{...NEW19_RATE},
                  saveOk,entries,casts};
             }""",{"ids":IDS,"unitIds":NEW,"gates":GATES})
-            assert res["heroes"]==196 and res["unique"]==196,res
-            assert res["normal"]==[180,106,56,57],res
-            assert res["new19"]==[19,0,19,19] and res["allR"]==223,res
-            assert res["rates"]=={"R":60,"SR":25,"SSR":10,"UR":5},res
-            assert res["newRates"]=={"R":80,"SR":0,"SSR":15,"UR":5},res
+            assert res["heroes"]==278 and res["unique"]==278,res
+            assert res["normal"]==[262,194,72,73],res
+            assert res["new19"]==[19,0,19,19] and res["allR"]==305,res
+            assert res["rates"]=={"R":64.999,"SR":25,"SSR":10,"UR":0.001},res
+            assert res["newRates"]=={"R":84.999,"SR":0,"SSR":15,"UR":0.001},res
             assert res["saveOk"],res
             for i,e in enumerate(res["entries"]):
                 assert (e["id"],e["person"],e["rarity"],e["role"])==(NEW[i],IDS[i],"SR",ROLES[i]),e

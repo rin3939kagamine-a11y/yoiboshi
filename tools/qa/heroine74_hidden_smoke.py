@@ -86,11 +86,12 @@ try:
                 assert not state["failure"] and not state["leak"],(label,screen,state)
                 assert state["overflow"]<=18,(label,screen,state)
             before=stats["preMeeting"]
-            # v0.99.3.0 makes the q1 heroines visible on quest clear, without an encounter interruption.
-            assert set(before["visible"])=={"chitose","nonoka"} and before["pool"]==4,(label,before)
-            assert not before["homeButton"] and before["queue"]==["q1"],(label,before)
+            # Story reveal mode: quest clear only queues the meeting (home shows the
+            # "met in town" button); the pair appears after the meeting is read.
+            assert before["visible"]==[] and before["pool"]==0,(label,before)
+            assert before["homeButton"] and before["queue"]==["q1"],(label,before)
             after=stats["afterMeeting"]
-            assert set(after["visible"])=={"chitose","nonoka"} and after["pool"]==4,(label,after)
+            assert set(after["visible"])=={"chitose","nonoka"} and after["pool"]==6,(label,after)
             assert not after["queue"],(label,after)
             assert stats["legacyVisible"] and stats["legacyMode"]=="legacy",(label,stats)
             owned=stats["owned"]
