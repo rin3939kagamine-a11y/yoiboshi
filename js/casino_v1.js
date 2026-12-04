@@ -1,0 +1,324 @@
+/* カジノ「ルナ・ラビット」 v1
+ * 街（クエストマップ）画面にカジノの入口カードを出し、専用パネルで
+ * スロット／ハイ＆ロー／ルーレット／競馬 の4ゲームを遊べるようにする追加ファイル。
+ * 賭けと配当は育成コイン（S.gold）のみ。星晶石は扱わない。
+ * セーブ追加項目は S.casino（回数と累計の記録）のみ。物語・戦闘・ガチャには触れない。 */
+(function(){
+ 'use strict';
+ if(typeof S==='undefined'||typeof render!=='function')return;
+
+ var BET_STEPS=[100,500,1000,5000];
+ var state={bet:500,tab:'slot',busy:false};
+ function gold(){ return Math.max(0,Math.floor(Number(S.gold)||0)); }
+ function stats(){ if(!S.casino||typeof S.casino!=='object')S.casino={plays:0,wagered:0,won:0}; return S.casino; }
+ function save(){ if(typeof persist==='function')persist(); }
+ function fmt(n){ return Number(n).toLocaleString('ja-JP'); }
+ function canBet(){ return gold()>=state.bet; }
+
+ /* ---------- 街画面への入口カード（描画後に差し込む） ---------- */
+ function entryHTML(){
+   return '<section class="card pad casino-entry-card" aria-label="カジノ">'
+     +'<div><span class="v025-demo-label">CASINO</span><h3>カジノ「ルナ・ラビット」</h3>'
+     +'<p>月兎島のカジノが宵星市に出張営業中。スロット、ハイ＆ロー、ルーレット、競馬の4ゲームで育成コインを賭けて遊べます。星晶石は使えません。</p></div>'
+     +'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>所持コイン <b>'+fmt(gold())+'</b></span>'
+     +'<button type="button" class="btn" onclick="openCasino()">カジノに入る</button></div></section>';
+ }
+ var _render=render;
+ render=function(){
+   var r=_render.apply(this,arguments);
+   try{
+     if(typeof view!=='undefined'&&view==='city'&&!document.querySelector('.casino-entry-card')){
+       var head=document.querySelector('.qmap-view .os-quest-head')||document.querySelector('.qmap-view');
+       if(head)head.insertAdjacentHTML('afterend',entryHTML());
+     }
+   }catch(_){}
+   return r;
+ };
+
+ /* ---------- カジノ本体パネル ---------- */
+ function ensureStyle(){
+   if(document.getElementById('casino-style'))return;
+   var st=document.createElement('style'); st.id='casino-style';
+   st.textContent=
+   '.casino-overlay{position:fixed;inset:0;z-index:1200;background:rgba(8,6,20,.88);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:14px}'
+   +'.casino-panel{background:#17122e;color:#f2ecff;border:1px solid #4a3a7a;border-radius:16px;max-width:560px;width:100%;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.5)}'
+   +'.casino-panel h2{margin:2px 0 6px;font-size:20px}'
+   +'.casino-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}'
+   +'.casino-tabs button{flex:1;min-width:100px}'
+   +'.casino-tabs button.on{background:#f3c66a;color:#241a00;border-color:#f3c66a}'
+   +'.casino-bet{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}'
+   +'.casino-bet button.on{background:#7dd87d;color:#0c2410;border-color:#7dd87d}'
+   +'.casino-stage{background:#0f0b22;border:1px solid #382c5e;border-radius:12px;padding:14px;min-height:190px;text-align:center}'
+   +'.casino-msg{min-height:24px;margin-top:10px;font-weight:600}'
+   +'.slot-reels{display:flex;gap:10px;justify-content:center;font-size:52px;margin:14px 0}'
+   +'.slot-reel{background:#241a45;border:1px solid #57488c;border-radius:12px;width:84px;height:84px;display:grid;place-items:center}'
+   +'.hl-cards{display:flex;gap:14px;justify-content:center;align-items:center;margin:12px 0;font-size:20px}'
+   +'.hl-card{background:#fdfaff;color:#221a33;border-radius:10px;width:74px;height:104px;display:grid;place-items:center;font-size:30px;font-weight:700;border:2px solid #c9bdf0}'
+   +'.hl-card.back{background:#3a2a6e;color:#f3c66a}'
+   +'.roulette-num{font-size:56px;font-weight:800;margin:10px 0}'
+   +'.roulette-num.red{color:#ff7d7d}.roulette-num.black{color:#e8e4f5}.roulette-num.green{color:#7dd87d}'
+   +'.keiba-lane{display:flex;align-items:center;gap:8px;margin:5px 0;text-align:left}'
+   +'.keiba-lane .nm{width:118px;font-size:13px;white-space:nowrap;overflow:hidden}'
+   +'.keiba-track{flex:1;background:#241a45;border-radius:8px;height:22px;position:relative;overflow:hidden}'
+   +'.keiba-run{position:absolute;top:2px;height:18px;border-radius:6px;display:grid;place-items:center;font-size:13px;min-width:26px;padding:0 4px;color:#14100a;font-weight:700}'
+   +'.keiba-pick{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}'
+   +'.keiba-pick button.on{background:#f3c66a;color:#241a00;border-color:#f3c66a}'
+   +'.casino-log{font-size:12px;opacity:.85;margin-top:8px;white-space:pre-line;text-align:left}';
+   document.head.appendChild(st);
+ }
+ function overlay(){
+   var el=document.getElementById('casino-overlay');
+   if(el)return el;
+   el=document.createElement('div'); el.id='casino-overlay'; el.className='casino-overlay';
+   el.innerHTML='<div class="casino-panel" role="dialog" aria-label="カジノ ルナ・ラビット">'
+     +'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div>'
+     +'<span class="v025-demo-label">CASINO</span><h2>カジノ「ルナ・ラビット」</h2>'
+     +'<div>所持コイン <b id="casino-gold">'+fmt(gold())+'</b> ◈</div></div>'
+     +'<button type="button" class="btn outline" onclick="closeCasino()">出る</button></div>'
+     +'<div class="casino-bet"><span>賭け金</span>'
+     +BET_STEPS.map(function(b){return '<button type="button" class="btn mini outline casino-bet-btn" data-bet="'+b+'" onclick="casinoSetBet('+b+')">'+fmt(b)+'</button>';}).join('')
+     +'</div>'
+     +'<div class="casino-tabs">'
+     +'<button type="button" class="btn outline casino-tab" data-tab="slot" onclick="casinoTab(\'slot\')">🎰 スロット</button>'
+     +'<button type="button" class="btn outline casino-tab" data-tab="hl" onclick="casinoTab(\'hl\')">🃏 ハイ＆ロー</button>'
+     +'<button type="button" class="btn outline casino-tab" data-tab="roulette" onclick="casinoTab(\'roulette\')">🎡 ルーレット</button>'
+     +'<button type="button" class="btn outline casino-tab" data-tab="keiba" onclick="casinoTab(\'keiba\')">🐴 競馬</button>'
+     +'</div>'
+     +'<div class="casino-stage" id="casino-stage"></div>'
+     +'<div class="casino-msg" id="casino-msg"></div>'
+     +'<div class="casino-log" id="casino-log"></div>'
+     +'</div>';
+   document.body.appendChild(el);
+   return el;
+ }
+ function refreshChrome(){
+   var g=document.getElementById('casino-gold'); if(g)g.textContent=fmt(gold());
+   document.querySelectorAll('.casino-bet-btn').forEach(function(b){
+     b.classList.toggle('on',Number(b.getAttribute('data-bet'))===state.bet);
+   });
+   document.querySelectorAll('.casino-tab').forEach(function(b){
+     b.classList.toggle('on',b.getAttribute('data-tab')===state.tab);
+   });
+ }
+ function msg(t){ var m=document.getElementById('casino-msg'); if(m)m.textContent=t||''; }
+ function log(t){ var l=document.getElementById('casino-log'); if(l)l.textContent=t||''; }
+ /* 賭け金を差し引く。足りなければ false */
+ function takeBet(){
+   if(state.busy)return false;
+   if(!canBet()){ msg('コインが足りません。賭け金を下げるか、ダンジョンなどで稼いでください。'); return false; }
+   S.gold=gold()-state.bet; var s=stats(); s.plays++; s.wagered+=state.bet; save(); refreshChrome(); return true;
+ }
+ /* 配当を払う（0なら何もしない） */
+ function payOut(amount,label){
+   amount=Math.max(0,Math.floor(amount));
+   if(amount>0){ S.gold=gold()+amount; stats().won+=amount; save(); }
+   refreshChrome();
+   return amount;
+ }
+ window.openCasino=function(){
+   ensureStyle(); overlay().style.display='flex';
+   refreshChrome(); casinoTab(state.tab); msg('いらっしゃいませ。ゲームを選んでください。');
+ };
+ window.closeCasino=function(){
+   if(state.busy)return;
+   if(typeof hlActive==='function'&&hlActive()){ msg('ハイ＆ロー進行中です。「やめる」で確定してから出てください。'); return; }
+   var el=document.getElementById('casino-overlay'); if(el)el.style.display='none';
+   try{render();}catch(_){}
+ };
+ window.casinoSetBet=function(b){ if(state.busy)return; state.bet=b; refreshChrome(); };
+ window.casinoTab=function(tab){
+   if(state.busy)return;
+   if(tab!==state.tab&&typeof hlActive==='function'&&hlActive()){ msg('ハイ＆ロー進行中です。「やめる」で確定してから移動してください。'); return; }
+   state.tab=tab; refreshChrome(); log(''); msg('');
+   if(tab==='slot')slotRender();
+   else if(tab==='hl')hlRender();
+   else if(tab==='roulette')rouletteRender();
+   else if(tab==='keiba')keibaRender();
+ };
+ function stage(html){ var s=document.getElementById('casino-stage'); if(s)s.innerHTML=html; }
+ function needGoldNote(){
+   return canBet()?'':'<p style="color:#ff9d9d">コイン不足のため遊べません（賭け金 '+fmt(state.bet)+' ◈）</p>';
+ }
+
+ /* ---------- スロット ---------- */
+ var SLOT_SYMS=[
+   {g:'７',w:2,pay:100},{g:'🐴',w:4,pay:40},{g:'✧',w:7,pay:20},
+   {g:'☽',w:10,pay:12},{g:'♥',w:13,pay:8},{g:'♠',w:16,pay:5}
+ ];
+ var SLOT_TOTAL=SLOT_SYMS.reduce(function(a,s){return a+s.w;},0);
+ function slotPick(){ var r=Math.random()*SLOT_TOTAL,i; for(i=0;i<SLOT_SYMS.length;i++){ r-=SLOT_SYMS[i].w; if(r<0)return i; } return SLOT_SYMS.length-1; }
+ function slotRender(shown){
+   var glyphs=shown||['✧','✧','✧'];
+   stage('<div>星灯スロット ― 3つ揃いで配当、2つ揃いは賭け金が戻ります</div>'
+     +'<div class="slot-reels">'+glyphs.map(function(g){return '<div class="slot-reel">'+g+'</div>';}).join('')+'</div>'
+     +'<div style="font-size:12px;opacity:.85">７７７ ×100 ／ 🐴 ×40 ／ ✧ ×20 ／ ☽ ×12 ／ ♥ ×8 ／ ♠ ×5</div>'
+     +needGoldNote()
+     +'<div style="margin-top:10px"><button type="button" class="btn" '+((state.busy||!canBet())?'disabled':'')+' onclick="slotSpin()">回す（'+fmt(state.bet)+' ◈）</button></div>');
+ }
+ window.slotSpin=function(){
+   if(!takeBet())return;
+   state.busy=true; refreshChrome();
+   var fin=[slotPick(),slotPick(),slotPick()],ticks=0;
+   var iv=setInterval(function(){
+     ticks++;
+     var shown=[0,1,2].map(function(i){ return ticks>(6+i*5)?SLOT_SYMS[fin[i]].g:SLOT_SYMS[slotPick()].g; });
+     slotRender(shown);
+     if(ticks>=22){ clearInterval(iv); state.busy=false; slotSettle(fin); }
+   },70);
+ };
+ function slotSettle(fin){
+   var a=fin[0],b=fin[1],c=fin[2],gain=0,label='';
+   if(a===b&&b===c){ gain=state.bet*SLOT_SYMS[a].pay; label=SLOT_SYMS[a].g+' 3つ揃い！ ×'+SLOT_SYMS[a].pay; }
+   else if(a===b||b===c||a===c){ gain=state.bet; label='2つ揃い ― 賭け金返金'; }
+   payOut(gain,label);
+   slotRender(fin.map(function(i){return SLOT_SYMS[i].g;}));
+   msg(gain>0?label+' → +'+fmt(gain)+' ◈':'はずれ… またどうぞ。');
+ }
+
+ /* ---------- ハイ＆ロー ---------- */
+ var hl={active:false,card:0,streak:0,pot:0};
+ function hlActive(){ return !!hl.active; }
+ function cardLabel(n){ return n===1?'A':n===11?'J':n===12?'Q':n===13?'K':String(n); }
+ function hlRender(){
+   stage('<div>ハイ＆ロー ― 次のカードが今より高いか低いかを当てます。連勝するほど倍率アップ、同数は負け。「やめる」でその場で確定。</div>'
+    +'<div class="hl-cards"><div><div class="hl-card">'+(hl.active?cardLabel(hl.card):'？')+'</div><div>今のカード</div></div>'
+    +'<div style="font-size:26px">▶</div>'
+    +'<div><div class="hl-card back">？</div><div>次のカード</div></div></div>'
+    +(hl.active
+      ? '<div>'+hl.streak+'連勝中 ― いま降りると <b>'+fmt(hl.pot)+' ◈</b></div>'
+        +'<div style="margin-top:8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'
+        +'<button type="button" class="btn" onclick="hlGuess(1)">高い ▲</button>'
+        +'<button type="button" class="btn" onclick="hlGuess(-1)">低い ▼</button>'
+        +'<button type="button" class="btn outline" onclick="hlCash()">やめる（確定）</button></div>'
+      : needGoldNote()+'<div style="margin-top:10px"><button type="button" class="btn" '+(!canBet()?'disabled':'')+' onclick="hlStart()">はじめる（'+fmt(state.bet)+' ◈）</button></div>'));
+ }
+ window.hlStart=function(){
+   if(hl.active||!takeBet())return;
+   hl={active:true,card:1+Math.floor(Math.random()*13),streak:0,pot:state.bet};
+   hlRender(); msg('最初のカードは '+cardLabel(hl.card)+'。次は高い？ 低い？');
+ };
+ window.hlGuess=function(dir){
+   if(!hl.active)return;
+   var next=1+Math.floor(Math.random()*13);
+   var win=(dir>0&&next>hl.card)||(dir<0&&next<hl.card);
+   if(!win){ hl.active=false; hlRender(); msg('次のカードは '+cardLabel(next)+' ― はずれ。賭け金は没収です…'); return; }
+   hl.streak++; hl.card=next;
+   hl.pot=Math.floor(state.bet*Math.pow(1.35,hl.streak));
+   hlRender();
+   msg(cardLabel(next)+' ― 正解！ '+hl.streak+'連勝。降りれば '+fmt(hl.pot)+' ◈ です。');
+ };
+ window.hlCash=function(){
+   if(!hl.active)return;
+   var got=payOut(hl.pot,'ハイ＆ロー');
+   hl.active=false; hlRender();
+   msg('確定！ +'+fmt(got)+' ◈');
+ };
+
+ /* ---------- ルーレット ---------- */
+ var REDS={1:1,3:1,5:1,7:1,9:1,12:1,14:1,16:1,18:1,19:1,21:1,23:1,25:1,27:1,30:1,32:1,34:1,36:1};
+ var rl={pick:'red',num:7};
+ var RL_OPTS=[['red','赤'],['black','黒'],['even','偶数'],['odd','奇数'],['low','1〜18'],['high','19〜36'],['num','一点賭け']];
+ function rouletteRender(num){
+   var cls=(num===0||num==='0')?'green':(num==null?'':(REDS[num]?'red':'black'));
+   stage('<div>宵星ルーレット ― 赤／黒などは2倍、一点賭けは36倍。0は緑で、赤黒などの賭けは全部外れます。</div>'
+    +'<div class="roulette-num '+cls+'">'+(num==null?'―':num)+'</div>'
+    +'<div class="keiba-pick">'+RL_OPTS.map(function(o){
+        return '<button type="button" class="btn mini outline '+(rl.pick===o[0]?'on':'')+'" onclick="rlPick(\''+o[0]+'\')">'+o[1]+'</button>';
+      }).join('')
+    +(rl.pick==='num'?'<span>数字 <select id="rl-num" onchange="rlNum(this.value)">'+Array.from({length:37},function(_,i){return '<option value="'+i+'" '+(rl.num===i?'selected':'')+'>'+i+'</option>';}).join('')+'</select></span>':'')
+    +'</div>'
+    +needGoldNote()
+    +'<div style="margin-top:6px"><button type="button" class="btn" '+((state.busy||!canBet())?'disabled':'')+' onclick="rlSpin()">回す（'+fmt(state.bet)+' ◈）</button></div>');
+ }
+ window.rlPick=function(p){ if(state.busy)return; rl.pick=p; rouletteRender(); };
+ window.rlNum=function(v){ rl.num=Number(v); };
+ window.rlSpin=function(){
+   if(!takeBet())return;
+   state.busy=true; refreshChrome();
+   var fin=Math.floor(Math.random()*37),ticks=0;
+   var iv=setInterval(function(){
+     ticks++;
+     rouletteRender(ticks>16?fin:Math.floor(Math.random()*37));
+     if(ticks>=17){ clearInterval(iv); state.busy=false; rlSettle(fin); }
+   },80);
+ };
+ function rlSettle(n){
+   var win=false,mult=0;
+   if(rl.pick==='red'){ win=!!REDS[n]; mult=2; }
+   else if(rl.pick==='black'){ win=n!==0&&!REDS[n]; mult=2; }
+   else if(rl.pick==='even'){ win=n!==0&&n%2===0; mult=2; }
+   else if(rl.pick==='odd'){ win=n%2===1; mult=2; }
+   else if(rl.pick==='low'){ win=n>=1&&n<=18; mult=2; }
+   else if(rl.pick==='high'){ win=n>=19&&n<=36; mult=2; }
+   else if(rl.pick==='num'){ win=n===rl.num; mult=36; }
+   var gain=win?state.bet*mult:0;
+   payOut(gain,'ルーレット');
+   rouletteRender(n);
+   var color=n===0?'緑':(REDS[n]?'赤':'黒');
+   msg('出目は '+n+'（'+color+'）― '+(win?'当たり！ +'+fmt(gain)+' ◈':'はずれ…'));
+ }
+
+ /* ---------- 競馬 ---------- */
+ var HORSES=[
+   {name:'ホシゾラキング',color:'#f3c66a',base:10},
+   {name:'ツキノウサギ',color:'#f5a8d0',base:8},
+   {name:'トモシビヒメ',color:'#ff9d7d',base:7},
+   {name:'ヨルノテイオー',color:'#9db8ff',base:6},
+   {name:'ヒカリサファイア',color:'#7dd8e8',base:5},
+   {name:'カゼノタクト',color:'#a8e87d',base:4},
+   {name:'ウサギノダンス',color:'#d8a8ff',base:3},
+   {name:'ケイバキング',color:'#ffd27d',base:2}
+ ];
+ var kb={pick:0,type:'win',odds:[],form:[]};
+ function keibaPrep(){
+   kb.form=HORSES.map(function(h){return h.base*(0.85+Math.random()*0.3);});
+   var tot=kb.form.reduce(function(a,b){return a+b;},0);
+   kb.odds=kb.form.map(function(f){return Math.max(1.1,Math.round((0.88/(f/tot))*10)/10);});
+ }
+ function keibaRender(prog){
+   if(!kb.odds.length)keibaPrep();
+   var racing=!!prog;
+   stage('<div>ルナラビット杯 ― 馬を選んで単勝（1着）か複勝（3着以内）に賭けます。オッズはレースごとに変わります。</div>'
+    +'<div class="keiba-pick">'+HORSES.map(function(h,i){
+        return '<button type="button" class="btn mini outline '+(kb.pick===i?'on':'')+'" '+(racing?'disabled':'')+' onclick="keibaPick('+i+')">'+(i+1)+' '+h.name+' <b>'+kb.odds[i].toFixed(1)+'倍</b></button>';
+      }).join('')+'</div>'
+    +'<div class="keiba-pick">'
+    +'<button type="button" class="btn mini outline '+(kb.type==='win'?'on':'')+'" '+(racing?'disabled':'')+' onclick="keibaType(\'win\')">単勝</button>'
+    +'<button type="button" class="btn mini outline '+(kb.type==='place'?'on':'')+'" '+(racing?'disabled':'')+' onclick="keibaType(\'place\')">複勝</button></div>'
+    +HORSES.map(function(h,i){
+        var p=racing?Math.min(100,prog[i]):0;
+        return '<div class="keiba-lane"><span class="nm">'+(i+1)+' '+h.name+'</span>'
+          +'<span class="keiba-track"><span class="keiba-run" style="left:calc('+p+'% - '+(p>92?30:2)+'px);background:'+h.color+'">🐴</span></span></div>';
+      }).join('')
+    +needGoldNote()
+    +'<div style="margin-top:8px"><button type="button" class="btn" '+((racing||state.busy||!canBet())?'disabled':'')+' onclick="keibaStart()">出走！（'+fmt(state.bet)+' ◈）</button></div>');
+ }
+ window.keibaPick=function(i){ if(state.busy)return; kb.pick=i; keibaRender(); };
+ window.keibaType=function(t){ if(state.busy)return; kb.type=t; keibaRender(); };
+ window.keibaStart=function(){
+   if(!takeBet())return;
+   state.busy=true; refreshChrome();
+   var prog=HORSES.map(function(){return 0;});
+   var maxForm=Math.max.apply(null,kb.form);
+   var iv=setInterval(function(){
+     var done=false;
+     for(var i=0;i<prog.length;i++){ prog[i]+=(kb.form[i]/maxForm)*(1.6+Math.random()*3.4); if(prog[i]>=100)done=true; }
+     keibaRender(prog);
+     if(done){ clearInterval(iv); state.busy=false; keibaSettle(prog); }
+   },120);
+ };
+ function keibaSettle(prog){
+   var order=HORSES.map(function(_,i){return i;}).sort(function(a,b){return prog[b]-prog[a];});
+   var rank=order.indexOf(kb.pick)+1,odds=kb.odds[kb.pick],gain=0,kind='';
+   if(kb.type==='win'&&rank===1){ gain=Math.floor(state.bet*odds/10)*10; kind='単勝'; }
+   else if(kb.type==='place'&&rank<=3){ gain=Math.floor(state.bet*(1+(odds-1)*0.3)/10)*10; kind='複勝'; }
+   payOut(gain,'競馬');
+   var result=order.map(function(h,i){return (i+1)+'着 '+HORSES[h].name;}).join(' ／ ');
+   keibaRender(prog);
+   log('結果: '+result);
+   msg(gain>0
+     ? HORSES[kb.pick].name+' は '+rank+'着 ― '+kind+'的中！ +'+fmt(gain)+' ◈'
+     : HORSES[kb.pick].name+' は '+rank+'着 ― はずれ… 1着は '+HORSES[order[0]].name+' でした。');
+   keibaPrep();
+ }
+})();
