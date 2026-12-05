@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'qa_artifacts/seven_r_v0960';OUT.mkdir(parents=True,exist_ok=True)
 IDS=['kuromiya_sera','haruno_hana','komiya_anna','hoshimiya_nemu','kumano_miku','ichijo_maki','natsukawa_yu']
 ROLES=['attacker','healer','support','attacker','support','healer','attacker']
-STATS=[[125,19,3],[148,9,5],[165,11,5],[125,19,3],[165,11,5],[148,9,5],[125,19,3]]
+STATS=[[2500,475,3],[2960,225,5],[3300,275,5],[2500,475,3],[3300,275,5],[2960,225,5],[2500,475,3]]
 PASSIVES=[('v0950_attack',6),('v0950_heal',8),('v0950_buff',8),('v0950_attack',6),('v0950_buff',8),('v0950_heal',8),('v0950_attack',6)]
 class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
@@ -91,7 +91,7 @@ try:
       lastRPassive:!!BYID.tsukasa_work};
    }""",IDS)
    assert d['heroCount']==278 and d['unique']==278,d
-   assert d['pool']==[262,194,72,73] and d['allR']==305,d
+   assert d['pool']==[262,194,80,81] and d['allR']==305,d
    assert d['rates']=={'R':64.999,'SR':25,'SSR':10,'UR':0.001},d
    assert d['newRates']=={'R':84.999,'SR':0,'SSR':15,'UR':0.001},d
    assert d['saved'] and d['legacyPassive'] is True and d['lastRPassive'] is True,d

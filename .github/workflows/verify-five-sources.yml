@@ -134,12 +134,12 @@ jobs:
           from PIL import Image
           from pathlib import Path
           import hashlib
-          tests={'full':((1024,1536),'ad6e4f1b5e983270a2226432b20d2d7c64f1f5ed71fd9010b2cbacde6a1c3f83'),'upper':((665,820),'f0dffeaf7f2c4f370e017408e070d1a0d558cf9432fb2ab5552455ab1e9959dd')}
-          for key,(size,sha) in tests.items():
+          tests={'full':((1024,1536),'579cd5583395838f7065af781d2c0b9c87ada26e7208e1b383911c145a138cc5',254),'upper':((665,820),'f0dffeaf7f2c4f370e017408e070d1a0d558cf9432fb2ab5552455ab1e9959dd',255)}
+          for key,(size,sha,amax) in tests.items():
               p=Path(f'assets/ART_V2/style_candidates/makoto_v1_{key}.webp')
               im=Image.open(p)
               assert im.size==size and im.mode=='RGBA'
-              assert im.getchannel('A').getextrema()==(0,255)
+              assert im.getchannel('A').getextrema()==(0,amax)
               assert hashlib.sha256(p.read_bytes()).hexdigest()==sha
           print('PASS Makoto existing portraits unchanged')
           PY

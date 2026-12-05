@@ -78,7 +78,7 @@ try:
   version_match=re.search(r"Ver\.(\d+)\.(\d+)\.(\d+)\.(\d+)",metadata["version"])
   ck("app version >= original v0.70.2.0", bool(version_match) and tuple(map(int,version_match.groups())) >= (0,70,2,0),metadata["version"])
   ck("old 74 registry untouched",metadata["old74"]==74)
-  ck("unchanged gacha rate",metadata["rates"]=={"R":60,"SR":25,"SSR":10,"UR":5} and metadata["new19"]=={"R":80,"SR":0,"SSR":15,"UR":5})
+  ck("unchanged gacha rate",metadata["rates"]=={"R":64.999,"SR":25,"SSR":10,"UR":0.001} and metadata["new19"]=={"R":84.999,"SR":0,"SSR":15,"UR":0.001})
   ck("excluded hero IDs absent",not metadata["excluded"],metadata["excluded"])
   for item in metadata["all"]:
    ck(item["id"]+" R unit and two skills",item["rank"]=="R" and item["skills"]==2,item)
@@ -158,7 +158,7 @@ try:
     const unit=drawResults[0]&&BYID[drawResults[0].id];
     return {spent:b-S.gems,result:unit?.id||null,rarity:unit?.rarity||null,hasReveal:!!document.querySelector('#recruit-reveal')};
   }""")
-  ck("real 1-draw gacha preserves cost and produces a unit",gacha["spent"]==120 and gacha["result"] and gacha["rarity"] in ["R","SR","SSR","UR"] and gacha["hasReveal"],gacha)
+  ck("real 1-draw gacha preserves cost and produces a unit",gacha["spent"]==300 and gacha["result"] and gacha["rarity"] in ["R","SR","SSR","UR"] and gacha["hasReveal"],gacha)
   # Play the actual real turn-combat engine, with QA-only stronger allies.
   combat=page.evaluate("""()=>{
     skipRecruitReveal();

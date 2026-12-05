@@ -33,7 +33,7 @@ for token in ('const NEW19_RATE=','function unitPower('):
     assert old_game[i:old_game.index('\n',i)]==new_game[j:new_game.index('\n',j)],("unchanged gacha or power",token)
 assert '...NEW_UNIT_ROSTER_V0830' in old_game and '...NEW_UNIT_ROSTER_V0830' in new_game
 # SR batch1 extends normal recruitment by precisely ten cards without changing rates.
-assert '...NEW_UNIT_ROSTER_SR_BATCH1,...NEW_UNIT_ROSTER_SR_BATCH2,...NEW_UNIT_ROSTER_SR_BATCH3,...NEW_UNIT_ROSTER_SR_BATCH4,...NEW_UNIT_ROSTER_SR_BATCH5]);' in new_game
+assert '...NEW_UNIT_ROSTER_SR_BATCH1,...NEW_UNIT_ROSTER_SR_BATCH2,...NEW_UNIT_ROSTER_SR_BATCH3,...NEW_UNIT_ROSTER_SR_BATCH4,...NEW_UNIT_ROSTER_SR_BATCH5,...NEW_UNIT_ROSTER_SR_BATCH6,...NEW_UNIT_ROSTER_SR_BATCH7,...NEW_UNIT_ROSTER_SR_BATCH8,...NEW_UNIT_ROSTER_SR_BATCH9,...NEW_UNIT_ROSTER_SR_BATCH10,...NEW_UNIT_ROSTER_SR_BATCH11,...NEW_UNIT_ROSTER_SR_BATCH12,...NEW_UNIT_ROSTER_SR_BATCH13,...NEW_UNIT_ROSTER_SR_BATCH14,...NEW_UNIT_ROSTER_SSRUR_BATCH1,...NEW_UNIT_ROSTER_SSRUR_BATCH2,...NEW_UNIT_ROSTER_SSRUR_BATCH3,...NEW_UNIT_ROSTER_SSRUR_BATCH4,...NEW_UNIT_ROSTER_SSRUR_BATCH5,...NEW_UNIT_ROSTER_SSRUR_BATCH6]);' in new_game
 assert 'NEW19_GACHA_POOL=Object.freeze(UNITS.filter(u=>NEW_HERO_IDS_V0500.includes(u.person)&&!SR_BATCH1_UNIT_IDS.includes(u.id)&&!SR_BATCH2_UNIT_IDS.includes(u.id)))' in new_game
 assert '...NEW_UNIT_ARTWORK_V0830' in old_game and '...NEW_UNIT_ARTWORK_V0830' in new_game
 assert '...NEW_UNIT_DESIGN_V0830' in old_perf and '...NEW_UNIT_DESIGN_V0830' in new_perf
@@ -113,14 +113,14 @@ try:
     assert data["stats"]["hp"]==165 and data["stats"]["atk"]==11 and data["stats"]["def"]==5,data
     assert data["stats"]["atk"]<data["otherStats"][0]["atk"],data
     assert data["normalRegistered"] and data["specialAbsent"] and not data["unready"] and not data["q3"] and data["q6"],data
-    assert data["rates"]=={"R":60,"SR":25,"SSR":10,"UR":5} and data["gachaCost"]==[120,1000],data
+    assert data["rates"]=={"R":64.999,"SR":25,"SSR":10,"UR":0.001} and data["gachaCost"]==[300,3000],data
     assert data["key"]=="yoiboshi-reboot-v1",data
-    assert data["allUnique"] and data["srCount"]==106,data
+    assert data["allUnique"] and data["srCount"]==194,data
     assert all(data["stable"].values()),data
     assert data["oldUnit"]["skills"]==["ct","stun"] and data["oldUnit"]["rarity"]=="SR",data
     assert data["existingStages"]=={"kaho":["attack_up","attack_down"],"ririka":["heal_one","cleanse"]},data
     assert data["portrait"].endswith("pink_underlayer_black_street_v3_regenerated_CANDIDATE.png"),data
-    assert "2.6" in data["descriptions"][0] and "2.3" in data["descriptions"][1],data
+    assert data["descriptions"]==["敵のCT延長：敵単体を1ラウンド足止め","CT短縮：味方全体の残りCTを1ラウンド短縮"],data
     # No real save persists; isolate combat using an in-memory mock battle, while
     # invoking the real existing action engine and its actual cooldown changes.
     effects=page.evaluate("""() => {

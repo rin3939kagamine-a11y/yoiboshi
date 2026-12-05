@@ -125,7 +125,7 @@ try:
       assert not errors, errors[:10]
       assert result['removedCount']==65 and result['targetCount']==65,result
       assert result['heroCount']==278 and result['uniqueHeros']==278,result
-      assert result['normalPool']==[262,194,72,73],result
+      assert result['normalPool']==[262,194,80,81],result
       assert result['totalR']==305,result
       assert result['rates']=={'R':64.999,'SR':25,'SSR':10,'UR':0.001},result
       assert result['newRates']=={'R':84.999,'SR':0,'SSR':15,'UR':0.001},result
