@@ -17,6 +17,7 @@
 
  /* ---------- 街画面への入口カード（描画後に差し込む） ---------- */
  function entryHTML(){
+   if(!document.getElementById('casino-entry-style')){var st=document.createElement('style');st.id='casino-entry-style';st.textContent='.casino-entry-card{color:#2b3350}.casino-entry-card h3{color:#1e2745}.casino-entry-card p{color:#424e6e}';document.head.appendChild(st);}
    return '<section class="card pad casino-entry-card" aria-label="カジノ">'
      +'<div><span class="v025-demo-label">CASINO</span><h3>カジノ「ルナ・ラビット」</h3>'
      +'<p>月兎島のカジノが宵星市に出張営業中。スロット、ハイ＆ロー、ルーレット、競馬の4ゲームで育成コインを賭けて遊べます。星晶石は使えません。</p></div>'
