@@ -2006,6 +2006,7 @@ function romanceScript(id){
  if(id==='erika_meet')return CHAPTER2_MEETINGS.erika;
  if(id==='kaname_meet')return CHAPTER2_LATE_MEETINGS.kaname;
  if(id==='kaede_meet')return CHAPTER2_LATE_MEETINGS.kaede;
+ if(typeof SIX_EP2_STORIES!=='undefined'&&SIX_EP2_STORIES[id])return SIX_EP2_STORIES[id];
  if(BOND_STORY_CATALOG[id])return BOND_STORY_CATALOG[id];
  const script=CHAPTER_STORIES[id];
  if(['q1_lead','q2_lead','q3_lead','q7_lead','q8_lead','q9_lead','q13_intro','q16_intro','q17_intro'].includes(id)&&script){
@@ -4514,7 +4515,8 @@ function heroTalkPage(u){
  ${NEW_HERO_IDS_V0830.includes(id)?`<section class="v676-talk-card"><div class="v676-side-title"><span>FIRST MEETING</span><h3>出会いの日</h3></div><button class="btn outline" onclick="openStory('v0830_meet_${id}')">出会いの物語を読む</button><small>本編のクエスト・報酬には影響しません。</small></section>`:''}
   ${NEW_HERO_IDS_V0840.includes(id)?`<section class="v676-talk-card"><div class="v676-side-title"><span>FIRST MEETING</span><h3>出会いの日</h3></div><button class="btn outline" onclick="openStory('v0840_meet_${id}')">出会いの物語を読む</button><small>本編のクエスト・報酬には影響しません。</small></section>`:''}
   ${NEW_HERO_IDS_V0850.includes(id)?`<section class="v676-talk-card"><div class="v676-side-title"><span>FIRST MEETING</span><h3>出会いの日</h3></div><button class="btn outline" onclick="openStory('v0850_meet_${id}')">出会いの物語を読む</button><small>本編のクエスト・報酬には影響しません。</small></section>`:''}
-  ${NEW_HERO_IDS_V0860.includes(id)?`<section class="v676-talk-card"><div class="v676-side-title"><span>FIRST MEETING</span><h3>出会いの日</h3></div><button class="btn outline" onclick="openStory('v0860_meet_${id}')">出会いの物語を読む</button><small>本編のクエスト・報酬には影響しません。</small></section>`:''}
+  ${['tokiwa_aone','chiyozaki_suzuha','sakuraba_renka','ginjo_cecil','hasegawa_honoka','ueda_kana'].includes(id)?`<section class="v676-talk-card"><div class="v676-side-title"><span>AFTER MEETING</span><h3>その後の話</h3></div><button class="btn outline" onclick="openStory('ep2_${id}')">その後の話を読む</button><small>本編のクエスト・報酬には影響しません。</small></section>`:''}
+ ${NEW_HERO_IDS_V0860.includes(id)?`<section class="v676-talk-card"><div class="v676-side-title"><span>FIRST MEETING</span><h3>出会いの日</h3></div><button class="btn outline" onclick="openStory('v0860_meet_${id}')">出会いの物語を読む</button><small>本編のクエスト・報酬には影響しません。</small></section>`:''}
   ${NEW_HERO_IDS_V0870.includes(id)?`<section class="v676-talk-card"><div class="v676-side-title"><span>FIRST MEETING</span><h3>出会いの日</h3></div><button class="btn outline" onclick="openStory('v0870_meet_${id}')">出会いの物語を読む</button><small>本編のクエスト・報酬には影響しません。</small></section>`:''}
   ${NEW_HERO_IDS_V0880.includes(id)?`<section class="v676-talk-card"><div class="v676-side-title"><span>FIRST MEETING</span><h3>出会いの日</h3></div><button class="btn outline" onclick="openStory('v0880_meet_${id}')">出会いの物語を読む</button><small>本編のクエスト・報酬には影響しません。</small></section>`:''}
   ${NEW_HERO_IDS_V0890.includes(id)?`<section class="v676-talk-card"><div class="v676-side-title"><span>FIRST MEETING</span><h3>出会いの日</h3></div><button class="btn outline" onclick="openStory('v0890_meet_${id}')">出会いの物語を読む</button><small>本編のクエスト・報酬には影響しません。</small></section>`:''}
