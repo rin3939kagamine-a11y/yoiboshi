@@ -66,7 +66,7 @@ try:
         check("excluded character legacy conversion unchanged", registry["juriRetirement"], registry)
         check("restored R never migrated to SR", not registry["retiredRestored"], registry)
         check("Makoto R uses approved image, SR unaffected", registry["makotoR"] == "assets/UNIT_ART/makoto_daily.webp" and "makoto_daily.webp" not in registry["makotoSR"], registry)
-        check("normal and new19 odds fixed", registry["rate"] == {"R":60,"SR":25,"SSR":10,"UR":5} and registry["new19"] == {"R":80,"SR":0,"SSR":15,"UR":5}, registry)
+        check("normal and new19 odds fixed", registry["rate"] == {"R":64.999,"SR":25,"SSR":10,"UR":0.001} and registry["new19"] == {"R":84.999,"SR":0,"SSR":15,"UR":0.001}, registry)
         check("R represented in normal pool", registry["rInPool"] > 0, registry)
 
         def load_case(source_js):
@@ -156,11 +156,11 @@ try:
           const newUi=(()=>{gachaMode='new19';return recruitmentDetailsMarkup()})();
           gachaMode='normal';
           return {normal,new19,new19Pool:pool.length,drawn:draws.length,new19R:draws.filter(x=>x==='R').length,
-                  normalUiR:normalUi.includes('60%'),newUiNoR:!newUi.includes('60%')&&newUi.includes('80%')};
+                  normalUiR:normalUi.includes('64.999%'),newUiNoR:!newUi.includes('64.999%')&&newUi.includes('84.999%')};
         }""")
-        for mode, expected in [("normal", {"R":60,"SR":25,"SSR":10,"UR":5}),("new19", {"R":80,"SR":0,"SSR":15,"UR":5})]:
+        for mode, expected in [("normal", {"R":64.999,"SR":25,"SSR":10,"UR":0.001}),("new19", {"R":84.999,"SR":0,"SSR":15,"UR":0.001})]:
             check(mode + " large-sample distribution", all(abs(dist[mode][r]/1000-expected[r]) < 1.0 for r in expected), dist[mode])
-        check("new19 R/SSR/UR units preserve original 80/15/5 appearance weights", dist["new19Pool"] >= 3 and dist["drawn"] == 2000 and 1500 < dist["new19R"] < 1700, dist)
+        check("new19 R/SSR/UR units preserve current 85/15 appearance weights", dist["new19Pool"] >= 3 and dist["drawn"] == 2000 and 1600 < dist["new19R"] < 1800, dist)
         check("displayed rate table matches selected banner", dist["normalUiR"] and dist["newUiNoR"], dist)
 
         # Real screen bounds, while approved art files are deliberately absent.

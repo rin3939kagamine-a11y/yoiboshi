@@ -16,7 +16,7 @@ NEW=["kanoko_scrub","nao_music","miki_salon","mao_hall","himeka_stage","misaki_c
 ROLES=["support","healer","tank","attacker","support","healer","tank","attacker","support","healer"]
 GATES=["q50","q4","q115","q8","q65","q85","q33","q64","q85","q87"]
 SKILLS=[["attack_up","ct"],["heal_one","heal_all"],["shield_one","damage_reduce"],["combo","single"],["attack_up","shield_all"],["heal_one","heal_all"],["shield_one","taunt"],["def_down","finisher"],["ct","attack_up"],["heal_one","heal_all"]]
-STATS={"attacker":[125,19,3],"tank":[225,9,8],"healer":[148,9,5],"support":[165,11,5]}
+STATS={"attacker":[2500,475,3],"tank":[4500,225,8],"healer":[2960,225,5],"support":[3300,275,5]}
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT)))
@@ -91,7 +91,7 @@ try:
                  saveOk,entries,casts};
             }""",{"ids":IDS,"unitIds":NEW,"gates":GATES})
             assert res["heroes"]==278 and res["unique"]==278,res
-            assert res["normal"]==[262,194,72,73],res
+            assert res["normal"]==[262,194,80,81],res
             assert res["new19"]==[19,0,19,19] and res["allR"]==305,res
             assert res["rates"]=={"R":64.999,"SR":25,"SSR":10,"UR":0.001},res
             assert res["newRates"]=={"R":84.999,"SR":0,"SSR":15,"UR":0.001},res

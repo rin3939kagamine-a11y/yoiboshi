@@ -112,14 +112,14 @@ try:
        oldStats:oldBase,healerBaseline:ROLES.healer,
        roster:cases,legacy:legacyCheck,oldUnitSpecs};
    }""")
-   assert baseline["key"]=="yoiboshi-reboot-v1" and baseline["rates"]=={"R":60,"SR":25,"SSR":10,"UR":5},baseline
-   assert baseline["new19Rates"]=={"R":80,"SR":0,"SSR":15,"UR":5} and baseline["costs"]==[120,1000],baseline
-   assert baseline["count"]==56 and baseline["oldRemaining"]==56 and baseline["poolUnique"],baseline
+   assert baseline["key"]=="yoiboshi-reboot-v1" and baseline["rates"]=={"R":64.999,"SR":25,"SSR":10,"UR":0.001},baseline
+   assert baseline["new19Rates"]=={"R":84.999,"SR":0,"SSR":15,"UR":0.001} and baseline["costs"]==[300,3000],baseline
+   assert baseline["count"]==194 and baseline["oldRemaining"]==194 and baseline["poolUnique"],baseline
    assert all(baseline["legacy"].values()),baseline
    assert (baseline["healerBaseline"]["hp"],baseline["healerBaseline"]["atk"],baseline["healerBaseline"]["def"])==(148,9,5),baseline
-   assert (baseline["oldStats"]["milku"]["hp"],baseline["oldStats"]["milku"]["atk"],baseline["oldStats"]["milku"]["def"])==(148,9,5),baseline
+   assert (baseline["oldStats"]["milku"]["hp"],baseline["oldStats"]["milku"]["atk"],baseline["oldStats"]["milku"]["def"])==(2960,225,5),baseline
    a,b,c=baseline["roster"]
-   for obj,id,person,role,base in zip((a,b,c),IDS,PERSONS,("support","attacker","healer"),((165,11,5),(125,19,3),(165,11,5))):
+   for obj,id,person,role,base in zip((a,b,c),IDS,PERSONS,("support","attacker","healer"),((3300,275,5),(2500,475,3),(3300,275,5))):
     assert (obj["id"],obj["person"],obj["rarity"],obj["role"])==(id,person,"R",role),obj
     assert (obj["stats"]["hp"],obj["stats"]["atk"],obj["stats"]["def"])==base,obj
     assert obj["normal"] and not obj["special"] and not obj["before"] and not obj["atQ3"] and obj["atQ6"] and obj["q6Access"],obj
@@ -130,8 +130,8 @@ try:
    assert a["passive"]["type"]=="cecil_buff" and a["passiveValue"]==8,a
    assert b["passive"]["type"]=="honoka_attack" and b["passiveValue"]==6,b
    assert c["passive"]["type"]=="heal" and c["passiveValue"]==8,c
-   assert "18%" in a["descriptions"][0] and "1.8秒" in a["descriptions"][1] and "+8%" in a["descriptions"][2],a
-   assert "26" in b["descriptions"][0] and "2.0秒" in b["descriptions"][0] and "-15%" in b["descriptions"][1] and "+6%" in b["descriptions"][2],b
+   assert "18%" in a["descriptions"][0] and "1ラウンド短縮" in a["descriptions"][1] and "+8%" in a["descriptions"][2],a
+   assert "26" in b["descriptions"][0] and "足止め" in b["descriptions"][0] and "-15%" in b["descriptions"][1] and "+6%" in b["descriptions"][2],b
    assert "57" in c["descriptions"][0] and "25" in c["descriptions"][1] and "+8%" in c["descriptions"][2],c
    assert baseline["oldUnitSpecs"]==[
     {"id":"momoka_work","rarity":"SR","skills":["ct","stun"],"passive":{"type":"team_start_atk","name":"相談室の応援"}},

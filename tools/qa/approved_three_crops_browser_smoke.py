@@ -59,7 +59,7 @@ try:
     assert result["talkSrc"].split("?")[0]==f"assets/ART_V2/upper_body/{id}.webp",(mode,id,result)
     assert result["src"][2].split("?")[0]==f"assets/ART_V2/face_icons/{id}.webp",(mode,id,result)
     assert result["name"] in result["nameplate"],(mode,id,result)
-    assert result["key"]=="yoiboshi-reboot-v1" and result["rate"]=={"R":60,"SR":25,"SSR":10,"UR":5}
+    assert result["key"]=="yoiboshi-reboot-v1" and result["rate"]=={"R":64.999,"SR":25,"SSR":10,"UR":0.001}
     assert result["scrollWidth"]<=w+2,(mode,id,result)
     results[mode][id]=result
     page.screenshot(path=str(OUT/f"{id}_{mode}.png"),full_page=True)

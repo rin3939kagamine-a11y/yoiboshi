@@ -95,9 +95,9 @@ try:
          noNew:ids.every(id=>!migrated.owned[id])}
      };
    }""".replace("unitPowerForQA(id)","ROLES[u.role]"))
-   assert baseline["key"]=="yoiboshi-reboot-v1" and baseline["rates"]=={"R":60,"SR":25,"SSR":10,"UR":5},baseline
-   assert baseline["new19Rates"]=={"R":80,"SR":0,"SSR":15,"UR":5} and baseline["costs"]==[120,1000],baseline
-   assert baseline["unique"] and baseline["srCount"]==56 and all(baseline["saved"].values()),baseline
+   assert baseline["key"]=="yoiboshi-reboot-v1" and baseline["rates"]=={"R":64.999,"SR":25,"SSR":10,"UR":0.001},baseline
+   assert baseline["new19Rates"]=={"R":84.999,"SR":0,"SSR":15,"UR":0.001} and baseline["costs"]==[300,3000],baseline
+   assert baseline["unique"] and baseline["srCount"]==194 and all(baseline["saved"].values()),baseline
    a,b=baseline["ids"]
    assert (a["person"],a["rarity"],a["role"])==("chiyozaki_suzuha","R","support"),a
    assert (b["person"],b["rarity"],b["role"])==("sakuraba_renka","R","attacker"),b
@@ -109,7 +109,7 @@ try:
    assert b["passive"]["type"]=="renka_attack" and b["passiveValue"]==6,b
    assert all(x["normal"] and not x["new19"] and not x["before"] and not x["afterQ3"] and x["afterQ6"] for x in (a,b)),baseline
    assert "22%" in a["texts"][0] and "30回復" in a["texts"][1] and "+8%" in a["texts"][2],a
-   assert "-18%" in b["texts"][0] and "1.6秒" in b["texts"][1] and "+6%" in b["texts"][2],b
+   assert "-18%" in b["texts"][0] and "足止め" in b["texts"][1] and "+6%" in b["texts"][2],b
    assert baseline["old"]==[
      {"id":"momoka_work","rarity":"SR","skills":["ct","stun"],"passive":{"type":"team_start_atk","name":"相談室の応援"},"pvalue":5},
      {"id":"tokiwa_aone_work","rarity":"R","skills":["enemy_ct","ct"],"passive":{"type":"ct_focus","name":"音の先読み"},"pvalue":7},

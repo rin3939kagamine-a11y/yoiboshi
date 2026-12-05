@@ -93,12 +93,12 @@ try:
       existingRecentRPassive:!!BYID.tsukasa_work};
    }""")
    assert data['heroCount']==278 and data['uniqueHeros']==278,data
-   assert data['normalR']==262 and data['normalOther']==[194,72,73],data
+   assert data['normalR']==262 and data['normalOther']==[194,80,81],data
    assert data['normalRates']=={'R':64.999,'SR':25,'SSR':10,'UR':0.001},data
    assert data['newRates']=={'R':84.999,'SR':0,'SSR':15,'UR':0.001},data
    assert data['saveOk'] and data['existingLegacyPassive'] is True and data['existingRecentRPassive'] is True,data
    expected_roles=['healer','attacker','support','attacker','healer']
-   expected_stats=[[148,9,5],[125,19,3],[165,11,5],[125,19,3],[148,9,5]]
+   expected_stats=[[2960,225,5],[2500,475,3],[3300,275,5],[2500,475,3],[2960,225,5]]
    expected_passives=[('v0950_heal',8),('v0950_attack',6),('v0950_buff',8),('v0950_attack',6),('v0950_heal',8)]
    for i,x in enumerate(data['entries']):
     assert x['rarity']=='R' and x['gate']=='q6' and x['role']==expected_roles[i],x
