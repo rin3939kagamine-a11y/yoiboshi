@@ -138,6 +138,7 @@
    enemy.classList.remove('yc-enemy-hit');void enemy.offsetWidth;enemy.classList.add('yc-enemy-hit');
    const number=document.createElement('span');number.className='yc-enemy-number';number.textContent='-'+amount;enemy.appendChild(number);
    setTimeout(()=>number.remove(),950);
+   if(amount>0){const burst=document.createElement('span');burst.className='yc-burst';enemy.appendChild(burst);requestAnimationFrame(()=>burst.classList.add('on'));setTimeout(()=>burst.remove(),800);}
  }
  function flush(b,root){
    if(!api)return;

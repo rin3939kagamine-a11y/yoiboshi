@@ -38,7 +38,7 @@
     4:[[4,40],[22,42],[9,8],[27,10]],
     5:[[2,40],[18,42],[34,40],[9,8],[26,10]]
   };
-  var HIT_DELAY = 230; // 攻撃の動きで、相手に当たる瞬間(ms、等速のとき)
+  var HIT_DELAY = 340; // 攻撃の動きで、相手に当たる瞬間(ms、等速のとき)
 
   function has(id){ return CHIBI_IDS.indexOf(key(id)) >= 0; }
   function src(id){ return CHIBI_DIR + key(id) + '_chibi.png'; }
