@@ -3245,3 +3245,8 @@ body:has(.qmap-sheet) .topbar,body:has(.qmap-sheet) .topbar *{pointer-events:non
 .nagi-banner>img{object-position:center 6%}
 @media(max-width:600px){.nagi-banner>img{object-position:center 5%}}
 @media(max-width:600px){.reina-banner>img{object-position:center 9%}}
+
+/* 初見監査 第1段（Ver.1.09.1.22） */
+.section.intro-pull{display:block}
+.section.intro-pull p{margin:6px 0 0}
+.qmap-card-info strong.near{color:#a87b1f}
