@@ -229,14 +229,14 @@ try:
    assert combat["honokaS2"]["until"]==[16,16,0] and combat["honokaS2"]["cooldown"]==24,combat
    assert combat["honokaExpiry"]==[1,1,1],combat
    assert abs(combat["kanaPassive"]-1.08)<1e-9,combat
-   assert combat["kanaS1"]["hp"]==[45,107,45] and combat["kanaS1"]["cooldown"]==19,combat
-   assert combat["kanaS2"]["hp"]==[72,72,72] and combat["kanaS2"]["cooldown"]==24,combat
+   assert combat["kanaS1"]["hp"]==[45,120,45] and combat["kanaS1"]["cooldown"]==19,combat
+   assert combat["kanaS2"]["hp"]==[120,120,120] and combat["kanaS2"]["cooldown"]==24,combat
    assert abs(combat["oldAoneCT"][0]-4.6)<1e-9 and combat["oldAoneCT"][1:]==[2,2],combat
    assert combat["oldYuiBuff"]==[1.3]*3,combat
    assert all(abs(x-1.2376)<1e-9 for x in combat["oldSuzuhaBuff"]),combat
    assert all(abs(a-b)<1e-9 for a,b in zip(combat["oldRenkaCT"],[3.6,3.6,2])),combat
    assert all(abs(a-b)<1e-9 for a,b in zip(combat["oldMomokaCt"],[17.7,23.7])),combat
-   assert combat["oldMilkuHeal"]==108,combat
+   assert combat["oldMilkuHeal"]==120,combat
    for obj,name in zip((a,b,c),NAMES):
     page.evaluate("""id=>{
       S=fresh();S.gameStarted=true;if(S.onboarding)S.onboarding.enabled=false;

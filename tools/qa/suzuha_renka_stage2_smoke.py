@@ -177,7 +177,7 @@ try:
    guard=combat["suzuhaBuff"]
    assert all(abs(v["mult"]-1.2376)<1e-8 and v["until"]==18 for v in guard["allies"]),combat
    assert guard["other"]==[1,1,1] and guard["cooldown"]==19,combat
-   assert combat["suzuhaCleanse"]=={"hp":75,"weakenUntil":0,"weakenMult":1,"defenseDownUntil":0,"cooldown":24},combat
+   assert combat["suzuhaCleanse"]=={"hp":100,"weakenUntil":0,"weakenMult":1,"defenseDownUntil":0,"cooldown":24},combat
    assert combat["suzuhaExpiry"]==[1,1],combat
    strike=combat["renkaStrike"]
    assert strike["damage"]>0 and abs(strike["weak"]-.82)<1e-9 and strike["until"]==16,combat
