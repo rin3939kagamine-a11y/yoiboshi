@@ -482,7 +482,7 @@ function questBaseUnlocked(q){return !!q&&q.requires.every(id=>!!S.quests[id]?.c
 function questPreviousStory(q){
  const id=q?.id,n=Number(id?.slice(1));
  if(!q||S.quests?.[id]?.complete||S.investigations?.[id])return null; // Old saves already mid-quest are preserved.
- if(n===1)return S.storyFlags?.prologue?null:'prologue';
+ if(n===1)return (S.storyFlags?.prologue||S.storyFlags?.prologue_break)?null:'prologue';
  if(!S.quests?.['q'+(n-1)]?.complete)return null; // Base unlock handles the previous quest.
  // The following chapter scenes and after-stories must be read explicitly.
  const extras={
@@ -1546,7 +1546,7 @@ function titlePage(){
  const tv=titleVisual();
  const options=titleConfirm?`<div class="title-confirm" role="alertdialog" aria-label="はじめからの確認"><strong>今のデータは消えます</strong><p>現在のセーブが上書きされます。本当にはじめから遊びますか？</p><div><button type="button" onclick="cancelNewGame()">やめる</button><button type="button" class="danger" onclick="startNewGame()">削除してはじめる</button></div></div>`:'';
  const settings=titleSettingsOpen?`<div class="title-settings-panel"><button type="button" class="title-settings-back" onclick="toggleTitleSettings()">← タイトルに戻る</button>${audioSettingsCard()}</div>`:'';
- return `<main class="title-screen title-simple has-visual" data-visual="${tv.id}" aria-label="宵星の契約者 タイトル画面"><div class="title-visual tv-p" aria-hidden="true" style="background-image:url('${tv.p}?v=0.68.0.0')"></div><div class="title-visual tv-l" aria-hidden="true" style="background-image:url('${tv.l}?v=0.68.0.0')"></div><div class="title-stars" aria-hidden="true"></div><div class="title-inner"><div class="title-masthead"><h1>宵星の契約者</h1><strong>RE:START</strong></div><div class="title-actions">${hasSave?'<button type="button" class="title-primary" onclick="continueGame()">つづきから</button>':''}<button type="button" class="title-secondary" onclick="requestNewGame()">はじめから</button><button type="button" class="title-settings-button" onclick="toggleTitleSettings()">設定　<span>音量・消音</span></button></div><p class="title-version">${titleVersionText()}</p></div>${options}${settings}</main>`;
+ return `<main class="title-screen title-simple has-visual" data-visual="${tv.id}" aria-label="宵星の契約者 タイトル画面"><div class="title-visual tv-p" aria-hidden="true" style="background-image:url('${tv.p}?v=0.68.0.0')"></div><div class="title-visual tv-l" aria-hidden="true" style="background-image:url('${tv.l}?v=0.68.0.0')"></div><div class="title-stars" aria-hidden="true"></div><div class="title-inner"><div class="title-masthead"><h1>宵星の契約者</h1><strong>RE:START</strong></div><p class="title-intro">街の小さな相談室が舞台の、育成・バトル物語。<br>人の想いが残した「残響」を、仲間とともに調査して鎮めます。</p><p class="title-points">登場人物278人 · 物語900話以上 · ガチャと交流も</p><div class="title-actions">${hasSave?'<button type="button" class="title-primary" onclick="continueGame()">つづきから</button>':''}<button type="button" class="title-secondary" onclick="requestNewGame()">はじめから</button><button type="button" class="title-settings-button" onclick="toggleTitleSettings()">設定　<span>音量・消音</span></button></div><p class="title-version">${titleVersionText()}</p></div>${options}${settings}</main>`;
 }
 
 function isSessionLocked(){return (view==='investigation')||(view==='combat'&&!!battle&&!battle.done)||(view==='prologue'&&!!storySession)||(view==='story'&&!!storySession)||(view==='date'&&!!S.love?.pending)||(view==='city'&&questActionInProgress)||(romanceSelectionInProgress&&!!dialog)}
@@ -1673,6 +1673,7 @@ function skipPrologue(){if(view==='prologue'&&storySession)finishPrologue()}
 function prologueTap(event){if(!storySession||PROLOGUE[storySession.step]?.choices||event.target.closest('button,a,input,select,textarea,[role="button"]'))return;nextPrologue()}
 function nextPrologue(){if(!storySession)return;storySession.step++;if(storySession.step>=PROLOGUE.length)return finishPrologue();render()}
 function choosePrologue(choice){if(!storySession||!['people','place'].includes(choice)||!PROLOGUE[storySession.step]?.choices)return;storySession.choice=choice;nextPrologue()}
+function leavePrologueToBattle(){if(view!=='prologue'||!storySession)return;if(!S.storyFlags)S.storyFlags={};S.storyFlags.prologue_break=true;if(S.onboarding?.enabled&&S.onboarding.stage==='prologue'){S.onboarding.stage='q1';S.questGuideSeen=true;}persist();storySession=null;view='city';citySheetQuest='';render();toast('クエストへ進みました。序章の続きは物語の画面から読めます');window.scrollTo(0,0)}
 function finishPrologue(){if(!S.storyFlags)S.storyFlags={};const first=!S.storyFlags.prologue;S.storyFlags.prologue=true;if(first&&['people','place'].includes(storySession?.choice))S.chapterChoiceMemory.prologue=storySession.choice;if(first)S.gems+=150;if(S.onboarding?.enabled&&S.onboarding.stage==='prologue'){S.onboarding.stage='q1';S.questGuideSeen=true;}persist();storySession=null;view='story';citySheetQuest='';render();toast(first?'序章クリア：星晶石150（初回のみ）':'序章を再読しました');window.scrollTo(0,0)}
 // Narrative-only portrait cast; not a recruitable heroine and never serialized.
 // 立ち絵のない、声だけで登場する人物（名前は出すが立ち絵の枠は出さない）
@@ -1687,7 +1688,8 @@ function prologuePage(){
  const who=PEOPLE[sp]?.name||(sp==='you'?playerDisplayName():STORY_ONLY_CAST[sp]||'ナレーション');
  let line=sc.text;
  if(line==='branch')line=storySession.choice==='people'?'商店街のお店に電話すると、「夕方になると、昔の時計が七回鳴る」と教えてくれた。時計自体は何年も前に撤去されているという。':'相談室に届いた商店街の録音を確かめた。時計はもうないはずなのに、音声の最後に古いベルの音が一瞬だけ混じっていた。';
- const choices=sc.choices?`<div class="story-choices">${sc.choices.map(([id,label])=>`<button class="btn outline" onclick="choosePrologue('${id}')">${esc(label)}　↗</button>`).join('')}</div>`:`<button class="btn primary" onclick="nextPrologue()">${i===PROLOGUE.length-1?'序章を終える':'続きを読む　→'}</button>`;
+ let choices=sc.choices?`<div class="story-choices">${sc.choices.map(([id,label])=>`<button class="btn outline" onclick="choosePrologue('${id}')">${esc(label)}　↗</button>`).join('')}</div>`:`<button class="btn primary" onclick="nextPrologue()">${i===PROLOGUE.length-1?'序章を終える':'続きを読む　→'}</button>`;
+ if(i===35&&!S.storyFlags?.prologue)choices+=`<button class="btn outline" onclick="leavePrologueToBattle()">戦闘へ進む（序章の続きは後で読めます）</button>`;
  // Only characters speaking on this line are visible; narrative / player lines are cast-free.
  const currentPortrait=PEOPLE[sp]||STORY_ONLY_CAST[sp]?sp:null;
  const prologueFaces=authoredStoryFaceState('prologue',PROLOGUE,i).faces;
@@ -4753,7 +4755,8 @@ function recoverHome(){
   cancelAnimationFrame(activeTimer);battle=null;dialog=null;view='home';
   render();
 }
-function render(){
+function render(){const _bl=document.getElementById('boot-loading');if(_bl)_bl.remove();
+
   try {
     if(view==='combat'&&battle&&!battle.done){renderCombatFrame(true);return}
     const screen=SCREENS[view]||SCREENS.home;

@@ -3250,3 +3250,6 @@ body:has(.qmap-sheet) .topbar,body:has(.qmap-sheet) .topbar *{pointer-events:non
 .section.intro-pull{display:block}
 .section.intro-pull p{margin:6px 0 0}
 .qmap-card-info strong.near{color:#a87b1f}
+
+.title-intro{margin:14px auto 4px;max-width:520px;text-align:center;font-size:14px;line-height:1.9;color:#dfe8ff;text-shadow:0 1px 6px rgba(6,12,30,.55);}
+.title-points{margin:2px auto 10px;text-align:center;font-size:12px;letter-spacing:.08em;color:#aebadd;text-shadow:0 1px 6px rgba(6,12,30,.55);}
