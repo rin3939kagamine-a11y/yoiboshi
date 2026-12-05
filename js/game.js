@@ -4390,10 +4390,19 @@ function pickupMarkup(){
  const labels={shinonome:'東雲商店街',oldcafe:'旧喫茶街',station:'東雲駅前',school_new:'旧校舎・相談室',seaside:'臨海公園',lighthouse:'旧灯台',tsubaki:'神楽坂 椿',erika:'城ヶ崎 エリカ',kaname:'紫藤 カナメ',kaede:'神楽坂 楓',chapter3_port:'第3章・港',chapter4_city:'第4章・点灯式',new19:'新ヒロイン19人（仮）'};
  return `<section class="gacha-v030-mode-picker" aria-label="募集バナーの選択"><div class="gacha-v030-picker-heading"><b>募集バナー</b><small>出会い済みの対象のみ表示</small></div><div class="gacha-v030-mode-scroll"><button class="gacha-v030-choice ${chosen==='normal'?'selected':''}" aria-pressed="${chosen==='normal'}" onclick="setGachaMode('normal')">通常募集</button>${NEW_HERO_IDS_V0500.some(id=>isV0500Revealed(id))?`<button class="gacha-v030-choice ${chosen==='new19'?'selected':''}" aria-pressed="${chosen==='new19'}" onclick="setGachaMode('new19')">新ヒロイン19人 <small>仮配分</small></button>`:''}${active.map(group=>`<button class="gacha-v030-choice ${chosen===group?'selected':''}" aria-pressed="${chosen===group}" onclick="setGachaMode('${group}')">${labels[group]} <small>残り${PICKUP_DAYS-(S.love.day-S.pickupStartDay[group])}日</small></button>`).join('')}</div>${chosen==='normal'?'':`<p class="gacha-v030-pickup-info">${chosen==='new19'?'新ヒロイン専用の仮募集枠。ユニット別の排出率を維持し、旧SR80%枠をR80%として表示します。':labels[chosen]+'の対象キャラは同じレアリティ内で選択重み3倍。レアリティ別確率は変わりません。'}</p>`}</section>`;
 }
+function unseenPeopleMarkup(pool){
+ const fullPool=gachaMode==='new19'?NEW19_GACHA_POOL:NORMAL_GACHA_POOL;
+ const avail=new Set(pool.map(u=>u.person));
+ const seen=new Set();const unseen=[];
+ for(const u of fullPool){if(avail.has(u.person)||seen.has(u.person))continue;if(typeof STORY_UNAPPEARED_149!=='undefined'&&STORY_UNAPPEARED_149.has(u.person))continue;seen.add(u.person);unseen.push(u.person);}
+ if(!unseen.length)return '';
+ const tiles=unseen.slice(0,12).map(pid=>`<div class="gacha-v030-unit-item unseen"><img loading="lazy" src="${characterIcon(pid)}" alt=""><span><b>？？？</b><small>まだ見ぬ人</small></span><em>？</em></div>`).join('');
+ return `<section class="gacha-v030-rarity-block"><h4>まだ見ぬ人 <small>${unseen.length}人</small></h4><p class="gacha-v030-small-note">物語を進めると、この募集で出会える人が増えていきます。</p><div class="gacha-v030-unit-grid">${tiles}</div></section>`;
+}
 function recruitmentLineupMarkup(){
  const pool=availableNormalPool();
  const rarities=gachaMode==='new19'?['UR','SSR','R']:['UR','SSR','SR','R'];
- return `<details class="recruit-directory gacha-v030-directory"><summary>募集可能ユニット <small>${pool.length}体・タップして確認</small></summary><div class="directory-content"><p class="gacha-v030-small-note">現在のストーリー進行で、選択中の募集枠から排出されるユニットです。</p>${rarities.map(rarity=>{const group=pool.filter(u=>u.rarity===rarity);return group.length?`<section class="gacha-v030-rarity-block"><h4>${rarity} <small>${group.length}体</small></h4><div class="gacha-v030-unit-grid">${group.map(u=>`<div class="gacha-v030-unit-item"><img loading="lazy" src="${unitIcon(u)||unitCardArt(u)}" alt=""><span><b>${esc(person(u).name)}</b><small>${esc(u.title)}</small></span><em>${u.rarity}</em></div>`).join('')}</div></section>`:''}).join('')}</div></details>`;
+ return `<details class="recruit-directory gacha-v030-directory"><summary>募集可能ユニット <small>${pool.length}体・タップして確認</small></summary><div class="directory-content"><p class="gacha-v030-small-note">現在のストーリー進行で、選択中の募集枠から排出されるユニットです。</p>${rarities.map(rarity=>{const group=pool.filter(u=>u.rarity===rarity);return group.length?`<section class="gacha-v030-rarity-block"><h4>${rarity} <small>${group.length}体</small></h4><div class="gacha-v030-unit-grid">${group.map(u=>`<div class="gacha-v030-unit-item"><img loading="lazy" src="${unitIcon(u)||unitCardArt(u)}" alt=""><span><b>${esc(person(u).name)}</b><small>${esc(u.title)}</small></span><em>${u.rarity}</em></div>`).join('')}</div></section>`:''}).join('')}${unseenPeopleMarkup(pool)}</div></details>`;
 }
 function recruitmentDetailsMarkup(){
  const rates=gachaMode==='new19'?NEW19_RATE:RATE;
