@@ -24,15 +24,66 @@
      +'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>所持コイン <b>'+fmt(gold())+'</b></span>'
      +'<button type="button" class="btn" onclick="openCasino()">カジノに入る</button></div></section>';
  }
+ /* ---------- 出現判定（カジノ編 q666 が開いたら出現） ---------- */
+ function casinoAppeared(){
+   try{
+     if(S.quests&&S.quests['q666']&&(S.quests['q666'].complete||S.quests['q666'].started))return true;
+     if(S.storyFlags&&S.storyFlags['q666_intro'])return true;
+     var q=(typeof QUEST_BY_ID!=='undefined')?QUEST_BY_ID['q666']:null;
+     if(q&&typeof questUnlocked==='function'&&questUnlocked(q))return true;
+     return false;
+   }catch(_){ return false; }
+ }
+
+ /* ---------- カジノ専用マップ ---------- */
+ function mapOverlay(){
+   var el=document.getElementById('casino-map-overlay');
+   if(el)return el;
+   el=document.createElement('div'); el.id='casino-map-overlay'; el.className='casino-top-overlay'; el.style.display='none';
+   el.innerHTML='<div class="casino-top-card">'
+     +'<span class="v025-demo-label" style="color:#f3c66a">CASINO TOP</span>'
+     +'<h2 class="casino-top-title">LUNA RABBIT</h2>'
+     +'<p class="casino-top-sub">カジノ「ルナ・ラビット」</p>'
+     +'<div class="casino-top-emblem">🐰</div>'
+     +'<p class="casino-top-flavor">月兎島いちばんの夜遊び場。<br>遊びたいゲームのダイヤを押してください。</p>'
+     +'<div class="casino-top-diamonds">'
+     +'<button type="button" class="casino-dia" onclick="closeCasinoMap();openCasino();casinoTab(\'slot\')"><span>スロット<br><small>SLOT</small></span></button>'
+     +'<button type="button" class="casino-dia" onclick="closeCasinoMap();openCasino();casinoTab(\'hl\')"><span>ハイ＆ロー<br><small>HIGH &amp; LOW</small></span></button>'
+     +'<button type="button" class="casino-dia" onclick="closeCasinoMap();openCasino();casinoTab(\'roulette\')"><span>ルーレット<br><small>ROULETTE</small></span></button>'
+     +'<button type="button" class="casino-dia" onclick="closeCasinoMap();openCasino();casinoTab(\'keiba\')"><span>競馬<br><small>KEIBA</small></span></button>'
+     +'</div>'
+     +'<div class="casino-top-actions">'
+     +'<span class="casino-top-gold">所持コイン <b id="casino-top-gold">―</b></span>'
+     +'<button type="button" class="btn outline casino-top-back" onclick="closeCasinoMap()">マップにもどる</button>'
+     +'</div></div>';
+   document.body.appendChild(el);
+   return el;
+ }
+ window.openCasinoMap=function(){ ensureStyle(); mapOverlay().style.display='flex'; try{ var g=document.getElementById('casino-top-gold'); if(g)g.textContent=fmt(gold()); }catch(_){ } };
+ window.closeCasinoMap=function(){ var el=document.getElementById('casino-map-overlay'); if(el)el.style.display='none'; };
+
  var _render=render;
  render=function(){
    var r=_render.apply(this,arguments);
    try{
-     if(typeof view!=='undefined'&&view==='city'&&!document.querySelector('.casino-entry-card')){
-       var head=document.querySelector('.qmap-view .os-quest-head')||document.querySelector('.qmap-view');
-       if(head)head.insertAdjacentHTML('afterend',entryHTML());
+     if(typeof view!=='undefined'&&view==='city'&&casinoAppeared()){
+       var st=stats();
+       if(!st.guideShown){
+         st.guideShown=1; save();
+         if(typeof dialog!=='undefined'){
+           dialog={title:'カジノが出現しました',message:'月兎島のカジノ「ルナ・ラビット」がマップに出現しました。\n章の切り替えの横にある「ルナ・ラビット」のボタンから、カジノのタイトル画面へ行けます。'};
+           _render.apply(this,arguments);
+         }
+       }
      }
-   }catch(_){}
+   var sw=document.querySelector('.qmap-chapter-switch');
+       if(sw&&!sw.querySelector('.casino-map-btn')){
+         var b=document.createElement('button');
+         b.type='button'; b.className='btn mini outline casino-map-btn'; b.textContent='ルナ・ラビット';
+         b.onclick=function(){ window.openCasinoMap(); };
+         sw.appendChild(b);
+       }
+       }catch(_){}
    return r;
  };
 
@@ -64,7 +115,22 @@
    +'.keiba-run{position:absolute;top:2px;height:18px;border-radius:6px;display:grid;place-items:center;font-size:13px;min-width:26px;padding:0 4px;color:#14100a;font-weight:700}'
    +'.keiba-pick{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}'
    +'.keiba-pick button.on{background:#f3c66a;color:#241a00;border-color:#f3c66a}'
-   +'.casino-log{font-size:13px;color:var(--muted);margin-top:8px;white-space:pre-line;text-align:left}';
+   +'.casino-log{font-size:13px;color:var(--muted);margin-top:8px;white-space:pre-line;text-align:left}'
+   +'.casino-map-btn{border-color:#f3c66a;color:#9a6a12;font-weight:800;white-space:nowrap}'
+   +'.casino-top-overlay{position:fixed;inset:0;z-index:1190;background:radial-gradient(circle at 18% 12%,rgba(255,205,92,.35),transparent 42%),radial-gradient(circle at 84% 20%,rgba(255,205,92,.25),transparent 40%),linear-gradient(180deg,#57101f 0%,#3d0a16 55%,#26060f 100%);display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow-y:auto}'
+   +'.casino-top-card{position:relative;width:100%;max-width:560px;color:#ffeecb;text-align:center;padding:26px 18px 22px;border:2px solid #f3c66a;outline:1px solid rgba(243,198,106,.5);outline-offset:5px;border-radius:10px;background:rgba(30,4,10,.45);margin:auto}'
+   +'.casino-top-title{margin:6px 0 2px;font-size:34px;letter-spacing:.12em;color:#f7d774;font-family:Georgia,"Times New Roman",serif;text-shadow:0 2px 0 #7a4d12,0 4px 14px rgba(0,0,0,.6)}'
+   +'.casino-top-sub{margin:0 0 6px;font-size:15px;font-weight:800;color:#ffe9a8}'
+   +'.casino-top-emblem{width:104px;height:104px;margin:10px auto 6px;border-radius:50%;border:3px solid #f3c66a;background:radial-gradient(circle at 50% 35%,#8c1d31,#4a0a18);display:grid;place-items:center;font-size:52px;box-shadow:0 0 34px rgba(243,198,106,.45)}'
+   +'.casino-top-flavor{font-size:13.5px;line-height:1.7;color:#ffe9c9;margin:6px 0 20px}'
+   +'.casino-top-diamonds{display:flex;flex-wrap:wrap;gap:20px 14px;justify-content:center;margin:0 auto 22px;max-width:420px}'
+   +'.casino-dia{width:118px;height:118px;transform:rotate(45deg);background:linear-gradient(145deg,#7e2438,#4a0a18);border:2px solid #f3c66a;border-radius:14px;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.5)}'
+   +'.casino-dia span{transform:rotate(-45deg);color:#ffe9a8;font-weight:800;font-size:14.5px;line-height:1.35;text-align:center}'
+   +'.casino-dia small{font-size:9.5px;letter-spacing:.14em;color:#f3c66a}'
+   +'.casino-dia:active{filter:brightness(1.25)}'
+   +'.casino-top-actions{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}'
+   +'.casino-top-gold{font-size:14px;color:#ffe9a8}'
+   +'.casino-top-back{border-color:#f3c66a;color:#ffe9a8;background:rgba(0,0,0,.25)}';
    document.head.appendChild(st);
  }
  function overlay(){
