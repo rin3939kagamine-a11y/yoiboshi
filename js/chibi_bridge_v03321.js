@@ -64,9 +64,9 @@
    // The existing harukaRole values are unchanged; no new enemy is created.
    if(b.qid==='q24'){
      if(e.harukaRole==='real')
-       return {src:'assets/enemies/boss_stand/haruka_normal.webp',catalogueId:'kirishima_haruka'};
+       return {src:'assets/enemies/boss_stand/haruka_gothic.webp',catalogueId:'kirishima_haruka'};
      if(e.harukaRole==='shadow')
-       return {src:'assets/enemies/boss_stand/haruka_normal.webp',catalogueId:'haruka_npc_fake'};
+       return {src:'assets/enemies/boss_stand/haruka_gothic.webp',catalogueId:'haruka_npc_fake'};
    }
    return null;
  }
