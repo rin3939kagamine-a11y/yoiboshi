@@ -1,0 +1,89 @@
+/* 宵星の契約者 ももかボイス v1
+ * ホーム画面でももかが表示されているとき、表示中のセリフに対応する声を鳴らす。
+ * ちび戦闘でももかが攻撃・被ダメージしたときに掛け声を鳴らす。
+ * 音量と消音はゲーム本体の音設定（効果音）に従う。進行や計算には触らない。 */
+(function(){
+  'use strict';
+  var DIR = 'assets/audio/voice/';
+  var ATK = [DIR + 'momoka_attack1.mp3', DIR + 'momoka_attack2.mp3'];
+  var DMG = DIR + 'momoka_damage1.mp3';
+  var atkFlip = 0, lastDmg = 0, lastLine = '';
+  function volume(){
+    try{
+      if(typeof AudioDirector === 'undefined' || !AudioDirector.snapshot) return 0;
+      var snap = AudioDirector.snapshot();
+      if(!snap || !snap.unlocked) return 0;
+      var v = snap.volume || {};
+      if(v.muted) return 0;
+      return (Number(v.sfx) || 0) / 100;
+    }catch(e){ return 0; }
+  }
+  function play(path){
+    var v = volume();
+    if(v <= 0 || !path) return;
+    try{
+      var a = new Audio(path);
+      a.volume = v;
+      var p = a.play();
+      if(p && typeof p.catch === 'function') p.catch(function(){});
+    }catch(e){/* silent */}
+  }
+  function isMomoka(id){
+    id = String(id || '');
+    return id === 'momoka' || id.indexOf('momoka_') === 0;
+  }
+  function hookChibi(){
+    if(typeof YoiChibi === 'undefined' || !YoiChibi.mount || YoiChibi.__voiceHooked) return;
+    var orig = YoiChibi.mount;
+    YoiChibi.mount = function(stage, members, options){
+      var api = orig.apply(this, arguments);
+      if(api && typeof api.attack === 'function'){
+        var oa = api.attack;
+        api.attack = function(id){
+          if(isMomoka(id)){ play(ATK[atkFlip % ATK.length]); atkFlip++; }
+          return oa.apply(this, arguments);
+        };
+      }
+      if(api && typeof api.hurt === 'function'){
+        var oh = api.hurt;
+        api.hurt = function(id){
+          if(isMomoka(id)){
+            var now = Date.now();
+            if(now - lastDmg > 900){ lastDmg = now; play(DMG); }
+          }
+          return oh.apply(this, arguments);
+        };
+      }
+      return api;
+    };
+    YoiChibi.__voiceHooked = true;
+  }
+  function checkHome(){
+    var el = document.querySelector('.mock-dialogue-text');
+    if(!el){ lastLine = ''; return; }
+    try{
+      if(typeof lobbySelected === 'undefined' || lobbySelected !== 'momoka') return;
+      if(typeof homeWords === 'undefined' || typeof heroAff === 'undefined' || typeof heroStageNo === 'undefined') return;
+      var text = (el.textContent || '').trim();
+      if(!text || text === lastLine) return;
+      var lines = homeWords('momoka');
+      var idx = lines.indexOf(text);
+      if(idx < 0) return; // タッチ反応などの専用セリフは対象外
+      lastLine = text;
+      if(idx === 3){ play(DIR + 'momoka_home_hint.mp3'); return; }
+      var stage = heroStageNo(heroAff('momoka'));
+      play(DIR + 'momoka_home_' + stage + '_' + idx + '.mp3');
+    }catch(e){/* silent */}
+  }
+  function install(){
+    hookChibi();
+    if(window.MutationObserver){
+      var root = document.getElementById('app') || document.body;
+      if(root) new MutationObserver(function(){ checkHome(); }).observe(root, {childList: true, subtree: true, characterData: true});
+    }
+    document.addEventListener('click', function(){ setTimeout(checkHome, 0); }, true);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install);
+  else install();
+  window.MomokaVoice = { checkHome: checkHome };
+})();
