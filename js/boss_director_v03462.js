@@ -40,7 +40,7 @@
    ult:{name:'紫煙の大売り出し',warn:'イブキが小瓶を一斉に掲げた……！',mul:1.6},
    retort:[['saki','「その小瓶で、どれだけの人の想いを売ったの。」'],['yuzu','「お姉ちゃんの声、もう奪わせない！」'],['you','「もうやめよう、イブキ。」']],
    defeat:'「……あーあ。割れちゃった。あたしの、全部。」'},
-  q24:{id:'haruka',name:'霧島 ハルカ',title:'仮面の契約者',art:'assets/enemies/boss_stand/haruka_normal.webp',hp:2.5,
+  q24:{id:'haruka',name:'霧島 ハルカ',title:'仮面の契約者',art:'assets/enemies/boss_stand/haruka_gothic.webp',hp:2.5,
    intro:'「せっかくのお祭りなんだから、もっと楽しもうよ。……ね、誰が本物か、当ててみて？」',
    hp75:'「あはは、見つかっちゃった。でも、まだまだ踊れるよ。」',
    hp50:'「……痛いなあ。そんなに必死になって、何を守ってるの？」',
