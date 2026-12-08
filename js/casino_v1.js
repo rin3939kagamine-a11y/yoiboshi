@@ -75,15 +75,15 @@
            _render.apply(this,arguments);
          }
        }
-     }
-   var sw=document.querySelector('.qmap-chapter-switch');
+       var sw=document.querySelector('.qmap-chapter-switch');
        if(sw&&!sw.querySelector('.casino-map-btn')){
          var b=document.createElement('button');
          b.type='button'; b.className='btn mini outline casino-map-btn'; b.textContent='ルナ・ラビット';
          b.onclick=function(){ window.openCasinoMap(); };
          sw.appendChild(b);
        }
-       }catch(_){}
+     }
+   }catch(_){}
    return r;
  };
 

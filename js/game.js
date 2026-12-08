@@ -382,7 +382,7 @@ const PICKUP_DAYS=7, PICKUP_WEIGHT=3;
 function heroineOwned(person,save=S){return Object.keys(save.owned||{}).some(id=>BYID[id]?.person===person&&(!CHAPTER2_ALL_HERO_IDS.includes(person)||!isChapter2ReservedTrial(BYID[id])))}
 function kanameSRUnlocked(save=S){return !!save?.bondRead?.kaname?.[1]}
 function visibleUnitV026(u,save=S){return !!u&&heroV0690Visible(u.person,save)&&!RETIRED_R_TO_SR[u.id]&&(!NEW_HERO_IDS_V027.includes(u.person)||isV027HeroRevealed(u.person,save))&&(!NEW_HERO_IDS_V028.includes(u.person)||isV028HeroRevealed(u.person,save))&&(!NEW_HERO_IDS_V0420.includes(u.person)||isV0420Revealed(u.person,save))&&isV0420Revealed(u.id,save)&&!RETIRED_GACHA_UNITS.has(u.id)&&(!NEW_HERO_IDS_V0500.includes(u.person)||isV0500Revealed(u.person,save))&&(!NEW_HERO_IDS_V0870.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0880.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0890.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0900.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0910.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0920.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0930.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0940.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0950.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0960.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0970.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V1080.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V1090.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V1100.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V1110.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V1120.includes(u.person)||heroineStoryRevealed(u.person,save))}
-function recruitEligibleUnit(u,save=S){return visibleUnitV026(u,save)&&storyAppearanceOk(u.person,save)&&(!NEW_HERO_IDS_V0810.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0830.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0840.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0850.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0860.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0880.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0890.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0900.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0910.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0920.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0930.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0940.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0950.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0960.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0970.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V1080.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V1090.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V1100.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V1110.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V1120.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V027.includes(u.person)||isV027HeroRevealed(u.person,save))&&(u.person!=='nagi'||!!save.quests?.q6?.complete)&&(!DISTRICT_HERO_IDS.includes(u.person)||(SHINONOME_HERO_IDS.includes(u.person)?!!save.shinonomeMet:OLDCAFE_HERO_IDS.includes(u.person)?!!save.oldcafeMet:STATION_HERO_IDS.includes(u.person)?!!save.stationMet:SCHOOL_HERO_IDS.includes(u.person)?!!save.schoolMet:OFFICE_HERO_IDS.includes(u.person)?!!save.officeMet:SEASIDE_HERO_IDS.includes(u.person)?!!save.seasideMet:CHAPTER2_ALL_HERO_IDS.includes(u.person)?(u.person==='tsubaki'?!!save.tsubakiMet:u.person==='erika'?!!save.erikaMet:u.person==='kaname'?!!save.kanameMet:!!save.kaedeMet):!!save.lighthouseMet))}
+function recruitEligibleUnit(u,save=S){return visibleUnitV026(u,save)&&storyAppearanceOk(u.person,save)&&(!NEW_HERO_IDS_V0810.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0830.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0840.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0850.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0860.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0880.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0890.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0900.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0910.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0920.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0930.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0940.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0950.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0960.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V0970.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V1080.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V1090.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V1100.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V1110.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V1120.includes(u.person)||heroineStoryRevealed(u.person,save))&&(!NEW_HERO_IDS_V027.includes(u.person)||isV027HeroRevealed(u.person,save))&&(u.person!=='nagi'||!!save.quests?.q6?.complete)&&(!DISTRICT_HERO_IDS.includes(u.person)||(SHINONOME_HERO_IDS.includes(u.person)?personMet(save,u.person):OLDCAFE_HERO_IDS.includes(u.person)?personMet(save,u.person):STATION_HERO_IDS.includes(u.person)?personMet(save,u.person):SCHOOL_HERO_IDS.includes(u.person)?personMet(save,u.person):OFFICE_HERO_IDS.includes(u.person)?personMet(save,u.person):SEASIDE_HERO_IDS.includes(u.person)?personMet(save,u.person):CHAPTER2_ALL_HERO_IDS.includes(u.person)?(u.person==='tsubaki'?!!save.tsubakiMet:u.person==='erika'?!!save.erikaMet:u.person==='kaname'?!!save.kanameMet:!!save.kaedeMet):!!save.lighthouseMet))}
 const STORY_UNAPPEARED_149=new Set(['ageha','aikawa_moko','airi','aizawa_tomomi','akagi_akari','ando_rio','arisa','asuka','ayane','ayu','chako','chizuru','cocoa','emiri','enomoto_sara','fujimiya_suzuka','fujiwara_shouko','fushimi_chigusa','futaba_hiiro','futaba_shiroha','fuyutsuki_haru','hasebe_kairi','hayakawa_aoba','hayashi_meirei','himari','himekawa_maria','hinako','honjo_iroha','hoshimiya_nemu','hozuki_kuroe','ichijo_maki','ishikawa_an','iwakiri_tsubasa','jun','kajiwara_shiho','kanna','kanoko','karasuma_yoru','kasumi','kawai_nagisa','kei','kirari','kisaragi_yuno','kohaku','koharu','komachi','komiya_anna','konatsu','kondo_momiji','koyori','kozue','kumagai_fuuka','kumano_miku','kuroda_yuki','kuromiya_sera','kurose_noa','lira','mahiru','maya','michiru','miharu','miki','minase_ririka','mio','mirei','mishima_yuuka','miura_nanami','miyake_marika','miyoshi_amane','mizore','moe','momomiya_yumeka','momozawa_ayame','murasame_tsuyu','nagumo_kokona','nana','nao','natsukawa_yu','nekomiya_rara','ninomiya_sayo','nishizawa_shiori','nodoka','nogi_sarasa','nozomi','ogawa_haruhi','oikawa_shion','onishi_ria','oribe_niko','otowa_yuko','ou_meirin','ramu','ribon','riko','rion','rise','roze','ruru','ryo','saeki_tomoka','sakakibara_kaho','sakuraba_rikako','sanjo_ryoko','sawada_sango','shieru','shimizu_satomi','shimotsuki_kirara','shio','shiomi_umi','shirahama_ranran','shirai_tsubasa','shiratori_kanade','shirogane_yotsuha','shizuku','sora','subaru','suzuhara_hinano','suzumiya_mia','takagi_amu','takamine_sayaka','takashiro_ruka','takizawa_eri','tanabe_hinata','tia','todo_megumi','tomita_natsuki','tsukasa','tsumugi','tsurumi_asahi','urushibara_sae','utsugi_nayu','utsunomiya_jessica','wakabayashi_asumi','yaku_homura','yanagida_kotone','yano_sana','yasuhara_ito','yozakura_riri','yuasa_mayu','yui','yuki_chieri','yuna','yura','yuria']); // 項目51: 本編（CHAPTER_STORIES）に台詞がない人物
 
 const RETIRED_GACHA_UNITS=new Set(['aoi_dark_star']); // 物語改変: 黒い灯の葵は新規排出しない（既存所持はそのまま使える）
@@ -427,10 +427,10 @@ const DUNGEON_QUESTS_V1=[
 const QUESTS=[
 {id:'q1',name:'商店街の時計音',location:'東雲商店街',lead:'夕暮れの商店街に、どこからともなく古い時計の音が響いている。',clues:['古い街路時計の写真を確認した。今の時刻と音の回数が合わない。','星灯で残響の位置を特定。誰かの記憶が現象を強めているようだ。'],report:'市役所に住民の避難支援を要請。相談室は残響の鎮静へ向かう。',reward:550,enemy:'残響の擬似体',waves:2,chapter:0,requires:[],baseHp:62,baseAtk:7},
 {id:'q2',name:'閉店したカフェの灯り',location:'西通り・旧喫茶街',lead:'閉店したカフェの明かりが、夕方だけ点灯するという相談が届いた。',clues:['当時の写真と現在の景色を照合。過去の店内が重なって見える。','星灯に不自然な増幅波形が記録された。何者かが干渉した痕跡かもしれない。'],report:'付近の安全を確保。相談室が擬似体を鎮め、現象の記録を保管する。',reward:800,enemy:'増幅された擬似体',waves:4,chapter:0,requires:['q1'],baseHp:77,baseAtk:9},
-{id:'q3',name:'消えない踏切の警報',location:'東雲駅前',lead:'廃線の踏切から警報音が続く。朱音が周辺の避難誘導を始めている。',clues:['朱音「こちらは通行止めにしたよ！ 相談室は警報の発生位置を確認して！」。使われていない遮断機が、誰もいない線路を閉ざし続けている。','星灯の解析では、警報の音が鳴るたびに波形が意図的に押し上げられていた。増幅の痕跡はカフェで見つかったものと一致する。'],report:'朱音が住民を安全な区域へ案内した。相談室は警報に引き寄せられた擬似体を鎮静する。',reward:950,enemy:'踏切の残響核',waves:3,chapter:1,requires:['q2'],baseHp:84,baseAtk:10},
-{id:'q4',name:'誰もいない教室の黒板',location:'旧宵星第二小学校',lead:'夜ごとに黒板へ文字が現れる閉校舎。千夏が昔この学校に通っていたと言う。',clues:['千夏「ここ、昔通ってたんだ。廊下のにおい、まだ覚えてる」。文字は誰かを呼んでいるようで、毎晩少しずつ増えていた。','星灯に映った黒板の文字は、ある時刻と場所を示していた。監視記録の端に白峰凪に似た影が一瞬だけ映るが、すぐに消える。'],report:'文字を媒介に現れた、硬い殻を持つ擬似体が教室をふさぐ。千夏とともに避難経路を確保する。',reward:1000,enemy:'黒板を守る擬似体',waves:3,chapter:1,requires:['q3'],baseHp:96,baseAtk:11},
-{id:'q5',name:'止まった観覧車',location:'宵星臨海公園',lead:'閉園した遊園地の観覧車に、一晩中明かりがともる。小学校で見つけた時刻と符合している。',clues:['動かない観覧車の下で、凪が現れた。凪「……これ以上、近づかないほうがいい」。返事を待たずに、暗い通路へ姿を消す。','星灯で電源のないゴンドラの灯りを追うと、すべての残響が港側へ向かうのが分かった。増幅の発生源は、旧灯台の方角にある。'],report:'公園内に残る擬似体を鎮め、港へ向かう調査ルートを確保する。',reward:1100,enemy:'回転する残響核',waves:4,chapter:1,requires:['q4'],baseHp:107,baseAtk:12},
-{id:'q6',name:'宵の星灯台',location:'宵星港・旧灯台',lead:'港の旧灯台に、不自然な増幅波形が集まっている。相談室は最も強い擬似体との対峙を決める。',clues:['玲奈「入り口は確保します。ここから先は、足元にも気をつけてください」。葵が機材を確認し、全員の星灯を同期させた。','星灯の観測値は危険域に達した。波形の中心に、これまでとは桁違いの擬似体が形成されている。外部から干渉した痕跡は残っているが、操作者は特定できない。'],report:'朱音が港の立入制限を継続。相談室は星灯の共鳴を抑えながら、灯台の擬似体を鎮静する。',reward:1500,enemy:'灯台の巨大擬似体',waves:4,chapter:1,requires:['q5'],baseHp:124,baseAtk:13},
+{id:'q3',name:'消えない踏切の警報',location:'東雲駅前',lead:'廃線の踏切から警報音が続く。朱音が周辺の避難誘導を始めている。',clues:['朱音が踏切の手前を通行止めにした。使われていない遮断機が、誰もいない線路を閉ざし続けている。','星灯の解析では、警報の音が鳴るたびに波形が意図的に押し上げられていた。増幅の痕跡はカフェで見つかったものと一致する。'],report:'朱音が住民を安全な区域へ案内した。相談室は警報に引き寄せられた擬似体を鎮静する。',reward:950,enemy:'踏切の残響核',waves:3,chapter:1,requires:['q2'],baseHp:84,baseAtk:10},
+{id:'q4',name:'誰もいない教室の黒板',location:'旧宵星第二小学校',lead:'夜ごとに黒板へ文字が現れる閉校舎。千夏が昔この学校に通っていたと言う。',clues:['千夏はこの学校の卒業生で、廊下のにおいまで覚えているという。黒板の文字は誰かを呼んでいるようで、毎晩少しずつ増えていた。','星灯に映った黒板の文字は、毎晩同じ時刻と、小さな観覧車の絵だった。監視記録の端に、白い髪の少女の影が一瞬だけ映り、すぐに消える。'],report:'文字を媒介に現れた、硬い殻を持つ擬似体が教室をふさぐ。千夏とともに避難経路を確保する。',reward:1000,enemy:'黒板を守る擬似体',waves:3,chapter:1,requires:['q3'],baseHp:96,baseAtk:11},
+{id:'q5',name:'止まった観覧車',location:'宵星臨海公園',lead:'閉園した遊園地の観覧車に、一晩中明かりがともる。小学校で見つけた時刻と符合している。',clues:['動かない観覧車の下に、白峰凪が現れた。「これ以上、近づかないほうがいい」とだけ告げると、返事を待たずに暗い通路へ消えた。','星灯で電源のないゴンドラの灯りを追うと、すべての残響が港側へ向かうのが分かった。増幅の発生源は、旧灯台の方角にある。'],report:'公園内に残る擬似体を鎮め、港へ向かう調査ルートを確保する。',reward:1100,enemy:'回転する残響核',waves:4,chapter:1,requires:['q4'],baseHp:107,baseAtk:12},
+{id:'q6',name:'宵の星灯台',location:'宵星港・旧灯台',lead:'港の旧灯台に、不自然な増幅波形が集まっている。相談室は最も強い擬似体との対峙を決める。',clues:['玲奈が灯台の入り口を確保した。葵は観測器を、責任者が預かる星灯に同期させた。','星灯の観測値は危険域に達した。波形の中心に、これまでとは桁違いの擬似体が形成されている。外部から干渉した痕跡は残っているが、操作者は特定できない。'],report:'朱音が港の立入制限を継続。相談室は星灯の共鳴を抑えながら、灯台の擬似体を鎮静する。',reward:1500,enemy:'灯台の巨大擬似体',waves:4,chapter:1,requires:['q5'],baseHp:124,baseAtk:13},
  {id:'q7',name:'消えた姉の部屋',location:'神楽坂家・旧住宅区',lead:'古い伝承を研究する神楽坂椿から、双子の姉・楓が3か月前に失踪したと相談が入る。部屋には楓の筆跡を模した残響が残されていた。',clues:['椿の研究ノートと楓の記録を照合。旧参道の紋様が同じ時刻に描かれている。楓の机の時計は、3か月前の失踪時刻で止まっている。','壁に現れる声は楓本人のものではなく、誰かの記憶に擬態した波形だった。葵の解析では、8年前に春野ゆめが閉じ込められた旧灯台の事件の波形と似ているが、同じ発信源とは断定できない。'],report:'椿と協力して偽りの呼び声を切り離し、楓の資料を保全する。姉の所在はまだ不明。',reward:1650,enemy:'部屋に潜む模倣擬似体',waves:4,chapter:2,requires:['q6'],baseHp:132,baseAtk:14},
  {id:'q8',name:'仮面の夜会',location:'宵星市・夜会場／ルミエール',lead:'エリカの招待状を手掛かりに、仮面姿の契約者が集まる夜会へ潜入する。「黒い星灯」の噂が囁かれている。',clues:['招待状の封蝋には、椿のノートに残された紋様と似た図形が刻まれていた。','会場の監視装置が停止した時間だけ、星灯の反応が不自然に増幅されていた。'],report:'会場で発生した擬似体を鎮静し、参加者を避難させる。黒い星灯の持ち主は特定できない。',reward:1800,enemy:'仮面に宿る影の擬似体',waves:4,chapter:2,requires:['q7'],baseHp:142,baseAtk:15},
  {id:'q9',name:'二人目の契約者',location:'宵星港・倉庫街',lead:'夜会で拾った暗号を追うと、港で別の星灯反応が現れた。マスクの契約者と接触する。',clues:['倉庫に残された星灯の回路は、通常の擬似体の痕跡とは異なる構造だった。','同じ紋様が楓の調査記録にあった。ただし失踪との因果関係は確認できない。'],report:'擬似体を鎮め、契約者・紫藤カナメと接触。楓へ続く手掛かりを得るが、黒幕の正体には届かない。',reward:1950,enemy:'契約反応に寄る異形擬似体',waves:4,chapter:2,requires:['q8'],baseHp:152,baseAtk:16},
@@ -684,7 +684,7 @@ function questUnlocked(q){
  return !intro||!!S.storyFlags?.[intro];
 }
 
-const fresh=()=>({version:1,hero74RevealMode:'story',hero74MeetSeen:{},storyFlags:{prologue:false,chapter1_open:false,chapter1_end:false,chapter2_open:false,q7:false,q8:false,q9:false,q10:false,q11:false,q12:false,chapter2_end:false,chapter3_open:false,q13:false,q14:false,q15:false,q16:false,q17:false,q18:false,chapter3_end:false,chapter4_open:false,q19:false,q20:false,q21:false,q22:false,q23:false,q24:false,chapter4_end:false,chapter5_open:false,q25:false,q26:false,q27:false,q28:false,q29:false,q30:false,chapter5_end:false,chapter6_open:false,q31:false,q32:false,q33:false,q34:false,q35:false,q36:false,chapter6_end:false,chapter7_open:false,q37:false,q38:false,q39:false,q40:false,q41:false,q42:false,chapter7_end:false,chapter8_open:false,q43:false,q44:false,q45:false,q46:false,q47:false,q48:false,chapter8_end:false,chapter9_open:false,q49:false,q50:false,q51:false,q52:false,q53:false,q54:false,chapter9_end:false,chapter10_open:false,q55:false,q56:false,q57:false,q58:false,q59:false,q60:false,chapter10_end:false,chapter11_open:false,q61:false,q62:false,q63:false,q64:false,q65:false,q66:false,chapter11_end:false,chapter12_open:false,q67:false,q68:false,q69:false,q70:false,q71:false,q72:false,chapter12_end:false,chapter13_open:false,q73:false,q74:false,q75:false,q76:false,q77:false,q78:false,chapter13_end:false,chapter14_open:false,q79:false,q80:false,q81:false,q82:false,q83:false,q84:false,chapter14_end:false,chapter15_open:false,q85:false,q86:false,q87:false,q88:false,q89:false,q90:false,chapter15_end:false,chapter16_open:false,q91:false,q92:false,q93:false,q94:false,q95:false,q96:false,chapter16_end:false,chapter17_open:false,q97:false,q98:false,q99:false,q100:false,q101:false,q102:false,chapter17_end:false,chapter18_open:false,q103:false,q104:false,q105:false,q106:false,q107:false,q108:false,chapter18_end:false,chapter19_open:false,q109:false,q110:false,q111:false,q112:false,q113:false,q114:false,chapter19_end:false,chapter20_open:false,q115:false,q116:false,q117:false,q118:false,q119:false,q120:false,chapter20_end:false,chapter21_open:false,q121:false,q122:false,q123:false,q124:false,q125:false,q126:false,chapter21_end:false,chapter22_open:false,q127:false,q128:false,q129:false,q130:false,q131:false,q132:false,chapter22_end:false,chapter23_open:false,q133:false,q134:false,q135:false,q136:false,q137:false,q138:false,chapter23_end:false,chapter24_open:false,q139:false,q140:false,q141:false,q142:false,q143:false,q144:false,chapter24_end:false,chapter25_open:false,q145:false,q146:false,q147:false,q148:false,q149:false,q150:false,chapter25_end:false,chapter26_open:false,q151:false,q152:false,q153:false,q154:false,q155:false,q156:false,chapter26_end:false,chapter27_open:false,q157:false,q158:false,q159:false,q160:false,q161:false,q162:false,chapter27_end:false,chapter28_open:false,q163:false,q164:false,q165:false,q166:false,q167:false,q168:false,chapter28_end:false,chapter29_open:false,q169:false,q170:false,q171:false,q172:false,q173:false,q174:false,chapter29_end:false,chapter30_open:false,q175:false,q176:false,q177:false,q178:false,q179:false,q180:false,chapter30_end:false,chapter31_open:false,q181:false,q182:false,q183:false,q184:false,q185:false,q186:false,chapter31_end:false,chapter32_open:false,q187:false,q188:false,q189:false,q190:false,q191:false,q192:false,chapter32_end:false,chapter33_open:false,q193:false,q194:false,q195:false,q196:false,q197:false,q198:false,chapter33_end:false,chapter34_open:false,q199:false,q200:false,q201:false,q202:false,q203:false,q204:false,chapter34_end:false,chapter35_open:false,q205:false,q206:false,q207:false,q208:false,q209:false,q210:false,chapter35_end:false,chapter36_open:false,q211:false,q212:false,q213:false,q214:false,q215:false,q216:false,chapter36_end:false,chapter37_open:false,q217:false,q218:false,q219:false,q220:false,q221:false,q222:false,chapter37_end:false,chapter38_open:false,q223:false,q224:false,q225:false,q226:false,q227:false,q228:false,chapter38_end:false,chapter39_open:false,q229:false,q230:false,q231:false,q232:false,q233:false,q234:false,chapter39_end:false,chapter40_open:false,q235:false,q236:false,q237:false,q238:false,q239:false,q240:false,chapter40_end:false,chapter41_open:false,q241:false,q242:false,q243:false,q244:false,q245:false,q246:false,chapter41_end:false,chapter42_open:false,q247:false,q248:false,q249:false,q250:false,q251:false,q252:false,chapter42_end:false,chapter43_open:false,q253:false,q254:false,q255:false,q256:false,q257:false,q258:false,chapter43_end:false,chapter44_open:false,q259:false,q260:false,q261:false,q262:false,q263:false,q264:false,chapter44_end:false,chapter45_open:false,q265:false,q266:false,q267:false,q268:false,q269:false,q270:false,chapter45_end:false,chapter46_open:false,q271:false,q272:false,q273:false,q274:false,q275:false,q276:false,chapter46_end:false,chapter47_open:false,q277:false,q278:false,q279:false,q280:false,q281:false,q282:false,chapter47_end:false,chapter48_open:false,q283:false,q284:false,q285:false,q286:false,q287:false,q288:false,chapter48_end:false,chapter49_open:false,q289:false,q290:false,q291:false,q292:false,q293:false,q294:false,chapter49_end:false,chapter50_open:false,q295:false,q296:false,q297:false,q298:false,q299:false,q300:false,chapter50_end:false,chapter51_open:false,q301:false,q302:false,q303:false,q304:false,q305:false,q306:false,chapter51_end:false,chapter52_open:false,q307:false,q308:false,q309:false,q310:false,q311:false,q312:false,chapter52_end:false,chapter53_open:false,q313:false,q314:false,q315:false,q316:false,q317:false,q318:false,chapter53_end:false,chapter54_open:false,q319:false,q320:false,q321:false,q322:false,q323:false,q324:false,chapter54_end:false,chapter55_open:false,q325:false,q326:false,q327:false,q328:false,q329:false,q330:false,chapter55_end:false,chapter56_open:false,q331:false,q332:false,q333:false,q334:false,q335:false,q336:false,chapter56_end:false,chapter57_open:false,q337:false,q338:false,q339:false,q340:false,q341:false,q342:false,chapter57_end:false,chapter58_open:false,q343:false,q344:false,q345:false,q346:false,q347:false,q348:false,chapter58_end:false,chapter59_open:false,q349:false,q350:false,q351:false,q352:false,q353:false,q354:false,chapter59_end:false,chapter60_open:false,q355:false,q356:false,q357:false,q358:false,q359:false,q360:false,chapter60_end:false,chapter61_open:false,q361:false,q362:false,q363:false,q364:false,q365:false,q366:false,chapter61_end:false,chapter62_open:false,q367:false,q368:false,q369:false,q370:false,q371:false,q372:false,chapter62_end:false,chapter63_open:false,q373:false,q374:false,q375:false,q376:false,q377:false,q378:false,chapter63_end:false,chapter64_open:false,q379:false,q380:false,q381:false,q382:false,q383:false,q384:false,chapter64_end:false,chapter65_open:false,q385:false,q386:false,q387:false,q388:false,q389:false,q390:false,chapter65_end:false,chapter66_open:false,q391:false,q392:false,q393:false,q394:false,q395:false,q396:false,chapter66_end:false,chapter67_open:false,q397:false,q398:false,q399:false,q400:false,q401:false,q402:false,chapter67_end:false,chapter68_open:false,q403:false,q404:false,q405:false,q406:false,q407:false,q408:false,chapter68_end:false,chapter69_open:false,q409:false,q410:false,q411:false,q412:false,q413:false,q414:false,chapter69_end:false,chapter70_open:false,q415:false,q416:false,q417:false,q418:false,q419:false,q420:false,chapter70_end:false,chapter71_open:false,q421:false,q422:false,q423:false,q424:false,q425:false,q426:false,chapter71_end:false,chapter72_open:false,q427:false,q428:false,q429:false,q430:false,q431:false,q432:false,chapter72_end:false,chapter73_open:false,q433:false,q434:false,q435:false,q436:false,q437:false,q438:false,chapter73_end:false,chapter74_open:false,q439:false,q440:false,q441:false,q442:false,q443:false,q444:false,chapter74_end:false,chapter75_open:false,q445:false,q446:false,q447:false,q448:false,q449:false,q450:false,chapter75_end:false,chapter76_open:false,q451:false,q452:false,q453:false,q454:false,q455:false,q456:false,chapter76_end:false,chapter77_open:false,q457:false,q458:false,q459:false,q460:false,q461:false,q462:false,chapter77_end:false,chapter78_open:false,q463:false,q464:false,q465:false,q466:false,q467:false,q468:false,chapter78_end:false,chapter79_open:false,q469:false,q470:false,q471:false,q472:false,q473:false,q474:false,chapter79_end:false,chapter80_open:false,q475:false,q476:false,q477:false,q478:false,q479:false,q480:false,chapter80_end:false,chapter81_open:false,q481:false,q482:false,q483:false,q484:false,q485:false,q486:false,chapter81_end:false,chapter82_open:false,q487:false,q488:false,q489:false,q490:false,q491:false,q492:false,chapter82_end:false,chapter83_open:false,q493:false,q494:false,q495:false,q496:false,q497:false,q498:false,chapter83_end:false,chapter84_open:false,q499:false,q500:false,q501:false,q502:false,q503:false,q504:false,chapter84_end:false,chapter85_open:false,q505:false,q506:false,q507:false,q508:false,q509:false,q510:false,chapter85_end:false,chapter86_open:false,q511:false,q512:false,q513:false,q514:false,q515:false,q516:false,chapter86_end:false,chapter87_open:false,q517:false,q518:false,q519:false,q520:false,q521:false,q522:false,chapter87_end:false,chapter88_open:false,q523:false,q524:false,q525:false,q526:false,q527:false,q528:false,chapter88_end:false,chapter89_open:false,q529:false,q530:false,q531:false,q532:false,q533:false,q534:false,chapter89_end:false,chapter90_open:false,q535:false,q536:false,q537:false,q538:false,q539:false,q540:false,chapter90_end:false,chapter91_open:false,q541:false,q542:false,q543:false,q544:false,q545:false,q546:false,chapter91_end:false,chapter92_open:false,q547:false,q548:false,q549:false,q550:false,q551:false,q552:false,chapter92_end:false,chapter93_open:false,q553:false,q554:false,q555:false,q556:false,q557:false,q558:false,chapter93_end:false,chapter94_open:false,q559:false,q560:false,q561:false,q562:false,q563:false,q564:false,chapter94_end:false,chapter95_open:false,q565:false,q566:false,q567:false,q568:false,q569:false,q570:false,chapter95_end:false,chapter96_open:false,q571:false,q572:false,q573:false,q574:false,q575:false,q576:false,chapter96_end:false,chapter97_open:false,q577:false,q578:false,q579:false,q580:false,q581:false,q582:false,chapter97_end:false,chapter98_open:false,q583:false,q584:false,q585:false,q586:false,q587:false,q588:false,chapter98_end:false,chapter99_open:false,q589:false,q590:false,q591:false,q592:false,q593:false,q594:false,chapter99_end:false,chapter100_open:false,q595:false,q596:false,q597:false,q598:false,q599:false,q600:false,chapter100_end:false,chapter101_open:false,q601:false,q602:false,q603:false,q604:false,q605:false,q606:false,chapter101_end:false,chapter102_open:false,q607:false,q608:false,q609:false,q610:false,q611:false,q612:false,chapter102_end:false,chapter103_open:false,q613:false,q614:false,q615:false,q616:false,q617:false,q618:false,chapter103_end:false,chapter104_open:false,q619:false,q620:false,q621:false,q622:false,q623:false,q624:false,chapter104_end:false,chapter105_open:false,q625:false,q626:false,q627:false,q628:false,q629:false,q630:false,chapter105_end:false,chapter106_open:false,q631:false,q632:false,q633:false,q634:false,q635:false,q636:false,chapter106_end:false,chapter107_open:false,q637:false,q638:false,q639:false,q640:false,q641:false,q642:false,chapter107_end:false,chapter108_open:false,q643:false,q644:false,q645:false,q646:false,q647:false,q648:false,chapter108_end:false,chapter109_open:false,q649:false,q650:false,q651:false,q652:false,q653:false,q654:false,chapter109_end:false,chapter110_open:false,q655:false,q656:false,q657:false,q658:false,q659:false,q660:false,chapter110_end:false,chapter111_open:false,q661:false,q662:false,q663:false,q664:false,q665:false,q666:false,chapter111_end:false,chapter112_open:false,q667:false,q668:false,q669:false,q670:false,q671:false,q672:false,chapter112_end:false,chapter113_open:false,q673:false,q674:false,q675:false,q676:false,q677:false,q678:false,chapter113_end:false,chapter114_open:false,q679:false,q680:false,q681:false,q682:false,q683:false,q684:false,chapter114_end:false,chapter115_open:false,q685:false,q686:false,q687:false,q688:false,q689:false,q690:false,chapter115_end:false,chapter116_open:false,q691:false,q692:false,q693:false,q694:false,q695:false,q696:false,chapter116_end:false,chapter117_open:false,q697:false,q698:false,q699:false,q700:false,q701:false,q702:false,chapter117_end:false,chapter118_open:false,q703:false,q704:false,q705:false,q706:false,q707:false,q708:false,chapter118_end:false,chapter119_open:false,q709:false,q710:false,q711:false,q712:false,q713:false,q714:false,chapter119_end:false,chapter120_open:false,q715:false,q716:false,q717:false,q718:false,q719:false,q720:false,chapter120_end:false,chapter121_open:false,q721:false,q722:false,q723:false,q724:false,q725:false,q726:false,chapter121_end:false,chapter122_open:false,q727:false,q728:false,q729:false,q730:false,q731:false,q732:false,chapter122_end:false,chapter123_open:false,q733:false,q734:false,q735:false,q736:false,q737:false,q738:false,chapter123_end:false,chapter124_open:false,q739:false,q740:false,q741:false,q742:false,q743:false,q744:false,chapter124_end:false,chapter125_open:false,q745:false,q746:false,q747:false,q748:false,q749:false,q750:false,chapter125_end:false,chapter126_open:false,q751:false,q752:false,q753:false,q754:false,q755:false,q756:false,chapter126_end:false,chapter127_open:false,q757:false,q758:false,q759:false,q760:false,q761:false,q762:false,chapter127_end:false,chapter128_open:false,q763:false,q764:false,q765:false,q766:false,q767:false,q768:false,chapter128_end:false,chapter129_open:false,q769:false,q770:false,q771:false,q772:false,q773:false,q774:false,chapter129_end:false,chapter130_open:false,q775:false,q776:false,q777:false,q778:false,q779:false,q780:false,chapter130_end:false,chapter131_open:false,q781:false,q782:false,q783:false,q784:false,q785:false,q786:false,chapter131_end:false,chapter132_open:false,q787:false,q788:false,q789:false,q790:false,q791:false,q792:false,chapter132_end:false,chapter133_open:false,q793:false,q794:false,q795:false,q796:false,q797:false,q798:false,chapter133_end:false,chapter134_open:false,q799:false,q800:false,q801:false,q802:false,q803:false,q804:false,chapter134_end:false,chapter135_open:false,q805:false,q806:false,q807:false,q808:false,q809:false,q810:false,chapter135_end:false,chapter136_open:false,q811:false,q812:false,q813:false,q814:false,q815:false,q816:false,chapter136_end:false,chapter137_open:false,q817:false,q818:false,q819:false,q820:false,q821:false,q822:false,chapter137_end:false,chapter138_open:false,q823:false,q824:false,q825:false,q826:false,q827:false,q828:false,chapter138_end:false,chapter139_open:false,q829:false,q830:false,q831:false,q832:false,q833:false,q834:false,chapter139_end:false,chapter140_open:false,q835:false,q836:false,q837:false,q838:false,q839:false,q840:false,chapter140_end:false,chapter141_open:false,q841:false,q842:false,q843:false,q844:false,q845:false,q846:false,chapter141_end:false,chapter142_open:false,q847:false,q848:false,q849:false,q850:false,q851:false,q852:false,chapter142_end:false,chapter143_open:false,q853:false,q854:false,q855:false,q856:false,q857:false,q858:false,chapter143_end:false,chapter144_open:false,q859:false,q860:false,q861:false,q862:false,q863:false,q864:false,chapter144_end:false,chapter145_open:false,q865:false,q866:false,q867:false,q868:false,q869:false,q870:false,chapter145_end:false,chapter146_open:false,q871:false,q872:false,q873:false,q874:false,q875:false,q876:false,chapter146_end:false,chapter147_open:false,q877:false,q878:false,q879:false,q880:false,q881:false,q882:false,chapter147_end:false,chapter148_open:false,q883:false,q884:false,q885:false,q886:false,q887:false,q888:false,chapter148_end:false,chapter149_open:false,q889:false,q890:false,q891:false,q892:false,q893:false,q894:false,chapter149_end:false,chapter150_open:false,q895:false,q896:false,q897:false,q898:false,q899:false,q900:false,chapter150_end:false,chapter151_open:false,q901:false,q902:false,q903:false,q904:false,chapter151_end:false,chapter152_open:false,q905:false,q906:false,q907:false,q908:false,chapter152_end:false,chapter153_open:false,q909:false,q910:false,q911:false,q912:false,chapter153_end:false,chapter154_open:false,q913:false,q914:false,q915:false,q916:false,chapter154_end:false,chapter155_open:false,q917:false,q918:false,q919:false,q920:false,chapter155_end:false,chapter156_open:false,q921:false,q922:false,q923:false,q924:false,chapter156_end:false,chapter157_open:false,q925:false,q926:false,q927:false,q928:false,chapter157_end:false,q3:false,q4:false,q5:false,q6:false,seaside_meet:false,lighthouse_meet:false},gems:10000,gold:1800,pulls:0,owned:{momoka_work:{lv:1,aff:0,lb:0,copies:0},milku_work:{lv:1,aff:0,lb:0,copies:0},akane_work:{lv:1,aff:0,lb:0,copies:0},aoi_work:{lv:1,aff:0,lb:0,copies:0}},party:['momoka_work','milku_work','akane_work','aoi_work'],quests:{},achievements:{},grindRuns:{},gachaPity:0,gachaSrStreak:0,dailyChats:{},love:initialLove(),dailySkips:{date:"",count:0},dailyExpDungeon:{date:"",count:0},chapterChoiceMemory:{},bondRead:{momoka:[false,false,false,false,false],milku:[false,false,false,false,false],...Object.fromEntries(NEW_HERO_IDS.map(id=>[id,[false,false,false,false,false]]))},choiceMemories:{},choiceMemoryDay:{},choiceMemoryShown:{},choiceBattleShown:{},bondLastTopic:{momoka:-1,milku:-1,...Object.fromEntries(NEW_HERO_IDS.map(id=>[id,-1]))},talks:0,selected:'momoka_work',currentQuest:'q1',battleMode:'turn',battleModeOptInV03466:true,mode:'auto',homeFavorite:'momoka',homeUnitId:'momoka_work',playerName:'主人公',questGuideSeen:false,onboarding:{enabled:false,stage:'none',seen:{}},artPose:'dynamic',audio:validAudioSettings(null),gameStarted:false,investigations:{},insightRewards:{},shinonomeMet:false,oldcafeMet:false,oldcafeMeetingProgress:0,stationMet:false,stationMeetingProgress:0,schoolMet:false,schoolMeetingProgress:0,officeMet:false,officeMeetingProgress:0,seasideMet:false,seasideMeetingProgress:0,lighthouseMet:false,lighthouseMeetingProgress:0,tsubakiMet:false,erikaMet:false,kanameMet:false,kaedeMet:false,tsubakiMeetingProgress:0,erikaMeetingProgress:0,kanameMeetingProgress:0,kaedeMeetingProgress:0,sisterTalkSeen:{},chapter3Met:{saki:false,yuzu:false,anzu:false,reiko:false,chiyo:false,nazuna:false},chapter4Met:Object.fromEntries(NEW_HERO_IDS_V028.map(id=>[id,false])),heroSelectTickets:1,heroSelectTicketGranted:true,pickupStartDay:{shinonome:null,oldcafe:null,station:null,school_new:null,seaside:null,lighthouse:null,tsubaki:null,erika:null,kaname:null,kaede:null,chapter3_port:null,chapter4_city:null}});
+const fresh=()=>({version:1,hero74RevealMode:'story',hero74MeetSeen:{},storyFlags:{prologue:false,chapter1_open:false,chapter1_end:false,chapter2_open:false,q7:false,q8:false,q9:false,q10:false,q11:false,q12:false,chapter2_end:false,chapter3_open:false,q13:false,q14:false,q15:false,q16:false,q17:false,q18:false,chapter3_end:false,chapter4_open:false,q19:false,q20:false,q21:false,q22:false,q23:false,q24:false,chapter4_end:false,chapter5_open:false,q25:false,q26:false,q27:false,q28:false,q29:false,q30:false,chapter5_end:false,chapter6_open:false,q31:false,q32:false,q33:false,q34:false,q35:false,q36:false,chapter6_end:false,chapter7_open:false,q37:false,q38:false,q39:false,q40:false,q41:false,q42:false,chapter7_end:false,chapter8_open:false,q43:false,q44:false,q45:false,q46:false,q47:false,q48:false,chapter8_end:false,chapter9_open:false,q49:false,q50:false,q51:false,q52:false,q53:false,q54:false,chapter9_end:false,chapter10_open:false,q55:false,q56:false,q57:false,q58:false,q59:false,q60:false,chapter10_end:false,chapter11_open:false,q61:false,q62:false,q63:false,q64:false,q65:false,q66:false,chapter11_end:false,chapter12_open:false,q67:false,q68:false,q69:false,q70:false,q71:false,q72:false,chapter12_end:false,chapter13_open:false,q73:false,q74:false,q75:false,q76:false,q77:false,q78:false,chapter13_end:false,chapter14_open:false,q79:false,q80:false,q81:false,q82:false,q83:false,q84:false,chapter14_end:false,chapter15_open:false,q85:false,q86:false,q87:false,q88:false,q89:false,q90:false,chapter15_end:false,chapter16_open:false,q91:false,q92:false,q93:false,q94:false,q95:false,q96:false,chapter16_end:false,chapter17_open:false,q97:false,q98:false,q99:false,q100:false,q101:false,q102:false,chapter17_end:false,chapter18_open:false,q103:false,q104:false,q105:false,q106:false,q107:false,q108:false,chapter18_end:false,chapter19_open:false,q109:false,q110:false,q111:false,q112:false,q113:false,q114:false,chapter19_end:false,chapter20_open:false,q115:false,q116:false,q117:false,q118:false,q119:false,q120:false,chapter20_end:false,chapter21_open:false,q121:false,q122:false,q123:false,q124:false,q125:false,q126:false,chapter21_end:false,chapter22_open:false,q127:false,q128:false,q129:false,q130:false,q131:false,q132:false,chapter22_end:false,chapter23_open:false,q133:false,q134:false,q135:false,q136:false,q137:false,q138:false,chapter23_end:false,chapter24_open:false,q139:false,q140:false,q141:false,q142:false,q143:false,q144:false,chapter24_end:false,chapter25_open:false,q145:false,q146:false,q147:false,q148:false,q149:false,q150:false,chapter25_end:false,chapter26_open:false,q151:false,q152:false,q153:false,q154:false,q155:false,q156:false,chapter26_end:false,chapter27_open:false,q157:false,q158:false,q159:false,q160:false,q161:false,q162:false,chapter27_end:false,chapter28_open:false,q163:false,q164:false,q165:false,q166:false,q167:false,q168:false,chapter28_end:false,chapter29_open:false,q169:false,q170:false,q171:false,q172:false,q173:false,q174:false,chapter29_end:false,chapter30_open:false,q175:false,q176:false,q177:false,q178:false,q179:false,q180:false,chapter30_end:false,chapter31_open:false,q181:false,q182:false,q183:false,q184:false,q185:false,q186:false,chapter31_end:false,chapter32_open:false,q187:false,q188:false,q189:false,q190:false,q191:false,q192:false,chapter32_end:false,chapter33_open:false,q193:false,q194:false,q195:false,q196:false,q197:false,q198:false,chapter33_end:false,chapter34_open:false,q199:false,q200:false,q201:false,q202:false,q203:false,q204:false,chapter34_end:false,chapter35_open:false,q205:false,q206:false,q207:false,q208:false,q209:false,q210:false,chapter35_end:false,chapter36_open:false,q211:false,q212:false,q213:false,q214:false,q215:false,q216:false,chapter36_end:false,chapter37_open:false,q217:false,q218:false,q219:false,q220:false,q221:false,q222:false,chapter37_end:false,chapter38_open:false,q223:false,q224:false,q225:false,q226:false,q227:false,q228:false,chapter38_end:false,chapter39_open:false,q229:false,q230:false,q231:false,q232:false,q233:false,q234:false,chapter39_end:false,chapter40_open:false,q235:false,q236:false,q237:false,q238:false,q239:false,q240:false,chapter40_end:false,chapter41_open:false,q241:false,q242:false,q243:false,q244:false,q245:false,q246:false,chapter41_end:false,chapter42_open:false,q247:false,q248:false,q249:false,q250:false,q251:false,q252:false,chapter42_end:false,chapter43_open:false,q253:false,q254:false,q255:false,q256:false,q257:false,q258:false,chapter43_end:false,chapter44_open:false,q259:false,q260:false,q261:false,q262:false,q263:false,q264:false,chapter44_end:false,chapter45_open:false,q265:false,q266:false,q267:false,q268:false,q269:false,q270:false,chapter45_end:false,chapter46_open:false,q271:false,q272:false,q273:false,q274:false,q275:false,q276:false,chapter46_end:false,chapter47_open:false,q277:false,q278:false,q279:false,q280:false,q281:false,q282:false,chapter47_end:false,chapter48_open:false,q283:false,q284:false,q285:false,q286:false,q287:false,q288:false,chapter48_end:false,chapter49_open:false,q289:false,q290:false,q291:false,q292:false,q293:false,q294:false,chapter49_end:false,chapter50_open:false,q295:false,q296:false,q297:false,q298:false,q299:false,q300:false,chapter50_end:false,chapter51_open:false,q301:false,q302:false,q303:false,q304:false,q305:false,q306:false,chapter51_end:false,chapter52_open:false,q307:false,q308:false,q309:false,q310:false,q311:false,q312:false,chapter52_end:false,chapter53_open:false,q313:false,q314:false,q315:false,q316:false,q317:false,q318:false,chapter53_end:false,chapter54_open:false,q319:false,q320:false,q321:false,q322:false,q323:false,q324:false,chapter54_end:false,chapter55_open:false,q325:false,q326:false,q327:false,q328:false,q329:false,q330:false,chapter55_end:false,chapter56_open:false,q331:false,q332:false,q333:false,q334:false,q335:false,q336:false,chapter56_end:false,chapter57_open:false,q337:false,q338:false,q339:false,q340:false,q341:false,q342:false,chapter57_end:false,chapter58_open:false,q343:false,q344:false,q345:false,q346:false,q347:false,q348:false,chapter58_end:false,chapter59_open:false,q349:false,q350:false,q351:false,q352:false,q353:false,q354:false,chapter59_end:false,chapter60_open:false,q355:false,q356:false,q357:false,q358:false,q359:false,q360:false,chapter60_end:false,chapter61_open:false,q361:false,q362:false,q363:false,q364:false,q365:false,q366:false,chapter61_end:false,chapter62_open:false,q367:false,q368:false,q369:false,q370:false,q371:false,q372:false,chapter62_end:false,chapter63_open:false,q373:false,q374:false,q375:false,q376:false,q377:false,q378:false,chapter63_end:false,chapter64_open:false,q379:false,q380:false,q381:false,q382:false,q383:false,q384:false,chapter64_end:false,chapter65_open:false,q385:false,q386:false,q387:false,q388:false,q389:false,q390:false,chapter65_end:false,chapter66_open:false,q391:false,q392:false,q393:false,q394:false,q395:false,q396:false,chapter66_end:false,chapter67_open:false,q397:false,q398:false,q399:false,q400:false,q401:false,q402:false,chapter67_end:false,chapter68_open:false,q403:false,q404:false,q405:false,q406:false,q407:false,q408:false,chapter68_end:false,chapter69_open:false,q409:false,q410:false,q411:false,q412:false,q413:false,q414:false,chapter69_end:false,chapter70_open:false,q415:false,q416:false,q417:false,q418:false,q419:false,q420:false,chapter70_end:false,chapter71_open:false,q421:false,q422:false,q423:false,q424:false,q425:false,q426:false,chapter71_end:false,chapter72_open:false,q427:false,q428:false,q429:false,q430:false,q431:false,q432:false,chapter72_end:false,chapter73_open:false,q433:false,q434:false,q435:false,q436:false,q437:false,q438:false,chapter73_end:false,chapter74_open:false,q439:false,q440:false,q441:false,q442:false,q443:false,q444:false,chapter74_end:false,chapter75_open:false,q445:false,q446:false,q447:false,q448:false,q449:false,q450:false,chapter75_end:false,chapter76_open:false,q451:false,q452:false,q453:false,q454:false,q455:false,q456:false,chapter76_end:false,chapter77_open:false,q457:false,q458:false,q459:false,q460:false,q461:false,q462:false,chapter77_end:false,chapter78_open:false,q463:false,q464:false,q465:false,q466:false,q467:false,q468:false,chapter78_end:false,chapter79_open:false,q469:false,q470:false,q471:false,q472:false,q473:false,q474:false,chapter79_end:false,chapter80_open:false,q475:false,q476:false,q477:false,q478:false,q479:false,q480:false,chapter80_end:false,chapter81_open:false,q481:false,q482:false,q483:false,q484:false,q485:false,q486:false,chapter81_end:false,chapter82_open:false,q487:false,q488:false,q489:false,q490:false,q491:false,q492:false,chapter82_end:false,chapter83_open:false,q493:false,q494:false,q495:false,q496:false,q497:false,q498:false,chapter83_end:false,chapter84_open:false,q499:false,q500:false,q501:false,q502:false,q503:false,q504:false,chapter84_end:false,chapter85_open:false,q505:false,q506:false,q507:false,q508:false,q509:false,q510:false,chapter85_end:false,chapter86_open:false,q511:false,q512:false,q513:false,q514:false,q515:false,q516:false,chapter86_end:false,chapter87_open:false,q517:false,q518:false,q519:false,q520:false,q521:false,q522:false,chapter87_end:false,chapter88_open:false,q523:false,q524:false,q525:false,q526:false,q527:false,q528:false,chapter88_end:false,chapter89_open:false,q529:false,q530:false,q531:false,q532:false,q533:false,q534:false,chapter89_end:false,chapter90_open:false,q535:false,q536:false,q537:false,q538:false,q539:false,q540:false,chapter90_end:false,chapter91_open:false,q541:false,q542:false,q543:false,q544:false,q545:false,q546:false,chapter91_end:false,chapter92_open:false,q547:false,q548:false,q549:false,q550:false,q551:false,q552:false,chapter92_end:false,chapter93_open:false,q553:false,q554:false,q555:false,q556:false,q557:false,q558:false,chapter93_end:false,chapter94_open:false,q559:false,q560:false,q561:false,q562:false,q563:false,q564:false,chapter94_end:false,chapter95_open:false,q565:false,q566:false,q567:false,q568:false,q569:false,q570:false,chapter95_end:false,chapter96_open:false,q571:false,q572:false,q573:false,q574:false,q575:false,q576:false,chapter96_end:false,chapter97_open:false,q577:false,q578:false,q579:false,q580:false,q581:false,q582:false,chapter97_end:false,chapter98_open:false,q583:false,q584:false,q585:false,q586:false,q587:false,q588:false,chapter98_end:false,chapter99_open:false,q589:false,q590:false,q591:false,q592:false,q593:false,q594:false,chapter99_end:false,chapter100_open:false,q595:false,q596:false,q597:false,q598:false,q599:false,q600:false,chapter100_end:false,chapter101_open:false,q601:false,q602:false,q603:false,q604:false,q605:false,q606:false,chapter101_end:false,chapter102_open:false,q607:false,q608:false,q609:false,q610:false,q611:false,q612:false,chapter102_end:false,chapter103_open:false,q613:false,q614:false,q615:false,q616:false,q617:false,q618:false,chapter103_end:false,chapter104_open:false,q619:false,q620:false,q621:false,q622:false,q623:false,q624:false,chapter104_end:false,chapter105_open:false,q625:false,q626:false,q627:false,q628:false,q629:false,q630:false,chapter105_end:false,chapter106_open:false,q631:false,q632:false,q633:false,q634:false,q635:false,q636:false,chapter106_end:false,chapter107_open:false,q637:false,q638:false,q639:false,q640:false,q641:false,q642:false,chapter107_end:false,chapter108_open:false,q643:false,q644:false,q645:false,q646:false,q647:false,q648:false,chapter108_end:false,chapter109_open:false,q649:false,q650:false,q651:false,q652:false,q653:false,q654:false,chapter109_end:false,chapter110_open:false,q655:false,q656:false,q657:false,q658:false,q659:false,q660:false,chapter110_end:false,chapter111_open:false,q661:false,q662:false,q663:false,q664:false,q665:false,q666:false,chapter111_end:false,chapter112_open:false,q667:false,q668:false,q669:false,q670:false,q671:false,q672:false,chapter112_end:false,chapter113_open:false,q673:false,q674:false,q675:false,q676:false,q677:false,q678:false,chapter113_end:false,chapter114_open:false,q679:false,q680:false,q681:false,q682:false,q683:false,q684:false,chapter114_end:false,chapter115_open:false,q685:false,q686:false,q687:false,q688:false,q689:false,q690:false,chapter115_end:false,chapter116_open:false,q691:false,q692:false,q693:false,q694:false,q695:false,q696:false,chapter116_end:false,chapter117_open:false,q697:false,q698:false,q699:false,q700:false,q701:false,q702:false,chapter117_end:false,chapter118_open:false,q703:false,q704:false,q705:false,q706:false,q707:false,q708:false,chapter118_end:false,chapter119_open:false,q709:false,q710:false,q711:false,q712:false,q713:false,q714:false,chapter119_end:false,chapter120_open:false,q715:false,q716:false,q717:false,q718:false,q719:false,q720:false,chapter120_end:false,chapter121_open:false,q721:false,q722:false,q723:false,q724:false,q725:false,q726:false,chapter121_end:false,chapter122_open:false,q727:false,q728:false,q729:false,q730:false,q731:false,q732:false,chapter122_end:false,chapter123_open:false,q733:false,q734:false,q735:false,q736:false,q737:false,q738:false,chapter123_end:false,chapter124_open:false,q739:false,q740:false,q741:false,q742:false,q743:false,q744:false,chapter124_end:false,chapter125_open:false,q745:false,q746:false,q747:false,q748:false,q749:false,q750:false,chapter125_end:false,chapter126_open:false,q751:false,q752:false,q753:false,q754:false,q755:false,q756:false,chapter126_end:false,chapter127_open:false,q757:false,q758:false,q759:false,q760:false,q761:false,q762:false,chapter127_end:false,chapter128_open:false,q763:false,q764:false,q765:false,q766:false,q767:false,q768:false,chapter128_end:false,chapter129_open:false,q769:false,q770:false,q771:false,q772:false,q773:false,q774:false,chapter129_end:false,chapter130_open:false,q775:false,q776:false,q777:false,q778:false,q779:false,q780:false,chapter130_end:false,chapter131_open:false,q781:false,q782:false,q783:false,q784:false,q785:false,q786:false,chapter131_end:false,chapter132_open:false,q787:false,q788:false,q789:false,q790:false,q791:false,q792:false,chapter132_end:false,chapter133_open:false,q793:false,q794:false,q795:false,q796:false,q797:false,q798:false,chapter133_end:false,chapter134_open:false,q799:false,q800:false,q801:false,q802:false,q803:false,q804:false,chapter134_end:false,chapter135_open:false,q805:false,q806:false,q807:false,q808:false,q809:false,q810:false,chapter135_end:false,chapter136_open:false,q811:false,q812:false,q813:false,q814:false,q815:false,q816:false,chapter136_end:false,chapter137_open:false,q817:false,q818:false,q819:false,q820:false,q821:false,q822:false,chapter137_end:false,chapter138_open:false,q823:false,q824:false,q825:false,q826:false,q827:false,q828:false,chapter138_end:false,chapter139_open:false,q829:false,q830:false,q831:false,q832:false,q833:false,q834:false,chapter139_end:false,chapter140_open:false,q835:false,q836:false,q837:false,q838:false,q839:false,q840:false,chapter140_end:false,chapter141_open:false,q841:false,q842:false,q843:false,q844:false,q845:false,q846:false,chapter141_end:false,chapter142_open:false,q847:false,q848:false,q849:false,q850:false,q851:false,q852:false,chapter142_end:false,chapter143_open:false,q853:false,q854:false,q855:false,q856:false,q857:false,q858:false,chapter143_end:false,chapter144_open:false,q859:false,q860:false,q861:false,q862:false,q863:false,q864:false,chapter144_end:false,chapter145_open:false,q865:false,q866:false,q867:false,q868:false,q869:false,q870:false,chapter145_end:false,chapter146_open:false,q871:false,q872:false,q873:false,q874:false,q875:false,q876:false,chapter146_end:false,chapter147_open:false,q877:false,q878:false,q879:false,q880:false,q881:false,q882:false,chapter147_end:false,chapter148_open:false,q883:false,q884:false,q885:false,q886:false,q887:false,q888:false,chapter148_end:false,chapter149_open:false,q889:false,q890:false,q891:false,q892:false,q893:false,q894:false,chapter149_end:false,chapter150_open:false,q895:false,q896:false,q897:false,q898:false,q899:false,q900:false,chapter150_end:false,chapter151_open:false,q901:false,q902:false,q903:false,q904:false,chapter151_end:false,chapter152_open:false,q905:false,q906:false,q907:false,q908:false,chapter152_end:false,chapter153_open:false,q909:false,q910:false,q911:false,q912:false,chapter153_end:false,chapter154_open:false,q913:false,q914:false,q915:false,q916:false,chapter154_end:false,chapter155_open:false,q917:false,q918:false,q919:false,q920:false,chapter155_end:false,chapter156_open:false,q921:false,q922:false,q923:false,q924:false,chapter156_end:false,chapter157_open:false,q925:false,q926:false,q927:false,q928:false,chapter157_end:false,q3:false,q4:false,q5:false,q6:false,seaside_meet:false,lighthouse_meet:false},gems:10000,gold:1800,pulls:0,owned:{momoka_work:{lv:1,aff:0,lb:0,copies:0},milku_work:{lv:1,aff:0,lb:0,copies:0},akane_work:{lv:1,aff:0,lb:0,copies:0},aoi_work:{lv:1,aff:0,lb:0,copies:0}},party:['momoka_work','milku_work','akane_work','aoi_work'],quests:{},achievements:{},grindRuns:{},gachaPity:0,gachaSrStreak:0,dailyChats:{},love:initialLove(),dailySkips:{date:"",count:0},dailyExpDungeon:{date:"",count:0},chapterChoiceMemory:{},bondRead:{momoka:[false,false,false,false,false],milku:[false,false,false,false,false],...Object.fromEntries(NEW_HERO_IDS.map(id=>[id,[false,false,false,false,false]]))},choiceMemories:{},choiceMemoryDay:{},choiceMemoryShown:{},choiceBattleShown:{},bondLastTopic:{momoka:-1,milku:-1,...Object.fromEntries(NEW_HERO_IDS.map(id=>[id,-1]))},talks:0,selected:'momoka_work',currentQuest:'q1',battleMode:'turn',battleModeOptInV03466:true,mode:'auto',homeFavorite:'momoka',homeUnitId:'momoka_work',playerName:'主人公',questGuideSeen:false,onboarding:{enabled:false,stage:'none',seen:{}},artPose:'dynamic',audio:validAudioSettings(null),gameStarted:false,investigations:{},insightRewards:{},metPeople:{},shinonomeMet:false,oldcafeMet:false,oldcafeMeetingProgress:0,stationMet:false,stationMeetingProgress:0,schoolMet:false,schoolMeetingProgress:0,officeMet:false,officeMeetingProgress:0,seasideMet:false,seasideMeetingProgress:0,lighthouseMet:false,lighthouseMeetingProgress:0,tsubakiMet:false,erikaMet:false,kanameMet:false,kaedeMet:false,tsubakiMeetingProgress:0,erikaMeetingProgress:0,kanameMeetingProgress:0,kaedeMeetingProgress:0,sisterTalkSeen:{},chapter3Met:{saki:false,yuzu:false,anzu:false,reiko:false,chiyo:false,nazuna:false},chapter4Met:Object.fromEntries(NEW_HERO_IDS_V028.map(id=>[id,false])),heroSelectTickets:1,heroSelectTicketGranted:true,pickupStartDay:{shinonome:null,oldcafe:null,station:null,school_new:null,seaside:null,lighthouse:null,tsubaki:null,erika:null,kaname:null,kaede:null,chapter3_port:null,chapter4_city:null}});
 // SaveStore deliberately reads/writes only KEY. OLD_KEY remains strictly read-only for backup.
 const SaveStore=Object.freeze({
   key:KEY,
@@ -732,6 +732,9 @@ function storyAppearanceOk(id,save=S){
  const q=STORY_APPEARANCE_GATE[id];
  return !!q&&!!save?.quests?.[q]?.complete;
 }
+const STORY_MET_PEOPLE={shinonome_meet:['hiyori','koyori'],oldcafe_meet:['suiran','cocoa'],station_meet:['jun','yui'],school_meet:['fumika','kyoko'],office_meet:['makoto','shino'],seaside_meet:['ena','shio'],walk_shinonome:['kirari','maron'],walk_oldcafe:['lilith','ageha'],walk_station:['riko','koharu','luna','mio'],walk_office:['shizuku'],walk_seaside:['mai','marin']};
+function personMet(save,id){if(save&&save.metPeople&&typeof save.metPeople==='object')return !!save.metPeople[id];return true;}
+function applyMetPeople(id){const ps=STORY_MET_PEOPLE[id];if(!ps)return;if(!S.metPeople||typeof S.metPeople!=='object')S.metPeople={};for(const p of ps)S.metPeople[p]=true;}
 function heroineStoryRevealed(id,save=S){
  if(!heroV0690Visible(id,save))return false;
  if(!storyAppearanceOk(id,save))return false;
@@ -763,12 +766,12 @@ function heroineStoryRevealed(id,save=S){
  if(NEW_HERO_IDS_V1110.includes(id))return !!save?.quests?.[NEW_HERO_REVEAL_V1110[id]]?.complete;
  if(NEW_HERO_IDS_V1120.includes(id))return !!save?.quests?.[NEW_HERO_REVEAL_V1120[id]]?.complete;
  if(id==='nagi')return !!save.quests?.q6?.complete;
- if(SHINONOME_HERO_IDS.includes(id))return !!save.shinonomeMet;
- if(OLDCAFE_HERO_IDS.includes(id))return !!save.oldcafeMet;
- if(STATION_HERO_IDS.includes(id))return !!save.stationMet;
- if(SCHOOL_HERO_IDS.includes(id))return !!save.schoolMet;
- if(OFFICE_HERO_IDS.includes(id))return !!save.officeMet;
- if(SEASIDE_HERO_IDS.includes(id))return !!save.seasideMet;
+ if(SHINONOME_HERO_IDS.includes(id))return personMet(save,id);
+ if(OLDCAFE_HERO_IDS.includes(id))return personMet(save,id);
+ if(STATION_HERO_IDS.includes(id))return personMet(save,id);
+ if(SCHOOL_HERO_IDS.includes(id))return personMet(save,id);
+ if(OFFICE_HERO_IDS.includes(id))return personMet(save,id);
+ if(SEASIDE_HERO_IDS.includes(id))return personMet(save,id);
  if(LIGHTHOUSE_HERO_IDS.includes(id))return !!save.lighthouseMet;
  if(id==='tsubaki')return !!save.tsubakiMet;
  if(id==='erika')return !!save.erikaMet;
@@ -991,12 +994,12 @@ function finishRomanceDay(){
 function romanceMeetItems(){
  const q=n=>!!S.quests['q'+n]?.complete,f=k=>!!S.storyFlags?.[k];
  const list=[
-  [q(1)&&!S.shinonomeMet,'shinonome_meet','東雲商店街で新しい出会い','時計の異変が鎮まりました。商店街の4人に会いに行きましょう。',S.shinonomeMeetingProgress],
+  [q(1)&&!S.shinonomeMet,'shinonome_meet','東雲商店街で新しい出会い','時計の異変が鎮まりました。商店街の2人に会いに行きましょう。',S.shinonomeMeetingProgress],
   [q(2)&&!S.oldcafeMet,'oldcafe_meet','旧喫茶街で新しい出会い','カフェの異変が鎮まりました。店主たちに会いに行きましょう。',S.oldcafeMeetingProgress],
-  [q(3)&&!S.stationMet,'station_meet','東雲駅前で新しい出会い','踏切の警報が鎮まりました。駅前の6人と出会いましょう。',S.stationMeetingProgress],
-  [q(4)&&!S.schoolMet,'school_meet','旧第二小学校で新しい出会い','',S.schoolMeetingProgress],
+  [q(3)&&!S.stationMet,'station_meet','東雲駅前で新しい出会い','踏切の警報が鎮まりました。駅前の2人と出会いましょう。',S.stationMeetingProgress],
+  [q(4)&&!S.schoolMet,'school_meet','旧校舎で新しい出会い','',S.schoolMeetingProgress],
   [q(4)&&S.schoolMet&&!S.officeMet,'office_meet','相談室に新しい顔ぶれ','',S.officeMeetingProgress],
-  [q(5)&&!S.seasideMet,'seaside_meet','臨海公園で新しい出会い','観覧車の異変が鎮まりました。海辺の4人に会いに行きましょう。',S.seasideMeetingProgress],
+  [q(5)&&!S.seasideMet,'seaside_meet','臨海公園で新しい出会い','観覧車の異変が鎮まりました。海辺の2人に会いに行きましょう。',S.seasideMeetingProgress],
   [q(6)&&f('chapter1_end')&&!S.lighthouseMet,'lighthouse_meet','旧灯台の目覚め','第1章の終幕を迎えました。灯台の後片付けに戻りましょう。',S.lighthouseMeetingProgress],
   [q(7)&&!S.tsubakiMet,'tsubaki_meet','神楽坂 椿との出会い','',0],
   [q(8)&&!S.erikaMet,'erika_meet','城ヶ崎 エリカとの出会い','',0],
@@ -1363,6 +1366,9 @@ function migrateSave(raw){
   result.schoolMeetingProgress=result.schoolMet?0:integerOr(raw.schoolMeetingProgress,0,0,SCHOOL_MEETING.lines.length-1);
   result.officeMeetingProgress=result.officeMet?0:integerOr(raw.officeMeetingProgress,0,0,OFFICE_MEETING.lines.length-1);
   result.seasideMet=raw.seasideMet===true;
+   result.metPeople=(raw.metPeople&&typeof raw.metPeople==='object'&&!Array.isArray(raw.metPeople))?{...raw.metPeople}:{};
+   const LEGACY_MEET_MEMBERS={shinonomeMet:['hiyori','koyori','kirari','maron'],oldcafeMet:['suiran','cocoa','lilith','ageha'],stationMet:['jun','yui','riko','koharu','luna','mio'],schoolMet:['fumika','kyoko'],officeMet:['makoto','shino','shizuku'],seasideMet:['ena','shio','mai','marin']};
+   for(const [flag,members] of Object.entries(LEGACY_MEET_MEMBERS))if(result[flag])for(const p of members)result.metPeople[p]=true;
   result.seasideMeetingProgress=result.seasideMet?0:integerOr(raw.seasideMeetingProgress,0,0,SEASIDE_MEETING.lines.length-1);
    result.lighthouseMet=raw.lighthouseMet===true;
    result.lighthouseMeetingProgress=result.lighthouseMet?0:integerOr(raw.lighthouseMeetingProgress,0,0,LIGHTHOUSE_MEETING.lines.length-1);
@@ -1500,7 +1506,7 @@ const ONBOARD_GUIDES=Object.freeze({
  map:{title:'最初の依頼',text:'まず、光っている「商店街の時計音」のピンを押して、依頼を開いてみてくださいね。'},
  investigation:{title:'調査の進め方',text:'同行者を選び、現場を3か所聞き込みましょう。手がかりを比べて、最後に星灯で推理してくださいね。'},
  combat:{title:'戦闘の基本',text:'通常攻撃はAUTOで進みますよ。各キャラのスキルボタンを押すと技を発動します。「対象指定」で狙う敵や味方を選べますし、「対象自動」にも戻せますからね。'},
- home_gacha:{title:'ガチャ（募集）',text:'ガチャでは仲間の別ユニットを迎えられますよ。ただし、まだ出会っていないヒロインは募集に登場しませんからね。まずは募集のページで、10連募集を1回引いてみてくださいね。'},
+ home_gacha:{title:'ガチャ（募集）',text:'星灯は、一度想いにふれた人の灯火を覚えています。募集で呼びかけると、街で出会った人たちが、いろいろな姿で力を貸してくれますよ。まだ出会っていない人は現れませんからね。まずは募集のページで、10連募集を1回引いてみてくださいね。'},
  home_talk:{title:'交流',text:'迎えたヒロインと会話やデートを楽しめますよ。親密度が上がると絆エピソードが開放されます。お話も大切にしてくださいね。'},
  home_roster:{title:'キャラ・編成',text:'出撃チームは4人です。同じヒロインは1人まで、同じロールは2人までですよ。育成も、こちらからできますからね。'},
  home_city:{title:'クエスト',text:'宵星市マップから次の依頼を選んでくださいね。手がかりを集めて、仲間と力を合わせ、街の残響を鎮めましょう。'}
@@ -1622,56 +1628,49 @@ function quickMember(id){const u=unit(id),d=data(id);return `<div class="member"
 
 // Interactive introductory story: creative test script, not a finalized character biography or canonical chapter.
 const PROLOGUE=[
- {who:'narrator',title:'第0話　相談室、はじめました。',text:'宵星市・東雲商店街。朝の光が差し込む、小さな事務所。市の求人で「宵星」という地名を見たとき、なぜか胸が騒いだ。その理由は分からないまま、今日からあなたは、宵星相談室の責任者になる。'},
- {who:'narrator',title:'新しい一日',text:'机の上には、街から届いた相談の手紙が何通か。封を切ろうとした、そのとき――'},
- {who:'aoi',title:'最初の挨拶',text:'「おはようございます、{name}さん。瀬名葵です。今日からこちらの相談室で、一緒に働きます。」'},
- {who:'narrator',title:'頼れるスタッフ',text:'出迎えてくれた葵が、書類を揃えた机の前に案内してくれる。'},
- {who:'aoi',title:'相談室の仕事',text:'「ここでは街の小さな違和感や困りごとを受け付けます。普通の相談に見えても、残響が関わっていることがあるんです。」'},
- {who:'aoi',title:'残響について',text:'「残響は、強すぎる想いが持ち主の手を離れて、その場所に残ったものです。重なると形を真似て動き出し、私たちはそれを『擬似体』と呼んでいます。誰かを傷つける前に鎮めるのが、私たちの役目です。」'},
- {who:'you',title:'戦う方法',text:'「……その擬似体と、どうやって戦うんだ？ 普通の人には、見えもしないんだろう？」'},
- {who:'aoi',title:'星灯が要る',text:'「はい。残響も、人の胸にある灯も、ふつうの目には見えません。見るにも、鎮めるにも、『星灯』という道具が要るんです。」'},
- {who:'aoi',title:'まだ一つもない',text:'「星灯は、灯を映す特別な石を、決まった形の台座にはめたものです。……ただ、この相談室には、まだ一つもなくて。今日、旧灯台の保存会の方が届けてくださる約束なんです。」'},
- {who:'narrator',title:'旧灯台からの訪問者',text:'ちょうどそのとき、相談室の扉を控えめにたたく音がした。入ってきたのは、落ち着いた物腰の女性だった。'},
- {who:'touko',title:'保存会の人',text:'「はじめまして。旧灯台の保存会の、白鷺透子です。この相談室をつくるときに、市役所の方と一緒に準備をさせていただいたんですよ。」'},
- {who:'you',title:'なぜ保存会が',text:'「保存会の方が、どうして星灯を？」'},
- {who:'touko',title:'灯台の星灯',text:'「旧灯台は、昔、この町の灯を見守っていた灯台なんです。保存会には、灯台にゆかりのある古い星灯が、ひとつだけ残っていて。」'},
- {who:'touko',title:'持ち主を選ぶ',text:'「ただ、星灯は持ち主を選びます。合わない人の手では、光りもしないんです。……少しだけ、手のひらを出していただけますか？」'},
- {who:'narrator',title:'手のひらの結晶',text:'透子が差し出したのは、手のひらに乗る小さな結晶。灯台の灯を思わせる古い星灯をそっと受け取ると、あなたの手の中で、はっきりと明滅しはじめた。'},
- {who:'aoi',title:'反応',text:'「……反応しています。こんなに、はっきり。」'},
- {who:'touko',title:'古い星灯',text:'「まあ……。保存会の誰が持っても、こんなふうには灯らなかったのに。……この灯は、{name}さんに預けますね。」'},
- {who:'touko',title:'星灯の使い方',text:'「星灯は残響を見つけて鎮める助けになりますよ。いきなり強く照らさず、まず反応を確かめてください」'},
- {who:'narrator',title:'好きな飲み物',text:'透子は机に置かれたあなたの湯のみを見て、「ほうじ茶がお好きなんですね」と親しげに微笑んだ。'},
- {who:'touko',title:'やさしい見送り',text:'「{name}さんなら、きっと大丈夫ですよ」'},
- {who:'narrator',title:'保存会へ戻る',text:'透子は皆に丁寧に会釈し、旧灯台の保存会の仕事へ戻っていった。葵が続きを説明する。'},
- {who:'you',title:'一人で？',text:'「星灯があれば、俺が残響と戦えるのか？ ……でも、相手がたくさんいたら、俺一人じゃ。」'},
- {who:'aoi',title:'灯火と灯す力',text:'「相談室の星灯は、持ち主が信頼した人の想いを「灯火（ともしび）」に変えます。想いを灯火に変えて残響の中で力を貸せるようにすることを、私たちは「灯す（ともす）」と呼びます。」'},
- {who:'aoi',title:'契約者と仲間の違い',text:'「契約者は星灯と直接契約しているので、一人でも戦えます。でも、契約者ではない人は星灯を持つ人と一緒のときだけ、灯火の力で残響の中でも戦えるんです。」'},
- {who:'narrator',title:'廊下からの足音',text:'説明が終わるころ、階段の向こうで軽やかな足音と、運搬ケースが触れ合う音がした。'},
- {who:'akane',title:'市役所からの届け物',text:'「おはよう！ 藤崎朱音、市役所の防災・避難支援担当です。調査用の観測器などの機材、ちゃんと届けに来たよ！」'},
- {who:'akane',title:'準備は万全',text:'「もし異変が起きても、住民の避難は私に任せて。危ない場所には、まず近づかせないようにするから！」'},
- {who:'aoi',title:'観測器を確認',text:'「朱音さん、ありがとうございます。調査用の観測器も揃いましたね。これなら現場の記録を取れそうです。」'},
- {who:'akane',title:'新しいチーム',text:'「{name}さん、今日から私も調査に協力するよ。市役所との連絡も、このまま私が受け持つね！」'},
- {who:'narrator',title:'最初の仲間',text:'二人に礼を伝えたところで、入り口のベルが鳴った。'},
- {who:'momoka',title:'思いがけない来客',text:'「こんにちはっ！ あれ、今日から新しい責任者さん？ よろしくね！」'},
- {who:'milku',title:'商店街の人たち',text:'「お邪魔します。近くのお店から、お茶をお持ちしました。……もうお客さまがいらしたんですね。」'},
- {who:'momoka',title:'最初の相談',text:'「ちょうどよかった！ 商店街で変な時計の音がするんだって。昨日から、夕方になると何回も……。」'},
- {who:'narrator',title:'最初の判断',text:'調査の入り口を選ぼう。どちらを選んでも、正式な調査には星灯での解析が必要だ。',choices:[['people','まず、商店街の人に話を聞く'],['place','現場の記録を見て、時計の音を確かめる']]},
- {who:'narrator',title:'小さな手がかり',text:'branch'},
- {who:'milku',title:'時計の音の痕跡',text:'「本当に昔の時計の音なら、何か痕跡が残っているかもしれませんね。」'},
- {who:'momoka',title:'一緒に、出かけよう',text:'「えへへ。さっそく最初のお仕事だね！ 私も一緒に行っていい？」'},
- {who:'aoi',title:'聞き込みの準備',text:'「まずは商店街で話を聞きましょう。音が鳴った時刻と場所を記録すると、残響の位置を絞れます。」'},
- {who:'akane',title:'安全確認',text:'「私は周辺を見てくるね。もし人が集まっていたら、安全な道へ案内するよ！」'},
- {who:'milku',title:'音の記憶',text:'「私にも手伝えることがあれば、言ってください。」'},
- {who:'narrator',title:'信じられる仲間',text:'あなたは二人の申し出を受け止め、心から力を貸してほしいと思った。星灯は、その想いに応えるように明るさを増す。'},
- {who:'narrator',title:'はじめて灯る想い',text:'あなたが星灯を掲げると、ももかとみるくの胸元に、小さな光が一つずつ灯った。色も温かさも、それぞれ違う。'},
- {who:'momoka',title:'ももかの灯火',text:'「わあ、ピンク色！ 商店街のみんなを笑顔にしたいって思ったら、こんな光になったよ！」'},
- {who:'milku',title:'みるくの灯火',text:'「私のは、淹れたてのお茶みたいな温かい色……。不安な人に、ほっとしてほしい気持ちが、形になったんですね。」'},
- {who:'aoi',title:'ふたりの灯火',text:'「二人の灯火が安定しました。{name}さんの星灯がそばにあれば、お二人も残響の中で戦えます。無理はしないでくださいね。」'},
- {who:'aoi',title:'出発前の役割',text:'「現場では私が記録と解析をします。透子さんから預かった星灯は、{name}さんが持っていてください。」'},
- {who:'narrator',title:'商店街へ',text:'葵、朱音、ももか、みるく、そして新しい責任者。五人は朝の相談室を出て、商店街へ向かった。'},
- {who:'narrator',title:'物語の始まり',text:'何でもない一日のはずだった。でも、あなたたちはまだ知らない。宵星市の夕暮れに、いくつもの過去が眠っていることを。'},
- {who:'narrator',title:'はじめての依頼',text:'商店街の時計音――相談室に届いた最初の依頼を、確かめに行こう。'},
-];
+   {who:'narrator',title:'第0話　相談室、はじめました。',text:'宵星市・東雲商店街。朝の光が差し込む、小さな事務所。市の求人で「宵星」という地名を見たとき、なぜか胸が騒いだ。その理由は分からないまま、今日からあなたは、宵星相談室の責任者になる。'},
+   {who:'narrator',title:'新しい一日',text:'机の上には、街から届いた相談の手紙が何通か。封を切ろうとした、そのとき――'},
+   {who:'aoi',title:'最初の挨拶',text:'「おはようございます、{name}さん。瀬名葵です。今日からこちらの相談室で、一緒に働きます。」'},
+   {who:'aoi',title:'相談室の仕事',text:'「ここでは街の小さな違和感や困りごとを受け付けます。普通の相談に見えても、残響が関わっていることがあるんです。」'},
+   {who:'aoi',title:'残響について',text:'「残響は、忘れられたり、強すぎて行き場をなくしたりした想いが、持ち主の手を離れて、その場所にとどまったものです。重なると形を真似て動き出し、私たちはそれを『擬似体』と呼んでいます。誰かを傷つける前に鎮めるのが、私たちの役目です。」'},
+   {who:'you',title:'戦う方法',text:'「……その擬似体と、どうやって戦うんだ？　普通の人には、見えもしないんだろう？」'},
+   {who:'aoi',title:'星灯が要る',text:'「はい。残響が起こす音や光に気づく人はいても、残響そのものも、人の胸にある灯も、ふつうの目には見えません。見るにも、鎮めるにも、『星灯』という道具が要るんです。」'},
+   {who:'aoi',title:'まだ一つもない',text:'「星灯は、灯を映す特別な石を、決まった形の台座にはめたものです。……ただ、この相談室には、まだ一つもなくて。今日、旧灯台の保存会の方が届けてくださる約束なんです。」'},
+   {who:'narrator',title:'旧灯台からの訪問者',text:'ちょうどそのとき、相談室の扉を控えめにたたく音がした。入ってきたのは、落ち着いた物腰の女性だった。'},
+   {who:'touko',title:'保存会の人',text:'「はじめまして。旧灯台の保存会の、白鷺透子です。この相談室をつくるときに、市役所の方と一緒に準備をさせていただいたんですよ。」'},
+   {who:'you',title:'なぜ保存会が',text:'「保存会の方が、どうして星灯を？」'},
+   {who:'touko',title:'灯台の星灯',text:'「旧灯台は、昔、この町の灯を見守っていた灯台なんです。保存会には、灯台にゆかりのある古い星灯が、ひとつだけ残っていて。」'},
+   {who:'touko',title:'持ち主を選ぶ',text:'「ただ、星灯は持ち主を選びます。合わない人の手では、光りもしないんです。……少しだけ、手のひらを出していただけますか？」'},
+   {who:'narrator',title:'手のひらの結晶',text:'透子が差し出したのは、古い真鍮の台座に小さな石をはめた、手のひらほどの灯具だった。灯台の灯を思わせるその星灯をそっと受け取ると、石があなたの手の中で、はっきりと明滅しはじめた。'},
+   {who:'aoi',title:'反応',text:'「……反応しています。こんなに、はっきり。」'},
+   {who:'touko',title:'古い星灯',text:'「まあ……。保存会の誰が持っても、こんなふうには灯らなかったのに。……この灯は、{name}さんに預けますね。」'},
+   {who:'touko',title:'星灯の使い方',text:'「星灯は残響を見つけて鎮める助けになりますよ。いきなり強く照らさず、まず反応を確かめてください。」'},
+   {who:'narrator',title:'好きな飲み物',text:'透子は机に置かれたあなたの湯のみを見て、「ほうじ茶がお好きなんですね」と親しげに微笑んだ。'},
+   {who:'touko',title:'やさしい見送り',text:'「{name}さんなら、きっと大丈夫ですよ。」'},
+   {who:'narrator',title:'保存会へ戻る',text:'透子は皆に丁寧に会釈し、旧灯台の保存会の仕事へ戻っていった。葵が続きを説明する。'},
+   {who:'you',title:'一人で？',text:'「星灯があれば、俺が残響と戦えるのか？　……でも、相手がたくさんいたら、俺一人じゃ。」'},
+   {who:'aoi',title:'灯火と灯す力',text:'「相談室の星灯は、持ち主が信頼した人の想いを『灯火（ともしび）』に変えます。想いを灯火に変えて、残響の中で力を貸せるようにすることを、私たちは『灯す（ともす）』と呼びます。」'},
+   {who:'narrator',title:'廊下からの足音',text:'説明が終わるころ、階段の向こうで軽やかな足音と、運搬ケースが触れ合う音がした。'},
+   {who:'akane',title:'市役所からの届け物',text:'「おはよう！　市役所の防災・避難支援担当、藤崎朱音です。調査用の観測器、届けに来たよ！　異変が起きたら、住民の避難は私に任せて。市役所との連絡も、このまま私が受け持つね！」'},
+   {who:'narrator',title:'最初の仲間',text:'二人に礼を伝えたところで、入り口のベルが鳴った。'},
+   {who:'momoka',title:'思いがけない来客',text:'「おはようございますっ！　商店街の桜井ももかです！　あなたが、やよいさんが言ってた新しい責任者さん？　よろしくね！」'},
+   {who:'milku',title:'商店街の人たち',text:'「お邪魔します。商店街のカフェで働いている、白石みるくです。お店から、お茶をお持ちしました。……あら、もうお茶が出ていたんですね。」'},
+   {who:'momoka',title:'最初の相談',text:'「ちょうどよかった！　商店街で変な時計の音がするんだって。昨日から、夕方になると何回も……。」'},
+   {who:'narrator',title:'最初の判断',text:'調査の入り口を選ぼう。',choices:[['people','まず、商店街の人に話を聞く'],['place','現場の記録を見て、時計の音を確かめる']]},
+   {who:'narrator',title:'小さな手がかり',text:'branch'},
+   {who:'momoka',title:'一緒に、出かけよう',text:'「えへへ。さっそく最初のお仕事だね！　私も一緒に行っていい？」'},
+   {who:'aoi',title:'聞き込みの準備',text:'「お店の方のお話と、残っている記録。両方を合わせれば、残響の位置を絞れます。まずは商店街へ行きましょう。」'},
+   {who:'milku',title:'音の記憶',text:'「私にも手伝えることがあれば、言ってください。」'},
+   {who:'narrator',title:'信じられる仲間',text:'あなたは二人の申し出を受け止め、心から力を貸してほしいと思った。星灯は、その想いに応えるように明るさを増す。'},
+   {who:'narrator',title:'はじめて灯る想い',text:'あなたが星灯を掲げると、ももかとみるくの胸元に、小さな光が一つずつ灯った。色も温かさも、それぞれ違う。少し遅れて、記録を取っていた葵の胸元にも、細く白い光がともった。'},
+   {who:'momoka',title:'ももかの灯火',text:'「わあ、ピンク色！　商店街のみんなを笑顔にしたいって思ったら、こんな光になったよ！」'},
+   {who:'milku',title:'みるくの灯火',text:'「私のは、淹れたてのお茶みたいな温かい色……。不安な人に、ほっとしてほしい気持ちが、形になったんですね。」'},
+   {who:'aoi',title:'葵の灯火',text:'「……私にも、灯っています。月白の光……。解析役のつもりだったんですけど。」'},
+   {who:'aoi',title:'ふたりの灯火',text:'「灯火が安定しました。{name}さんの星灯がそばにあれば、私たちも残響の中で戦えます。現場では私が記録と解析をしますが、いざというときは、私の灯火も使ってくださいね。」'},
+   {who:'narrator',title:'商店街へ',text:'葵、朱音、ももか、みるく、そして新しい責任者。音が鳴りはじめる夕方を待って、五人は商店街へ向かった。'},
+   {who:'narrator',title:'物語の始まり',text:'何でもない一日のはずだった。でも、あなたたちはまだ知らない。宵星市の夕暮れに、いくつもの過去が眠っていることを。'},
+   {who:'narrator',title:'はじめての依頼',text:'商店街の時計音――相談室に届いた最初の依頼を、確かめに行こう。'}
+  ];
 function openPrologue(){storySession={step:0,choice:null};view='prologue';render();window.scrollTo(0,0)}
 function skipPrologue(){if(view==='prologue'&&storySession)finishPrologue()}
 function prologueTap(event){if(!storySession||PROLOGUE[storySession.step]?.choices||event.target.closest('button,a,input,select,textarea,[role="button"]'))return;nextPrologue()}
@@ -1799,18 +1798,26 @@ const CHAPTER_STORIES={...(typeof YAYOI_STORIES_V108319!=='undefined'?YAYOI_STOR
    {"who":"kaname","text":"「……やっと会えたわね、朔夜。八年分、返してもらうわよ。」"}]},
   q1_lead:{title:'商店街の時計音・導入',place:'東雲商店街',requires:[],lines:[
    {who:'narrator',text:'夕暮れの東雲商店街。いつもなら買い物客が立ち話をする時間だが、鐘の音を警戒して足早に帰る人が増えていた。'},
-   {who:'akane',text:'「人通りが少なくなってるね。私は通りの安全を確認するよ！」'},
+   {who:'akane',text:'「人通り、いつもの半分もないね……。八百屋さんも、もうシャッターを半分下ろしてる。」'},
    {who:'narrator',text:'通りの一角に、シャッターの下りた時計店がある。ももかは、その前でふいに足を止めた。'},
    {who:'momoka',text:'「あ……この時計店、まだそのままなんだ。」'},
    {who:'you',text:'「知っている店なのか？」'},
    {who:'momoka',text:'「えへへ。うん、ちょっとね。……それより、早くみんなのお話を聞こう！」'},
    {who:'milku',text:'「……ももかさん？」'},
-   {who:'momoka',text:'「だいじょうぶ！ ほら、行こ！」'},
+   {who:'momoka',text:'「だいじょうぶ！　ほら、行こ！」'},
    {who:'momoka',chapterEcho:'prologue_momoka'},
    {who:'aoi',text:'「そうですね。先に決めつけず、集まった記録とお話を比べてみましょう。」'},
-   {who:'narrator',text:'ももかはいつもの笑顔で先を歩き出す。あなたたちも、最初の聞き込みへ向かった。'}]},
+   {who:'aoi',title:'契約者',text:'「{name}さん、出発前に一つだけ。星灯を預かった{name}さんは、星灯と結ばれた『契約者』です。契約者は、一人でも残響の中で戦えます。」'},
+   {who:'aoi',title:'灯火で戦う仲間',text:'「私たちは、{name}さんの星灯が灯してくれた灯火で戦う仲間です。だから、戦うときは{name}さんのそばを離れないでくださいね。」'},
+   {who:'you',title:'責任重大',text:'「……責任重大だな。」'},
+   {who:'aoi',title:'灯す',text:'「戦いの最中も、{name}さんが強く想えば、灯火はもう一段明るくなります。それが『灯す』です。灯せるのは、みんなの番がひと回りするごとに一度だけ。ここぞというときに使ってください。」'},
+   {who:'aoi',title:'灯火の色',text:'「それから、灯火の色は人それぞれです。残響にも苦手な色があって、戦ううちに見えてきます。苦手な色で攻めると、残響の形がほころびますよ。」'},
+   {who:'momoka',title:'ピンク',text:'「色で戦うの！？　ピンクが苦手な残響だといいなあ。」'},
+   {who:'narrator',text:'ももかはいつもの笑顔で先を歩き出す。あなたたちも、最初の聞き込みへ向かった。'}
+  ]},
   q4_lead:{title:'誰もいない教室の黒板・導入',place:'旧宵星第二小学校',requires:[],lines:[
    {who:'narrator',text:'夜の旧宵星第二小学校。校舎の窓には明かりがなく、廊下には自分たちの足音ばかりが響いている。'},
+   {who:'narrator',title:'案内役',text:'校門で待っていたのは、篠原千夏。この学校の卒業生で、街の外部協力者として、古い場所の案内を引き受けてくれている。黒板の異変を聞いて、駆けつけてくれたのだ。'},
    {who:'chinatsu',text:'「ここ、昔は走ると先生に叱られたんだよ。……今なら、誰も怒らないね。」'},
    {who:'you',text:'「静かすぎるな。」'},
    {who:'chinatsu',text:'「うん。学校って、こんなに広かったっけ。」'},
@@ -1820,7 +1827,8 @@ const CHAPTER_STORIES={...(typeof YAYOI_STORIES_V108319!=='undefined'?YAYOI_STOR
    {who:'aoi',text:'「黒板に文字が現れるという報告はあります。でも、誰が何のために残したのかは、まだ分かりません。」'},
    {who:'chinatsu',text:'「……そっか。昔を知ってるからって、今のここが分かるわけじゃないよね。」'},
    {who:'you',text:'「一緒に確かめよう。」'},
-   {who:'chinatsu',text:'「うん。まずはちゃんと調べよっか。……責任者くん、足元には気をつけてね。」'}]},
+   {who:'chinatsu',text:'「うん。まずはちゃんと調べよっか。……責任者くん、足元には気をつけてね。」'}
+  ]},
   q5_lead:{title:'止まった観覧車・導入',place:'宵星臨海公園',requires:[],lines:[
    {who:'narrator',text:'夜の宵星臨海公園。閉園した遊園地の入口には、かつて客の列を区切っていた柵が残っていた。'},
    {who:'narrator',text:'風に揺れる案内板の向こうで、観覧車だけに灯りがともっている。ゴンドラは一つも動いていない。'},
@@ -1831,9 +1839,9 @@ const CHAPTER_STORIES={...(typeof YAYOI_STORIES_V108319!=='undefined'?YAYOI_STOR
    {who:'narrator',text:'人が並んでいた通路は空いたままなのに、頭上では光だけが夜を照らしていた。'}]},
   q6_ready:{title:'宵の星灯台・出撃前',place:'宵星港・旧灯台',requires:[],lines:[
    {who:'narrator',text:'灯台の奥で、残響が大きな輪郭を取り始めていた。観測器の表示は落ち着かず、足元を伝う振動が少しずつ強くなる。'},
-   {who:'akane',text:'「港への立入制限は続けてるよ！ 戻るときの通路も確認した。何かあったら、すぐに知らせて！」'},
+   {who:'akane',text:'「港への立入制限は続けてるよ！　戻るときの通路も確認した。何かあったら、すぐに知らせて！」'},
    {who:'reina',text:'「調査記録は私が保持します。朱音さん、通れる場所が変わったら、すぐに共有してください。」'},
-   {who:'akane',text:'「うん！ 玲奈も、危ないと思ったら無理しないでね。」'},
+   {who:'akane',text:'「うん！　玲奈も、危ないと思ったら無理しないでね。」'},
    {who:'aoi',text:'「反応が強すぎます。今までと同じようには抑えられないかもしれません。」'},
    {who:'aoi',text:'「{name}さん。もし強く灯す必要があるときは……私からにしてください。解析のために、一番近くで灯火を見ておきたいので。」'},
    {who:'you',text:'「分かった。戻る道は確保したまま、みんなで食い止めよう。」'}]},
@@ -1845,9 +1853,82 @@ const CHAPTER_STORIES={...(typeof YAYOI_STORIES_V108319!=='undefined'?YAYOI_STOR
    {who:'narrator',text:'みるくが、ふと襟元を整えた。お客を迎える前に、いつもしているような仕草だった。'},
    {who:'you',text:'「みるく？」'},
    {who:'milku',text:'「……あ、すみません。灯りを見たら、つい。お客さまをお迎えする前の癖なんです。」'},
-   {who:'akane',text:'「通りの安全は私が見ておくよ。みんなは調査に集中して！」'},
+   {who:'akane',text:'「この通り、市役所の帰りによく寄り道したんだ。……閉まってるお店、増えちゃったなあ。」'},
    {who:'milku',text:'「はい。お話を聞く方が安心できるように、私もお手伝いしますね。」'},
-   {who:'narrator',text:'みるくはいつもと同じように微笑んだ。だが、笑い終えるまでに、ほんの少し間があった。'}]},
+   {who:'milku',chapterEcho:'prologue_milku'},
+   {who:'narrator',text:'みるくはいつもと同じように微笑んだ。だが、笑い終えるまでに、ほんの少し間があった。'}
+  ]},
+  q2:{title:'閉店したカフェの灯り・後日談',place:'西通り・旧喫茶街',requires:['q2'],lines:[
+   {who:'narrator',text:'窓に浮かんでいた橙色の灯りが、ふっと消えた。閉店したカフェの中に、テーブルが一つだけ、きれいに整えられたまま残っている。'},
+   {who:'aoi',text:'「反応、消えました。残っていたのは、最後のお客さまを待っていた想いでした。」'},
+   {who:'milku',text:'「……待っていたんですね。お店を閉めたあとも、ずっと。」'},
+   {who:'narrator',text:'みるくは窓ガラスにそっと手を当て、お客を見送るときのように、小さく頭を下げた。'},
+   {who:'you',text:'「みるくの店でも、こうやって灯りをつけるのか？」'},
+   {who:'milku',text:'「はい。お店の灯りって、『お待ちしています』っていう合図なんです。……だから、消えるところを見ると、少しさみしくて。」'},
+   {who:'aoi',title:'二本の波',text:'「……{name}さん、これを見てください。」',cue:{target:'aoi', face:'normal'}},
+   {who:'narrator',text:'葵の観測器に、波形が二本重なって映っていた。店に残っていた想いの波と、それを途中から押し上げる、鋭いもう一本の波。'},
+   {who:'aoi',text:'「この残響は、自然に強まったのではありません。外から誰かが、力を足しています。……『増幅』されているんです。」'},
+   {who:'akane',text:'「誰かがわざと強くしてるってこと？　何のために……。」'},
+   {who:'aoi',text:'「まだ分かりません。時計店の記録も、もう一度見直します。続きは相談室で、記録を並べて確かめましょう。」'},
+   {who:'narrator',text:'消えた窓の向こうで、整えられた席だけが、夕闇に沈んでいった。'}
+  ]},
+  walk_shinonome:{title:'街歩き・商店街「全力と花言葉」',place:'東雲商店街・花屋の前',requires:[],lines:[
+   {who:'narrator',text:'非番の午後、東雲商店街を歩いていると、パティスリー桃瀬の前に小さな人だかりができていた。'},
+   {who:'kirari',text:'「全力でいきます！　商店街振興会のPR大使、日向きらりです！　……あれっ、名刺、裏返しでした！」'},
+   {who:'koyori',text:'「きらりちゃん、それ今日三回目～。」'},
+   {who:'maron',text:'「ゆっくりでいいよ～、きらりちゃん。名刺はこっち向き。……あ、相談室の人だ。花屋の栗原まろんです。」'},
+   {who:'maron',text:'「時計の音が止んでから、商店街に花を買いに来る人が増えたの。はい、これ。この花の言葉はね……『新しい出会い』。」'},
+   {who:'hiyori',text:'「まろんは、いつも人に合う花を当てるのよ。……私には、まだ教えてくれないけど。」'},
+   {who:'maron',text:'「ひよりさんのは、もうちょっと秘密～。」'},
+   {who:'kirari',text:'「責任者さん！　今度の商店街のお祭り、相談室もぜひ！　全力で盛り上げますから！」'},
+   {who:'narrator',text:'手の中の花が、星灯と同じくらい、ほんのり温かく感じた。'}
+  ]},
+  walk_oldcafe:{title:'街歩き・旧喫茶街「漆黒の館へようこそ」',place:'西通り・旧喫茶街／黒薔薇館とネイルサロンの通り',requires:[],lines:[
+   {who:'narrator',text:'翠月で茶を一杯もらった帰り道。向かいのゴスロリ服店の前で、小さな声が聞こえた。'},
+   {who:'lilith',text:'「ふふ……運命に導かれし者よ、漆黒の館へようこそ……！　……あ、お客さんじゃなかった。」'},
+   {who:'ageha',text:'「リリス、外で練習するから通行人が固まるのよ。まずは普通に『こんにちは』でしょ。」'},
+   {who:'narrator',text:'隣のネイルサロンの夜野あげはが、黒薔薇館の姫宮リリスの肩を軽くたたいた。'},
+   {who:'cocoa',text:'「あー、また始まった。あげはさん、リリスにだけは甘いんだよね。」'},
+   {who:'ageha',text:'「甘くない。手がかかる子を見ると、放っておけないだけ。……昔、ネイルを教えてた子もそうだった。今はどこで何してるんだか。」'},
+   {who:'ageha',text:'「で、あんたが例の相談室の人？　……ふーん。顔が読めない。面白いじゃない。」'},
+   {who:'lilith',text:'「あ、あの……こんにちは。……言えた。あげは姉さま、言えたよ！」'},
+   {who:'suiran',text:'「あら、上出来ね。次は館の中で言えるといいわね。」'},
+   {who:'narrator',text:'旧喫茶街の通りに、少しだけにぎやかな声が増えた。'}
+  ]},
+  walk_station:{title:'街歩き・駅前「駅ビルの昼休み」',place:'東雲駅前／駅ビル・ホテル・地下ライブハウス',requires:[],lines:[
+   {who:'riko',text:'「結衣！　この人が例の相談室の人？　ね、聞きたいことがいっぱいあるんだけど！　あ、宮下莉子。上の服屋で働いてるの！」'},
+   {who:'yui',text:'「莉子、ここ書店だから。声量は半分でお願いします。」'},
+   {who:'jun',text:'「この二人、いつもこんな調子。……ついでだ、向かいのホテルにも寄ってくか。」'},
+   {who:'koharu',text:'「本日もようこそ。……あ、お泊まりの方ではありませんね。フロントの水瀬小春です。どうぞご無理なさらず。」'},
+   {who:'jun',text:'「小春は仕事はきっちりしてるんだけどな。さっき裏口を探して、反対側にいたぞ。」'},
+   {who:'koharu',text:'「あの、その件はどうか内密にお願いします。」'},
+   {who:'narrator',text:'地下へ続く階段から、楽器の音が響いてきた。ライブハウスの前で、二人の女性が言い合っている。'},
+   {who:'luna',text:'「黒羽ルナ。ここで歌ってる。……ミオ、隠れてないで挨拶。いとこたちには、あんなにしゃべるくせに。」'},
+   {who:'mio',text:'「あ、藍沢ミオです……。ルナの曲、いつも配信で紹介してて……。」'},
+   {who:'narrator',text:'人気のゲーム配信者だというミオは、最後まであなたと目を合わせられなかった。駅前の昼休みは、にぎやかに過ぎていった。'}
+  ]},
+  walk_office:{title:'街歩き・相談室「写していい人だけ」',place:'宵星相談室',requires:[],lines:[
+   {who:'narrator',text:'夕方の相談室。小型カメラを抱えた大学生が、息を弾ませて入ってきた。'},
+   {who:'shizuku',text:'「失礼します！　相馬しずくです。これ、旧校舎の外から撮った映像です。写していい人だけ、確認してあります。」'},
+   {who:'you',text:'「まず、安全な場所で撮ったものか、確認してもいいか？」'},
+   {who:'shizuku',text:'「はい！　危険な場所には入らないようにしてます。……でも、一つだけ気になるものが写ってて。」'},
+   {who:'narrator',text:'映像の隅、旧校舎の屋上に、白い髪の影がほんの一瞬だけ映っていた。'},
+   {who:'shino',text:'「七件目の目撃……いや、八件目か。いいカメラ持ってるじゃん。」'},
+   {who:'makoto',text:'「シノ、勝手に覗かない。……相馬さん、この映像は記録として預かるわ。写った人の許可の確認は、あなたのやり方を続けて。」'},
+   {who:'shizuku',text:'「はい！　撮っていい人だけ撮る。それが私の決まりですから。」'},
+   {who:'narrator',text:'相談室の机に、また一つ、街の記録が増えた。'}
+  ]},
+  walk_seaside:{title:'街歩き・海辺「旅の一座とかき氷」',place:'宵星臨海公園・海辺のカフェ',requires:[],lines:[
+   {who:'narrator',text:'臨海公園の巡回の帰り、汐に誘われて海辺のカフェに寄った。'},
+   {who:'marin',text:'「お、汐の知り合い？　あたし金城マリン。この店の店長やってるよ！」'},
+   {who:'shio',text:'「マリンさんは、私が選手だったころから、ずっと応援してくれてたんです！」'},
+   {who:'marin',text:'「そそ。頑張り屋の常連には甘くしちゃうんだよね。はい、かき氷。相談室のぶんもね。」'},
+   {who:'narrator',text:'窓際の席で、鈴のついた衣装の踊り子が、エナと話し込んでいた。'},
+   {who:'mai',text:'「やあ！　旅の一座の舞よ。名字？　それは秘密。エナに、遊園地跡の舞台を借りられないか相談していたの。」'},
+   {who:'ena',text:'「ちゃんと管理者に相談して、安全を確認してからね。そのときは、私が司会する。」'},
+   {who:'mai',text:'「もちろん。知らない街で踊るなら、その街の人に教わらなきゃ。……ここでのんびりしたら、振り付けも浮かびそう。」'},
+   {who:'narrator',text:'窓の外では、夕日が海に溶けていく。止まった観覧車の向こうで、旧灯台が静かに立っていた。'}
+  ]},
    q1:{title:'商店街の時計音・後日談',place:'東雲商店街・時計店の前',requires:['q1'],lines:[
    {who:'narrator',text:'鐘の音がやんだ商店街に、夕方のざわめきが少しずつ戻ってくる。'},
    {who:'aoi',text:'「反応、消えました。残っていたのは、誰かに渡すはずだった時計の想いでした。」'},
@@ -1857,9 +1938,10 @@ const CHAPTER_STORIES={...(typeof YAYOI_STORIES_V108319!=='undefined'?YAYOI_STOR
    {who:'momoka',text:'「ん？　あ、ううん。ちゃんと静かになったなーって。」'},
    {who:'momoka',text:'「待ってた人に、届いたのかな。……届いてたら、いいな。」'},
    {who:'you',text:'「きっと届いたよ。最後に一度だけ、鳴っていただろう。」'},
-   {who:'momoka',text:'「……うん。えへへ、そうだよね！」'},
+   {who:'momoka',text:'「……うん。えへへ、ありがと、{name}さん！」'},
    {who:'narrator',text:'ももかはいつもの笑顔に戻って、シャッターを軽く二回たたいた。まるで、中の誰かに挨拶するように。'},
-   {who:'narrator',text:'その理由を、あなたはまだ知らない。'}]},
+   {who:'narrator',text:'その理由を、あなたはまだ知らない。'}
+  ]},
 q3_lead:{title:'消えない踏切の警報・導入',place:'東雲駅前',requires:[],lines:[
    {who:'narrator',text:'東雲駅前。使われていない線路を、閉じた遮断機が横切っている。誰も通らないはずの踏切で、警報だけが繰り返し鳴っていた。'},
    {who:'narrator',text:'駅前の歩道には迂回を促す案内が出ている。朱音は足を止める通行人に声をかけ、安全な道へ誘導していた。'},
@@ -1876,57 +1958,66 @@ q3_lead:{title:'消えない踏切の警報・導入',place:'東雲駅前',requi
    {who:'akane',text:'「うん！ 危ない場所があれば、私が先に知らせるね！」'},
    {who:'narrator',text:'朱音は再び通行人の誘導に戻った。相談室は、安全を確認できた範囲から調査を始める。'}]},
  chapter1_open:{title:'第1章 開幕　増幅する残響',place:'宵星相談室・夕方',requires:['q2'],lines:[
-  {who:'narrator',title:'不自然な記録',text:'旧喫茶街から戻った相談室。机には、星灯で記録した増幅波形が並んでいた。'},
-  {who:'aoi',title:'解析結果',text:'「記録を重ねるほど、同じ周期が見えてきました。自然に強まる残響なら、ここまで揃いません。」'},
-  {who:'narrator',title:'現場調査スタッフ',text:'記録機材を抱えて波形を見つめるのは、相談室の現場調査スタッフ、黒瀬玲奈。物静かだが、痕跡を見つける目にかけては相談室いちばんだ。'},
-  {who:'reina',title:'残された痕跡',text:'「波形の強さが一定の間隔で変わっています。……誰かが、意図的に増幅させている可能性があります。」'},
-  {who:'you',title:'責任者の判断',text:'「誰かが意図的に増幅させてるなら、放っておけないな。俺たちで次の一手を決めよう。」',choices:[['field','まず現場を見に行こう'],['record','波形の記録をもっと調べよう']]},
-  {who:'aoi',title:'方針を決めて',text:'branch'},
-  {who:'aoi',title:'次の調査へ',text:'branch_followup'},
-  {who:'akane',title:'市役所からの連絡',text:'「相談室のみんな、聞こえる？ 同じ波形が東雲駅前と学校、それに臨海公園でも出たの。まず駅前の避難誘導を始めるね！」'},
-  {who:'narrator',title:'第1章　増幅する残響',text:'ひとつだった異変は、街のあちこちにつながり始めた。答えのないまま、次の依頼が届く。'}]},
+   {who:'narrator',title:'不自然な記録',text:'旧喫茶街の異変を鎮めた日の夜。相談室の机には、星灯で記録した増幅波形が並んでいた。'},
+   {who:'aoi',title:'解析結果',text:'「記録を重ねるほど、同じ周期が見えてきました。自然に強まる残響なら、ここまで揃いません。」'},
+   {who:'reina',title:'残された痕跡',text:'「波形の強さが一定の間隔で変わっています。……誰かが、意図的に増幅させている可能性があります。」'},
+   {who:'you',title:'責任者の判断',text:'「誰かが意図的に増幅させてるなら、放っておけないな。俺たちで次の一手を決めよう。」',choices:[['field','まず現場を見に行こう'],['record','波形の記録をもっと調べよう']]},
+   {who:'aoi',title:'方針を決めて',text:'branch'},
+   {who:'aoi',title:'次の調査へ',text:'branch_followup'},
+   {who:'akane',title:'市役所からの連絡',text:'「相談室のみんな、聞こえる？　同じ波形が、今度は東雲駅前で出たの！　まず駅前の避難誘導を始めるね！」'},
+   {who:'narrator',title:'第1章　増幅する残響',text:'ひとつだった異変は、街のあちこちにつながり始めた。答えのないまま、次の依頼が届く。'}
+  ]},
  q3:{title:'消えない踏切の警報・後日談',place:'東雲駅前',requires:['q3'],lines:[
-  {who:'akane',title:'安全確認',text:'「もう警報は止まったよ！ 通行止めも、確認してから解除するね。助かったよ、みんな！」'},
+   {who:'akane',title:'安全確認',text:'「もう警報は止まったよ！　通行止めも、確認してから解除するね。助かったよ、みんな！」'},
    {who:'reina',title:'整えられた流れ',text:'「朱音さんが人の流れを整えてくれたおかげで、落ち着いて記録を取れました。」'},
    {who:'akane',title:'残された記録',text:'「私には原因までは分からなかった。玲奈が記録を残してくれて、よかったよ。」'},
    {who:'reina',title:'続く調査',text:'「……ええ。まだ、調べるべきことがあります。」'},
-  {who:'reina',title:'同じ波形',text:'「旧喫茶街の記録と一致しました。残響の場所は違うのに、増幅のしかただけ同じです。」'},
-  {who:'aoi',title:'手がかり',text:'「増幅される前の記録も探しましょう。次は閉校舎です。」'},
-  {who:'reina',title:'混ざった音',text:'「……待ってください。波形を音に戻すと、最後に何か入っています。」'},
-  {who:'narrator',title:'小さな鼻歌',text:'雑音の奥で、子どもの鼻歌のような音が、ほんの数秒だけ鳴って消えた。'},
-  {who:'akane',title:'誰の声',text:'「今の、子どもの声……？ 踏切のまわりに、子どもなんていなかったよ。」',cue:{target:'akane',face:'sad'}},
-  {who:'narrator',title:'答えのない声',text:'誰の声なのか、答えられる者はいなかった。'}]},
+   {who:'reina',title:'同じ波形',text:'「旧喫茶街の記録と一致しました。残響の場所は違うのに、増幅のしかただけ同じです。」'},
+   {who:'reina',text:'「増幅される前の記録をさかのぼると、一つだけ、古い反応が残っています。場所は……旧宵星第二小学校。」'},
+   {who:'aoi',text:'「閉校した、あの旧校舎ですね。次はそこを調べましょう。」'},
+   {who:'reina',title:'混ざった音',text:'「……待ってください。波形を音に戻すと、最後に何か入っています。」'},
+   {who:'narrator',title:'小さな鼻歌',text:'雑音の奥で、子どもの鼻歌のような音が、ほんの数秒だけ鳴って消えた。'},
+   {who:'akane',title:'誰の声',text:'「今の、子どもの声……？　踏切のまわりに、子どもなんていなかったよ。」',cue:{target:'akane',face:'sad'}},
+   {who:'narrator',title:'答えのない声',text:'誰の声なのか、答えられる者はいなかった。'}
+  ]},
  q4:{title:'誰もいない教室の黒板・後日談',place:'旧宵星第二小学校',requires:['q4'],lines:[
-  {who:'narrator',title:'駆けつけた卒業生',text:'旧宵星第二小学校の卒業生で、街の外部協力者でもある篠原千夏。古い校舎の異変を聞いて、駆けつけてくれた。'},
-  {who:'chinatsu',title:'小さな思い出',text:'「教室の黒板、昔は落書きでいっぱいだったな。……誰かの思い出が、ここに残ってたのかもね。」'},
-  {who:'reina',title:'一瞬の影',text:'「監視記録に、人影がありました。白峰凪に似ていますが、確証はありません。」'},
-  {who:'narrator',title:'文字が示す場所',text:'黒板に残された時刻を照合すると、臨海公園の観覧車が示された。'},
-  {who:'chinatsu',title:'もう一行',text:'「ねえ、黒板の隅……時刻の下に、もう一行あるよ。」',cue:{target:'chinatsu',face:'normal'}},
-  {who:'narrator',title:'子どもの字',text:'消えかけたチョークの跡。子どもの丸い字で、「まだ ここにいるよ」とだけ書かれていた。'}]},
+   {who:'narrator',title:'駆けつけた卒業生',text:'黒板の文字が消えた教室に、夜の静けさが戻った。'},
+   {who:'chinatsu',title:'小さな思い出',text:'「教室の黒板、昔は落書きでいっぱいだったな。……誰かの思い出が、ここに残ってたのかもね。」'},
+   {who:'reina',text:'「監視記録に、人影がありました。白い髪の、少女です。」'},
+   {who:'reina',text:'「最近、残響の現場で何度か目撃されている子だと思います。白峰凪と名乗っているそうですが、どこの誰なのか、知っている人はいません。」'},
+   {who:'narrator',title:'文字が示す場所',text:'黒板の時刻の横には、小さな観覧車の絵が描き足されていた。玲奈が街の地図と照らし合わせる。臨海公園の、閉園した遊園地だ。'},
+   {who:'chinatsu',title:'もう一行',text:'「ねえ、黒板の隅……時刻の下に、もう一行あるよ。」',cue:{target:'chinatsu',face:'normal'}},
+   {who:'narrator',title:'子どもの字',text:'消えかけたチョークの跡。子どもの丸い字で、「まだ ここにいるよ」とだけ書かれていた。'}
+  ]},
  q5:{title:'止まった観覧車・後日談',place:'宵星臨海公園',requires:['q5'],lines:[
-  {who:'nagi',title:'残された警告',text:'「……その星灯で、灯しすぎないで。忘れる側より、覚えている側のほうが、ずっとつらいから。」'},
-   {who:'narrator',title:'視線の先',text:'凪の視線は、止まった観覧車ではなく、港の暗い方角へ向いていた。'},
-  {who:'you',title:'責任者の返答',text:'「忠告は受け取っておく。でも、この街で起きてることを見過ごすわけにはいかない。」'},
-  {who:'aoi',title:'星灯の道筋',text:'「観覧車から港へ、波形が集まっています。旧灯台で何かが起きているのかもしれません。」'},
-  {who:'reina',title:'現場対応',text:'「状況が分からないからこそ、準備して進みます。住民の安全は朱音さんにお願いします。」'}]},
+   {who:'narrator',title:'白い髪の少女',text:'観覧車の灯りが消えたとき、止まったゴンドラの影から、白い髪の少女が歩み出た。旧校舎の記録に映っていた少女――白峰凪だ。'},
+   {who:'nagi',text:'「……その星灯で、灯しすぎないで。忘れる側より、覚えている側のほうが、ずっとつらいから。」'},
+   {who:'narrator',text:'凪の視線は、止まった観覧車ではなく、港の暗い方角へ向いていた。'},
+   {who:'you',text:'「どういう意味だ。灯しすぎると、どうなる？」'},
+   {who:'narrator',text:'凪は答えなかった。一度だけあなたの星灯を見つめると、暗い通路の奥へ消えていった。'},
+   {who:'aoi',text:'「観覧車から港へ、波形が集まっています。旧灯台で何かが起きているのかもしれません。」'},
+   {who:'reina',text:'「状況が分からないからこそ、準備して進みます。住民の安全は朱音さんにお願いします。」'}
+  ]},
  q6:{title:'宵の星灯台・決着',place:'宵星港・旧灯台',requires:['q6'],lines:[
-  {who:'narrator',title:'消えた巨大擬似体',text:'星灯の光が収まると、灯台を覆っていた残響も薄れていった。しかし、増幅の痕跡は消えていない。'},
-  {who:'nagi',title:'追う者',text:'「……増幅させている者は別にいる。私は、それを追っている。」'},
-  {who:'you',title:'答えの先へ',text:'「待ってくれ、凪。君は何を追ってるんだ？」'},
-  {who:'reina',title:'残る疑問',text:'「あの言い方……凪さんは、別の誰かを追っているのでしょうか。」'},
-  {who:'narrator',title:'名のない黒幕',text:'問いに答えることなく、凪は港の暗がりに消えた。黒幕の名前も姿も、まだ分からない。'},
-  {who:'aoi',title:'落とし物',text:'「{name}さん、灯室の床に……これが。」',cue:{target:'aoi',face:'normal'}},
-  {who:'narrator',title:'星形の髪留め',text:'葵の手のひらには、子ども用の小さな星形の髪留めがのっていた。古いもののはずなのに、錆ひとつない。'},
-  {who:'aoi',title:'預かりもの',text:'「……解析に回します。今は、私が預かっておきますね。」'}]},
+   {who:'narrator',text:'星灯の光が収まると、灯台を覆っていた残響も薄れていった。しかし、増幅の痕跡は消えていない。'},
+   {who:'aoi',text:'「灯台守さんの光は、ちゃんと海へ返せたと思います。……でも、それを押し上げていた波は、まだ残っています。」'},
+   {who:'narrator',text:'灯室の階段の上に、いつの間にか凪が立っていた。'},
+   {who:'nagi',text:'「……増幅させている者は別にいる。私は、それを追っている。」'},
+   {who:'you',text:'「それは誰なんだ、凪。」'},
+   {who:'narrator',text:'問いに答えることなく、凪は港の暗がりに消えた。黒幕の名前も姿も、まだ分からない。'},
+   {who:'aoi',title:'落とし物',text:'「{name}さん、灯室の床に……これが。」',cue:{target:'aoi', face:'normal'}},
+   {who:'narrator',text:'葵の手のひらには、子ども用の小さな星形の髪留めがのっていた。古いもののはずなのに、錆ひとつない。'},
+   {who:'aoi',text:'「……解析に回します。今は、私が預かっておきますね。」'}
+  ]},
  chapter1_end:{title:'第1章 終幕　帰る場所',place:'宵星相談室・夜',requires:['q6'],lines:[
   {who:'narrator',title:'帰還',text:'夜の相談室。報告を終えたメンバーの前に、温かな飲み物が並んだ。'},
-  {who:'momoka',title:'おつかれさま！',text:'「みんな、おかえり！ 大変だったよね。今日はゆっくり休もう！」'},
+  {who:'momoka',title:'おつかれさま！',text:'「みんな、おかえり！　大変だったよね。今日はゆっくり休もう！」'},
   {who:'milku',title:'温かな一杯',text:'「お疲れさまです。温かい飲み物をどうぞ。少しだけ、ひと息つきませんか？」'},
-  {who:'akane',title:'守れた日常',text:'「街のみんなも無事だったよ！ 相談室のみんなと一緒に動けてよかった！」'},
+  {who:'akane',title:'守れた日常',text:'「街のみんなも無事だったよ！　相談室のみんなと一緒に動けてよかった！」'},
   {who:'aoi',title:'次の手がかり',text:'「波形はまだ保管してあります。無理せず、次に備えましょう。」'},
   {who:'narrator',title:'閉じたノート',ch1EndHook:true,text:'葵だけは、少し離れた席でノートに何かを書き込んでいた。目が合うと、葵は静かにノートを閉じた。'},
-  {who:'momoka',title:'おやすみ',text:'「じゃあ、今日はおつかれさま！ また明日ね、えっと……」',cue:{target:'momoka',face:'smile'}},
-  {who:'momoka',title:'一瞬の空白',text:'「……{name}さん、だよね？ あはは、ごめん。なんか、ど忘れしちゃった。疲れてるのかな。」',cue:{target:'momoka',face:'sad'}},
+  {who:'momoka',title:'おやすみ',text:'「じゃあ、今日はおつかれさま！　また明日ね、えっと……」',cue:{target:'momoka',face:'smile'}},
+  {who:'momoka',title:'一瞬の空白',text:'「……{name}さん、だよね？　あはは、ごめん。なんか、ど忘れしちゃった。疲れてるのかな。」',cue:{target:'momoka',face:'sad'}},
   {who:'narrator',title:'葵の視線',text:'ももかは笑ってごまかした。葵はペンを止めたまま、ももかとあなたを、黙って見つめていた。',cue:{target:'aoi',face:'sad'}},
   {who:'narrator',title:'第一章・完',text:'街の灯りはいつも通りだった。その裏で何者かが残響を増幅させている。そして、灯した想いの奥でも、何かが少しずつ欠け始めていた――。'}]}
 };
@@ -3273,7 +3364,7 @@ function finishStory(){
  };
  if(meet[id]){
   const [flag,pickup,progress]=meet[id],first=!S[flag];
-  S[flag]=true;S.storyFlags[id]=true;
+  S[flag]=true;S.storyFlags[id]=true;applyMetPeople(id);
   if(progress)S[progress]=0;
   if(first&&pickup)pickupStarted(pickup);
   persist();storySession=null;view='story';render();
@@ -3281,7 +3372,7 @@ function finishStory(){
   return;
  }
  const first=!S.storyFlags[id];
- S.storyFlags[id]=true;
+ S.storyFlags[id]=true;applyMetPeople(id);
  if(first&&id==='chapter1_open'&&['field','record'].includes(storySession.choice))S.chapterChoiceMemory.chapter1_open=storySession.choice;
  if(first&&id==='chapter1_end'&&S.quests.q6?.complete)S.gems+=CHAPTER_CLEAR_GEMS;
  if(first&&id==='chapter2_end'&&S.quests.q12?.complete)S.gems+=CHAPTER_CLEAR_GEMS;
@@ -3384,11 +3475,11 @@ function storyMenu(){
  const q=n=>!!S.quests['q'+n]?.complete;
  const meet=(id,cond,label,flag)=>{const it=item(id,cond,label);it.read=it.read||!!S[flag];return it;};
  const chapters=[
-  {title:'序章',items:[{id:'__prologue',label:'第0話　相談室、はじめました。',ok:true,read:!!S.storyFlags?.prologue},auto('q1_lead'),auto('q1'),auto('q2_lead'),
+  {title:'序章',items:[{id:'__prologue',label:'第0話　相談室、はじめました。',ok:true,read:!!S.storyFlags?.prologue},auto('q1_lead'),auto('q1'),auto('q2_lead'),auto('q2'),
     meet('shinonome_meet',()=>q(1),'東雲商店街の出会い','shinonomeMet'),meet('oldcafe_meet',()=>q(2),'旧喫茶街の出会い','oldcafeMet')]},
   {title:'第1章　増幅する残響',items:[auto('chapter1_open'),auto('q3_lead'),auto('q3'),meet('station_meet',()=>q(3),'東雲駅前の出会い','stationMet'),auto('q4_lead'),auto('q4'),
-    meet('school_meet',()=>q(4),'旧第二小学校の出会い','schoolMet'),meet('office_meet',()=>q(4)&&S.schoolMet,'相談室の新しい顔ぶれ','officeMet'),auto('q5_lead'),auto('q5'),
-    meet('seaside_meet',()=>q(5),'臨海公園の出会い','seasideMet'),auto('q6_ready'),auto('q6'),auto('chapter1_end'),meet('lighthouse_meet',()=>q(6)&&S.storyFlags.chapter1_end,'旧灯台の目覚め','lighthouseMet')]},
+    meet('school_meet',()=>q(4),'旧校舎の出会い','schoolMet'),meet('office_meet',()=>q(4)&&S.schoolMet,'相談室の新しい顔ぶれ','officeMet'),auto('q5_lead'),auto('q5'),
+    meet('seaside_meet',()=>q(5),'臨海公園の出会い','seasideMet'),auto('q6_ready'),auto('q6'),auto('chapter1_end'),meet('lighthouse_meet',()=>q(6)&&S.storyFlags.chapter1_end,'旧灯台の目覚め','lighthouseMet'),item('walk_shinonome',()=>!!S.storyFlags?.chapter1_end),item('walk_oldcafe',()=>!!S.storyFlags?.chapter1_end),item('walk_station',()=>!!S.storyFlags?.chapter1_end),item('walk_office',()=>!!S.storyFlags?.chapter1_end),item('walk_seaside',()=>!!S.storyFlags?.chapter1_end)]},
   {title:'第2章　契約者たち',items:[...['chapter2_open','q7_lead','q7'].map(auto),item('tsubaki_meet',()=>q(7),'椿との出会い'),...['q8_lead','q8'].map(auto),item('erika_meet',()=>q(8),'エリカとの出会い'),
     ...['q9_lead','q9','q10_lead','q10','q11_lead','q11'].map(auto),item('kaname_meet',()=>q(11),'カナメとの出会い'),...['q12_lead','q12'].map(auto),item('kaede_meet',()=>q(12),'楓との出会い'),auto('chapter2_end')]},
   {title:'第3章　白い星の行方',items:[...['chapter3_open','q13_intro','q13','q14_intro','q14','q15_intro','q15'].map(auto),
@@ -4423,7 +4514,7 @@ function recruitmentDetailsMarkup(){
 }
 
 function nagiTrialBanner(){return S.quests.q6?.complete?`<div class="gachahero nagi-banner"><img src="${characterPortrait('nagi')}" alt="白峰 凪"><div class="words"><span class="chip pink">新キャラ登場・試遊版</span><h2>白峰 凪 ／ 紅の境界</h2><p>寡黙な外部協力者が、新たに募集ラインナップへ。<br>初回限定のお試し募集で、すぐに編成・交流を体験できます。</p><button class="btn nagi-trial" ${S.nagiTrial?'disabled':''} onclick="trialNagiRecruit()">${S.nagiTrial?'お試し募集済み':'凪の無料お試し募集（1回限り）'}</button></div></div>`:''}
-function introPullBanner(){if(!(S.onboarding&&S.onboarding.enabled&&!S.onboarding.introPull))return '';return `<div class="section intro-pull"><h3>初めての募集</h3><p>透子さんのメモ：まずは下のボタンから<strong>10連募集</strong>を1回引いてみましょう。仲間の別ユニットが迎えられます。</p></div>`}
+function introPullBanner(){if(!(S.onboarding&&S.onboarding.enabled&&!S.onboarding.introPull))return '';return `<div class="section intro-pull"><h3>初めての募集</h3><p>透子さんのメモ：星灯は、出会った人の灯火を覚えています。まずは下のボタンから<strong>10連募集</strong>を1回引いて、力を貸してくれる人を呼んでみましょう。</p></div>`}
 function gacha(){
  return `${heading('RECRUITMENT / GACHA','キャラクター募集','')}${introPullBanner()}${pickupMarkup()}${summonHero()}<div class="gacha-v030-tools" aria-label="募集の詳細メニュー">${recruitmentDetailsMarkup()}${recruitmentLineupMarkup()}<details class="recruit-directory gacha-v030-directory"><summary>初回限定・ヒロイン選択チケット <small>残り ${S.heroSelectTickets||0}枚</small></summary><div class="directory-content">${ticketSelectMarkup()}</div></details>${VISUAL_CANDIDATES.length?`<details class="recruit-directory gacha-v030-directory"><summary>ビジュアル候補のお試し <small>${VISUAL_CANDIDATES.length}人</small></summary><div class="directory-content">${candidateShowcase()}</div></details>`:''}<details class="recruit-directory"><summary>既存キャラクターの個別お試し募集</summary><div class="directory-content"><div class="gachahero reina-banner"><img src="${characterPortrait('reina')}" alt="黒瀬 玲奈のネイビーショートジャケットとグレーカーゴパンツ"><div class="words"><span class="chip pink">新キャラ登場・試遊版</span><h2>黒瀬 玲奈 ／ 静かな闘志</h2><p>宵星相談室の現場調査スタッフ。<br>穏やかだが負けず嫌いなアタッカーです。</p><button class="btn reina-trial" ${S.reinaTrial?'disabled':''} onclick="trialReinaRecruit()">${S.reinaTrial?'玲奈のお試し募集済み':'玲奈の無料お試し募集（1回限り）'}</button></div></div><div class="gachahero akane-banner"><img src="${characterPortrait('akane')}" alt="藤崎 朱音のオレンジジャケットと黒カーゴパンツ"><div class="words"><span class="chip pink">新キャラ登場・試遊版</span><h2>藤崎 朱音 ／ 街を守るオレンジの盾</h2><p>市役所の防災・避難支援担当。<br>みんなの盾となるタンクです。</p><button class="btn akane-trial" ${S.akaneTrial||!!data(R2SR('akane_daily'))?'disabled':''} onclick="trialAkaneRecruit()">${S.akaneTrial||!!data(R2SR('akane_daily'))?'朱音のお試し募集済み':'朱音の無料お試し募集（1回限り）'}</button></div></div><div class="gachahero aoi-banner"><img src="${characterPortrait('aoi')}" alt="瀬名 葵の白Vネックブラウスとダークパンツ"><div class="words"><span class="chip pink">新キャラ登場・試遊版</span><h2>瀬名 葵 ／ 相談室のやすらぎ</h2><p>宵星相談室の正式スタッフ。<br>味方の救護を担うヒーラーです。</p><button class="btn aoi-trial" ${S.aoiTrial||!!data(R2SR('aoi_daily'))?'disabled':''} onclick="trialAoiRecruit()">${S.aoiTrial||!!data(R2SR('aoi_daily'))?'葵のお試し募集済み':'葵の無料お試し募集（1回限り）'}</button></div></div><div class="gachahero chinatsu-banner"><img src="${characterPortrait('chinatsu')}" alt="篠原 千夏の初期衣装"><div class="words"><span class="chip pink">新キャラ登場・試遊版</span><h2>篠原 千夏 ／ 街角の頼れる味方</h2><p>街で活躍する気さくな外部協力者。<br>サポーターとして防護・強化・妨害を試せます。</p><button class="btn chinatsu-trial" ${S.chinatsuTrial?'disabled':''} onclick="trialChinatsuRecruit()">${S.chinatsuTrial?'千夏のお試し募集済み':'千夏の無料お試し募集（1回限り）'}</button></div></div>${nagiTrialBanner()}</div></details></div>`;
 }
@@ -5659,7 +5750,7 @@ function investigationDialogueLines(st,q){
   if(!site)return [];
   const clues=(scene.clues||[]).map(id=>q.clues.find(c=>c.id===id)).filter(Boolean);
   return [
-   {who:site.name,text:site.line},
+   {who:'',text:site.line},
    ...investigationTestimonyLines(site),
    ...(st.chosen.length===1?[{who:PEOPLE[st.hero]?.name||'',text:investigationCompanionLine(st,q,'interview',scene.siteIndex)}]:[]),
    ...clues.map(c=>({who:'手がかり：'+c.title,text:c.text}))
