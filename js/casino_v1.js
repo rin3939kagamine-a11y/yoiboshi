@@ -41,30 +41,30 @@
    if(document.getElementById('casino-style'))return;
    var st=document.createElement('style'); st.id='casino-style';
    st.textContent=
-   '.casino-overlay{position:fixed;inset:0;z-index:1200;background:rgba(8,6,20,.88);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:14px}'
-   +'.casino-panel{background:#17122e;color:#f2ecff;border:1px solid #4a3a7a;border-radius:16px;max-width:560px;width:100%;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.5)}'
+   '.casino-overlay{position:fixed;inset:0;z-index:1200;background:rgba(20,26,48,.55);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:14px}'
+   +'.casino-panel{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:22px;max-width:560px;width:100%;padding:16px;box-shadow:var(--shadow)}'
    +'.casino-panel h2{margin:2px 0 6px;font-size:20px}'
    +'.casino-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}'
-   +'.casino-tabs button{flex:1;min-width:100px}'
+   +'.casino-tabs button{flex:1;min-width:100px;white-space:nowrap}'
    +'.casino-tabs button.on{background:#f3c66a;color:#241a00;border-color:#f3c66a}'
    +'.casino-bet{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}'
-   +'.casino-bet button.on{background:#7dd87d;color:#0c2410;border-color:#7dd87d}'
-   +'.casino-stage{background:#0f0b22;border:1px solid #382c5e;border-radius:12px;padding:14px;min-height:190px;text-align:center}'
+   +'.casino-bet button.on{background:#f3c66a;color:#241a00;border-color:#f3c66a}'
+   +'.casino-stage{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:190px;text-align:center}'
    +'.casino-msg{min-height:24px;margin-top:10px;font-weight:600}'
    +'.slot-reels{display:flex;gap:10px;justify-content:center;font-size:52px;margin:14px 0}'
-   +'.slot-reel{background:#241a45;border:1px solid #57488c;border-radius:12px;width:84px;height:84px;display:grid;place-items:center}'
+   +'.slot-reel{background:#fff;border:1px solid var(--line);border-radius:12px;width:84px;height:84px;display:grid;place-items:center;color:var(--text)}'
    +'.hl-cards{display:flex;gap:14px;justify-content:center;align-items:center;margin:12px 0;font-size:20px}'
    +'.hl-card{background:#fdfaff;color:#221a33;border-radius:10px;width:74px;height:104px;display:grid;place-items:center;font-size:30px;font-weight:700;border:2px solid #c9bdf0}'
-   +'.hl-card.back{background:#3a2a6e;color:#f3c66a}'
+   +'.hl-card.back{background:var(--navy);color:#f3c66a}'
    +'.roulette-num{font-size:56px;font-weight:800;margin:10px 0}'
-   +'.roulette-num.red{color:#ff7d7d}.roulette-num.black{color:#e8e4f5}.roulette-num.green{color:#7dd87d}'
+   +'.roulette-num.red{color:#e5484d}.roulette-num.black{color:var(--text)}.roulette-num.green{color:#30a46c}'
    +'.keiba-lane{display:flex;align-items:center;gap:8px;margin:5px 0;text-align:left}'
-   +'.keiba-lane .nm{width:118px;font-size:13px;white-space:nowrap;overflow:hidden}'
-   +'.keiba-track{flex:1;background:#241a45;border-radius:8px;height:22px;position:relative;overflow:hidden}'
+   +'.keiba-lane .nm{width:118px;font-size:13px;white-space:nowrap;overflow:hidden;color:var(--text)}'
+   +'.keiba-track{flex:1;background:#e4eaf5;border-radius:8px;height:22px;position:relative;overflow:hidden}'
    +'.keiba-run{position:absolute;top:2px;height:18px;border-radius:6px;display:grid;place-items:center;font-size:13px;min-width:26px;padding:0 4px;color:#14100a;font-weight:700}'
    +'.keiba-pick{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}'
    +'.keiba-pick button.on{background:#f3c66a;color:#241a00;border-color:#f3c66a}'
-   +'.casino-log{font-size:12px;opacity:.85;margin-top:8px;white-space:pre-line;text-align:left}';
+   +'.casino-log{font-size:13px;color:var(--muted);margin-top:8px;white-space:pre-line;text-align:left}';
    document.head.appendChild(st);
  }
  function overlay(){

@@ -18,13 +18,19 @@
       return (Number(v.sfx) || 0) / 100;
     }catch(e){ return 0; }
   }
+  var player = null;
   function play(path){
     var v = volume();
-    if(v <= 0 || !path) return;
+    if(v <= 0 || !path){
+      if(player){ try{ player.pause(); }catch(e){} }
+      return;
+    }
     try{
-      var a = new Audio(path);
-      a.volume = v;
-      var p = a.play();
+      if(!player) player = new Audio();
+      try{ player.pause(); player.currentTime = 0; }catch(e){}
+      player.src = path;
+      player.volume = v;
+      var p = player.play();
       if(p && typeof p.catch === 'function') p.catch(function(){});
     }catch(e){/* silent */}
   }
