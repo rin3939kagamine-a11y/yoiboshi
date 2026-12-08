@@ -19,10 +19,12 @@
     }catch(e){ return 0; }
   }
   var player = null;
+  var playingKind = '';
   function play(path){
     var v = volume();
     if(v <= 0 || !path){
       if(player){ try{ player.pause(); }catch(e){} }
+      playingKind = '';
       return;
     }
     try{
@@ -30,9 +32,16 @@
       try{ player.pause(); player.currentTime = 0; }catch(e){}
       player.src = path;
       player.volume = v;
+      playingKind = path.indexOf('momoka_home') >= 0 ? 'home' : 'battle';
       var p = player.play();
       if(p && typeof p.catch === 'function') p.catch(function(){});
     }catch(e){/* silent */}
+  }
+  function stopHomeVoice(){
+    if(playingKind !== 'home' || !player) return;
+    try{ player.pause(); player.currentTime = 0; }catch(e){}
+    playingKind = '';
+    lastLine = '';
   }
   function isMomoka(id){
     id = String(id || '');
@@ -81,13 +90,21 @@
       play(DIR + 'momoka_home_' + stage + '_' + idx + '.mp3');
     }catch(e){/* silent */}
   }
+  function guardStop(){
+    try{
+      if(playingKind !== 'home') return;
+      var onHome = !!document.querySelector('.mock-dialogue-text');
+      var selMomoka = (typeof lobbySelected !== 'undefined' && lobbySelected === 'momoka');
+      if(!onHome || !selMomoka) stopHomeVoice();
+    }catch(e){/* silent */}
+  }
   function install(){
     hookChibi();
     if(window.MutationObserver){
       var root = document.getElementById('app') || document.body;
-      if(root) new MutationObserver(function(){ checkHome(); }).observe(root, {childList: true, subtree: true, characterData: true});
+      if(root) new MutationObserver(function(){ checkHome(); guardStop(); }).observe(root, {childList: true, subtree: true, characterData: true});
     }
-    document.addEventListener('click', function(){ setTimeout(checkHome, 0); }, true);
+    document.addEventListener('click', function(){ setTimeout(function(){ checkHome(); guardStop(); }, 0); }, true);
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install);
   else install();

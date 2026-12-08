@@ -1,0 +1,27 @@
+/* 交流画面「誰と出かける？」の相手選びを、顔アイコンだけの小さなグリッドにする。
+   親密度や今日の様子は、選んだ相手の詳細側に出ているので、ここでは省く。 */
+.romance-quick-switch .v676-companions{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:6px;
+  max-height:236px;
+  overflow-y:auto;
+}
+.romance-quick-switch .v676-companion.romance-pick{
+  padding:0 0 4px;
+  border-radius:10px;
+}
+.romance-quick-switch .romance-pick img{
+  height:54px;
+  object-position:center 15%;
+}
+.romance-quick-switch .romance-pick span{
+  padding:3px 2px 0;
+  font-size:11px;
+  line-height:1.25;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  overflow-wrap:normal;
+}
+.romance-quick-switch .romance-pick-aff{display:none}
+.romance-quick-switch .romance-pick small{display:none}
