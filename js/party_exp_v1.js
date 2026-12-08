@@ -10,11 +10,11 @@
 (function(){
   'use strict';
   var DUNGEON_REWARD={
-    dungeon_exp_1:{xp:60,gold:0},dungeon_exp_2:{xp:120,gold:0},dungeon_exp_3:{xp:200,gold:0},
-    dungeon_gold_1:{xp:40,gold:1000},dungeon_gold_2:{xp:85,gold:2000},dungeon_gold_3:{xp:120,gold:3500}
+    dungeon_exp_1:{xp:60,gold:0},dungeon_exp_2:{xp:120,gold:0},dungeon_exp_3:{xp:200,gold:0},dungeon_exp_4:{xp:300,gold:0},
+    dungeon_gold_1:{xp:40,gold:1000},dungeon_gold_2:{xp:85,gold:2000},dungeon_gold_3:{xp:120,gold:3500},dungeon_gold_4:{xp:180,gold:6000}
   };
-  var DUNGEON_GATE={dungeon_exp_1:'q6',dungeon_exp_2:'q12',dungeon_exp_3:'q18',
-    dungeon_gold_1:'q6',dungeon_gold_2:'q12',dungeon_gold_3:'q18'};
+  var DUNGEON_GATE={dungeon_exp_1:'q2',dungeon_exp_2:'q12',dungeon_exp_3:'q18',dungeon_exp_4:'q24',
+    dungeon_gold_1:'q2',dungeon_gold_2:'q12',dungeon_gold_3:'q18',dungeon_gold_4:'q24'};
   function isDungeon(id){return Object.prototype.hasOwnProperty.call(DUNGEON_REWARD,id);}
   var EXP_DAILY_MAX=5;
   function isExpDungeon(id){return typeof id==='string'&&id.indexOf('dungeon_exp_')===0;}
@@ -85,7 +85,7 @@
     // ムキムキーの報酬（初回クリアのみ）: お金ダンジョン各段の初回／クエスト初回クリア10回ごと
     var keyLines=[];
     if(!wasComplete){
-      if(qid==='dungeon_gold_1'||qid==='dungeon_gold_2'||qid==='dungeon_gold_3'){
+      if(qid==='dungeon_gold_1'||qid==='dungeon_gold_2'||qid==='dungeon_gold_3'||qid==='dungeon_gold_4'){
         addMukimuki(1); keyLines.push('ムキムキー +1（お金ダンジョン初回クリア）');
       }else if(!dg){
         var total=0;
@@ -234,7 +234,7 @@
   };
   function dungeonTierBtn(id,label,reward){
     var open=gateOpen(id);
-    var lockNote=id.endsWith('_2')?'🔒第2章クリアで解放':(id.endsWith('_3')?'🔒第3章クリアで解放':'');
+    var lockNote=id.endsWith('_2')?'🔒第2章クリアで解放':(id.endsWith('_3')?'🔒第3章クリアで解放':(id.endsWith('_4')?'🔒第4章クリアで解放':''));
     if(!open){
       return '<button type="button" class="btn outline" disabled style="flex:1;padding:8px 4px;font-size:12.5px;line-height:1.35">'+label+' '+reward+'<br><small>'+lockNote+'</small></button>';
     }
@@ -254,14 +254,16 @@
       +dungeonTierBtn('dungeon_exp_1','初級','経験値 +60')
       +dungeonTierBtn('dungeon_exp_2','中級','経験値 +120')
       +dungeonTierBtn('dungeon_exp_3','上級','経験値 +200')
+      +dungeonTierBtn('dungeon_exp_4','超級','経験値 +300')
       +'</div><small style="opacity:.7">編成全員に経験値。無料分（1日5回）を使い切った後は、ムキムキー1個で1回入場できます（キーはクリア時に消費します）。</small></section>'
       +'<section class="card" style="padding:10px 12px;margin-bottom:10px"><div style="margin-bottom:6px"><b style="font-size:13.5px">お金ダンジョン</b></div>'
       +'<div style="display:flex;gap:6px">'
       +dungeonTierBtn('dungeon_gold_1','初級','◈ 1,000')
       +dungeonTierBtn('dungeon_gold_2','中級','◈ 2,000')
       +dungeonTierBtn('dungeon_gold_3','上級','◈ 3,500')
+      +dungeonTierBtn('dungeon_gold_4','超級','◈ 6,000')
       +'</div><small style="opacity:.7">育成コインと経験値が手に入ります。回数制限はありません。</small></section>'
-      +'<section class="card" style="padding:10px 12px"><div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><b style="font-size:13.5px">ムキムキー</b>'
+      +'<section class="card" style="padding:10px 12px"><div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><img src="assets/items/mukimuki_key.webp" alt="" style="width:30px;height:30px;object-fit:contain"><b style="font-size:13.5px">ムキムキー</b>'
       +'<small style="opacity:.75">所持 '+mukimuki()+'個 ／ 所持金 ◈ '+(Number(S.gold)||0).toLocaleString()+'</small></div>'
       +'<p style="margin:4px 0 8px;font-size:12.5px;line-height:1.5">経験値ダンジョンの追加の入場券です。入手方法：購入（1個 ◈50,000）／お金ダンジョンの初回クリア（各段1個）／クエストの初回クリア10回ごと（1個）。</p>'
       +'<button type="button" class="btn '+(S.gold>=MUKIMUKI_PRICE?'primary':'outline')+'" '+(S.gold>=MUKIMUKI_PRICE?'onclick="buyMukimuki()"':'disabled')+' style="padding:8px 14px;font-size:13px">◈ 50,000 で1個購入</button></section>';
@@ -298,7 +300,7 @@
   function injectDungeonBtn(){
     try{
       if(document.getElementById('yb-dungeon-btn'))return;
-      if(!(S.quests&&S.quests.q6&&S.quests.q6.complete))return;
+      if(!(S.quests&&S.quests.q2&&S.quests.q2.complete))return;
       var sc=document.querySelector('.mock-shortcuts');
       if(!sc)return;
       var btn=document.createElement('button');

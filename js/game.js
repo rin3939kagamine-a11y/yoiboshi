@@ -418,12 +418,13 @@ function drawNormalGachaUnit(rand=Math.random()){
 }
 // 気づき6番: 周回ダンジョン（育成専用）。chapter:999 でクエストマップには出ない。解放は requires で制御する。
 const DUNGEON_QUESTS_V1=[
-{id:'dungeon_exp_1',name:'経験値ダンジョン・初級',location:'相談室・訓練空間',lead:'星灯の訓練空間に残響を再現した、育成専用の模擬現場です。',clues:['訓練用の残響反応を確認した。','星灯で訓練空間の安全を確認した。'],report:'訓練を終え、編成メンバーが経験を積みました。',reward:0,enemy:'経験の残響',waves:3,chapter:999,requires:['q6'],baseHp:84,baseAtk:10},
+{id:'dungeon_exp_1',name:'経験値ダンジョン・初級',location:'相談室・訓練空間',lead:'星灯の訓練空間に残響を再現した、育成専用の模擬現場です。',clues:['訓練用の残響反応を確認した。','星灯で訓練空間の安全を確認した。'],report:'訓練を終え、編成メンバーが経験を積みました。',reward:0,enemy:'経験の残響',waves:3,chapter:999,requires:['q2'],baseHp:84,baseAtk:10},
 {id:'dungeon_exp_2',name:'経験値ダンジョン・中級',location:'相談室・訓練空間',lead:'星灯の訓練空間に残響を再現した、育成専用の模擬現場です。',clues:['訓練用の残響反応を確認した。','星灯で訓練空間の安全を確認した。'],report:'訓練を終え、編成メンバーが経験を積みました。',reward:0,enemy:'経験の残響',waves:4,chapter:999,requires:['q12'],baseHp:132,baseAtk:14},
 {id:'dungeon_exp_3',name:'経験値ダンジョン・上級',location:'相談室・訓練空間',lead:'星灯の訓練空間に残響を再現した、育成専用の模擬現場です。',clues:['訓練用の残響反応を確認した。','星灯で訓練空間の安全を確認した。'],report:'訓練を終え、編成メンバーが経験を積みました。',reward:0,enemy:'経験の残響',waves:4,chapter:999,requires:['q18'],baseHp:200,baseAtk:20},
-{id:'dungeon_gold_1',name:'お金ダンジョン・初級',location:'相談室・訓練空間',lead:'星灯の訓練空間に残響を再現した、育成専用の模擬現場です。',clues:['訓練用の残響反応を確認した。','星灯で訓練空間の安全を確認した。'],report:'訓練を終え、育成コインを持ち帰りました。',reward:0,enemy:'金貨の擬似体',waves:3,chapter:999,requires:['q6'],baseHp:84,baseAtk:10},
+{id:'dungeon_gold_1',name:'お金ダンジョン・初級',location:'相談室・訓練空間',lead:'星灯の訓練空間に残響を再現した、育成専用の模擬現場です。',clues:['訓練用の残響反応を確認した。','星灯で訓練空間の安全を確認した。'],report:'訓練を終え、育成コインを持ち帰りました。',reward:0,enemy:'金貨の擬似体',waves:3,chapter:999,requires:['q2'],baseHp:84,baseAtk:10},
 {id:'dungeon_gold_2',name:'お金ダンジョン・中級',location:'相談室・訓練空間',lead:'星灯の訓練空間に残響を再現した、育成専用の模擬現場です。',clues:['訓練用の残響反応を確認した。','星灯で訓練空間の安全を確認した。'],report:'訓練を終え、育成コインを持ち帰りました。',reward:0,enemy:'金貨の擬似体',waves:4,chapter:999,requires:['q12'],baseHp:132,baseAtk:14},
-{id:'dungeon_gold_3',name:'お金ダンジョン・上級',location:'相談室・訓練空間',lead:'星灯の訓練空間に残響を再現した、育成専用の模擬現場です。',clues:['訓練用の残響反応を確認した。','星灯で訓練空間の安全を確認した。'],report:'訓練を終え、育成コインを持ち帰りました。',reward:0,enemy:'マンブルチンチンデールの残響',waves:4,chapter:999,requires:['q18'],baseHp:200,baseAtk:20}];
+{id:'dungeon_gold_3',name:'お金ダンジョン・上級',location:'相談室・訓練空間',lead:'星灯の訓練空間に残響を再現した、育成専用の模擬現場です。',clues:['訓練用の残響反応を確認した。','星灯で訓練空間の安全を確認した。'],report:'訓練を終え、育成コインを持ち帰りました。',reward:0,enemy:'マンブルチンチンデールの残響',waves:4,chapter:999,requires:['q18'],baseHp:200,baseAtk:20},
+{id:'dungeon_exp_4',name:'経験値ダンジョン・超級',location:'相談室・訓練空間',lead:'星灯の訓練空間に残響を再現した、育成専用の模擬現場です。',clues:['訓練用の残響反応を確認した。','星灯で訓練空間の安全を確認した。'],report:'訓練を終え、編成メンバーが経験を積みました。',reward:0,enemy:'経験の残響',waves:5,chapter:999,requires:['q24'],baseHp:300,baseAtk:26},{id:'dungeon_gold_4',name:'お金ダンジョン・超級',location:'相談室・訓練空間',lead:'星灯の訓練空間に残響を再現した、育成専用の模擬現場です。',clues:['訓練用の残響反応を確認した。','星灯で訓練空間の安全を確認した。'],report:'訓練を終え、育成コインを持ち帰りました。',reward:0,enemy:'大金貨の擬似体',waves:5,chapter:999,requires:['q24'],baseHp:300,baseAtk:26}];
 const QUESTS=[
 {id:'q1',name:'商店街の時計音',location:'東雲商店街',lead:'夕暮れの商店街に、どこからともなく古い時計の音が響いている。',clues:['古い街路時計の写真を確認した。今の時刻と音の回数が合わない。','星灯で残響の位置を特定。誰かの記憶が現象を強めているようだ。'],report:'市役所に住民の避難支援を要請。相談室は残響の鎮静へ向かう。',reward:550,enemy:'残響の擬似体',waves:2,chapter:0,requires:[],baseHp:62,baseAtk:7},
 {id:'q2',name:'閉店したカフェの灯り',location:'西通り・旧喫茶街',lead:'閉店したカフェの明かりが、夕方だけ点灯するという相談が届いた。',clues:['当時の写真と現在の景色を照合。過去の店内が重なって見える。','星灯に不自然な増幅波形が記録された。何者かが干渉した痕跡かもしれない。'],report:'付近の安全を確保。相談室が擬似体を鎮め、現象の記録を保管する。',reward:800,enemy:'増幅された擬似体',waves:4,chapter:0,requires:['q1'],baseHp:77,baseAtk:9},
@@ -1556,7 +1557,7 @@ function titlePage(){
  const tv=titleVisual();
  const options=titleConfirm?`<div class="title-confirm" role="alertdialog" aria-label="はじめからの確認"><strong>今のデータは消えます</strong><p>現在のセーブが上書きされます。本当にはじめから遊びますか？</p><div><button type="button" onclick="cancelNewGame()">やめる</button><button type="button" class="danger" onclick="startNewGame()">削除してはじめる</button></div></div>`:'';
  const settings=titleSettingsOpen?`<div class="title-settings-panel"><button type="button" class="title-settings-back" onclick="toggleTitleSettings()">← タイトルに戻る</button>${audioSettingsCard()}</div>`:'';
- return `<main class="title-screen title-simple has-visual" data-visual="${tv.id}" aria-label="宵星の契約者 タイトル画面"><div class="title-visual tv-p" aria-hidden="true" style="background-image:url('${tv.p}?v=0.68.0.0')"></div><div class="title-visual tv-l" aria-hidden="true" style="background-image:url('${tv.l}?v=0.68.0.0')"></div><div class="title-stars" aria-hidden="true"></div><div class="title-inner"><div class="title-masthead"><h1>宵星の契約者</h1><strong>RE:START</strong></div><p class="title-intro">街の小さな相談室が舞台の、育成・バトル物語。<br>人の想いが残した「残響」を、仲間とともに調査して鎮めます。</p><p class="title-points">登場人物278人 · 物語900話以上 · ガチャと交流も</p><p class="title-points">登場人物は全員20歳以上です</p><div class="title-actions">${hasSave?'<button type="button" class="title-primary" onclick="continueGame()">つづきから</button>':''}<button type="button" class="title-secondary" onclick="requestNewGame()">はじめから</button><button type="button" class="title-settings-button" onclick="toggleTitleSettings()">設定　<span>音量・消音</span></button><button type="button" class="title-settings-button" onclick="shareGame()">共有　<span>リンクを送る</span></button></div><p class="title-version">${titleVersionText()}</p></div>${options}${settings}</main>`;
+ return `<main class="title-screen title-simple has-visual" data-visual="${tv.id}" aria-label="宵星の契約者 タイトル画面"><div class="title-visual tv-p" aria-hidden="true" style="background-image:url('${tv.p}?v=0.68.0.0')"></div><div class="title-visual tv-l" aria-hidden="true" style="background-image:url('${tv.l}?v=0.68.0.0')"></div><div class="title-stars" aria-hidden="true"></div><div class="title-inner"><div class="title-masthead"><h1>宵星の契約者</h1><strong>RE:START</strong></div><p class="title-intro">街の小さな相談室が舞台の、育成・バトル物語。<br>人の想いが残した「残響」を、仲間とともに調査して鎮めます。</p><p class="title-points">登場人物は全員20歳以上です</p><div class="title-actions">${hasSave?'<button type="button" class="title-primary" onclick="continueGame()">つづきから</button>':''}<button type="button" class="title-secondary" onclick="requestNewGame()">はじめから</button><button type="button" class="title-settings-button" onclick="toggleTitleSettings()">設定　<span>音量・消音</span></button><button type="button" class="title-settings-button" onclick="shareGame()">共有　<span>リンクを送る</span></button></div><p class="title-version">${titleVersionText()}</p></div>${options}${settings}</main>`;
 }
 
 function isSessionLocked(){return (view==='investigation')||(view==='combat'&&!!battle&&!battle.done)||(view==='prologue'&&!!storySession)||(view==='story'&&!!storySession)||(view==='date'&&!!S.love?.pending)||(view==='city'&&questActionInProgress)||(romanceSelectionInProgress&&!!dialog)}
@@ -4749,6 +4750,8 @@ function archive(){
  <div class="v680-archive-grid">${people.map(id=>{const x=PEOPLE[id];return `<button class="v680-archive-tile ${id===personId?'selected':''}" onclick="archiveSelect('${id}')" aria-pressed="${id===personId}"><img src="${characterIcon(id)}" alt=""><span>${esc(x.name)}</span><small>${owned.filter(u=>u.person===id).length}バージョン</small></button>`}).join('')}</div>`;
 }
 function archiveSelect(id){if(!heroV0690Visible(id,S))return;if(NEW_HERO_IDS_V027.includes(id)&&!isV027HeroRevealed(id))return;if(!UNITS.some(u=>u.person===id&&data(u.id)))return;archiveSelected=id;render()}
+const ACH_ITEM_NAMES={exp_s:'星灯の雫・小',exp_m:'星灯の雫・中',exp_l:'星灯の雫・大',exp_xl:'星灯の雫・特大'};
+function achItemText(a){return a.items?Object.entries(a.items).map(([k,n])=>ACH_ITEM_NAMES[k]+' ×'+n).join(' '):''}
 const ACHIEVEMENTS=[
  {id:'draw_1',name:'最初の出会い',detail:'累計ガチャ1回',type:'pulls',target:1,gems:100,gold:0},
  {id:'draw_10',name:'星灯の仲間',detail:'累計ガチャ10回',type:'pulls',target:10,gems:200,gold:0},
@@ -4756,7 +4759,9 @@ const ACHIEVEMENTS=[
  {id:'levels_8',name:'初めての鍛錬',detail:'所持ユニットのレベル合計8',type:'levels',target:8,gems:0,gold:300},
  {id:'levels_20',name:'頼れる相談室',detail:'所持ユニットのレベル合計20',type:'levels',target:20,gems:150,gold:400},
  {id:'quest_q1',name:'時計音の謎',detail:'商店街の時計音をクリア',type:'q1',target:1,gems:100,gold:100},
- {id:'quest_q2',name:'残された灯り',detail:'閉店したカフェの灯りをクリア',type:'q2',target:1,gems:200,gold:150}
+ {id:'quest_q2',name:'残された灯り',detail:'閉店したカフェの灯りをクリア',type:'q2',target:1,gems:200,gold:150},
+ {id:'levels_50',name:'育成の達人',detail:'所持ユニットのレベル合計50',type:'levels',target:50,gems:0,gold:500,items:{exp_l:1}},
+ {id:'quest_q6',name:'宵の星灯台',detail:'宵の星灯台をクリア',type:'q6',target:1,gems:300,gold:0,items:{exp_xl:1}}
 ];
 function achievementProgress(a){
  if(a.type==='pulls')return Math.max(0,S.pulls||0);
@@ -4766,8 +4771,8 @@ function achievementProgress(a){
 function claimAchievement(id){
  const a=ACHIEVEMENTS.find(x=>x.id===id);
  if(!a||S.achievements[id]||achievementProgress(a)<a.target)return toast('実績が未達成、または受取済みです');
- S.achievements[id]=true;S.gems+=a.gems;S.gold+=a.gold;persist();render();
- toast(`${a.name}の報酬を受領：${a.gems?'✧ '+a.gems+' ':''}${a.gold?'◈ '+a.gold:''}`);
+ S.achievements[id]=true;S.gems+=a.gems;S.gold+=a.gold;if(a.items){S.items=S.items&&typeof S.items==='object'?S.items:{};for(const k in a.items)S.items[k]=(Number(S.items[k])||0)+a.items[k];}persist();render();
+ toast(`${a.name}の報酬を受領：${a.gems?'✧ '+a.gems+' ':''}${a.gold?'◈ '+a.gold+' ':''}${achItemText(a)}`);
 }
 let achievementsOrigin='records';
 function openAchievements(from){achievementsOrigin=from||'records';change('achievementsPage')}
@@ -4777,7 +4782,7 @@ function achievementsPage(){
  const complete=ACHIEVEMENTS.filter(a=>S.achievements[a.id]).length;
  return `${heading('MILESTONES / REWARDS','実績と報酬','ガチャ・育成・ステージ達成で報酬を獲得できます。各報酬は一度だけ受取可能です。')}
  <div class="v680-jumpbar">${achievementsOrigin==='home'?`<button class="btn" onclick="change('home')">ホームへ戻る</button>`:`<button class="btn" onclick="change('records')">記録・設定へ戻る</button>`}<span class="chip">受取済み ${complete} / ${ACHIEVEMENTS.length}</span></div>
- <div class="v680-achievement-grid">${ACHIEVEMENTS.map(a=>{const n=achievementProgress(a),done=n>=a.target,claimed=!!S.achievements[a.id];return `<article class="card pad v680-achievement"><div class="flex space"><h3>${esc(a.name)}</h3><span class="chip">${claimed?'受取済み':done?'達成':'進行中'}</span></div><p>${esc(a.detail)}</p><div class="progress"><i style="width:${Math.min(100,n/a.target*100)}%"></i></div><div class="flex space"><small>${Math.min(n,a.target)} / ${a.target}</small><strong>報酬 ${a.gems?'✧ '+a.gems+' ':''}${a.gold?'◈ '+a.gold:''}</strong></div><button class="btn ${done&&!claimed?'primary':''}" ${!done||claimed?'disabled':''} onclick="claimAchievement('${a.id}')">${claimed?'受取済み':done?'報酬を受け取る':'達成後に受取'}</button></article>`}).join('')}</div>`;
+ <div class="v680-achievement-grid">${ACHIEVEMENTS.map(a=>{const n=achievementProgress(a),done=n>=a.target,claimed=!!S.achievements[a.id];return `<article class="card pad v680-achievement"><div class="flex space"><h3>${esc(a.name)}</h3><span class="chip">${claimed?'受取済み':done?'達成':'進行中'}</span></div><p>${esc(a.detail)}</p><div class="progress"><i style="width:${Math.min(100,n/a.target*100)}%"></i></div><div class="flex space"><small>${Math.min(n,a.target)} / ${a.target}</small><strong>報酬 ${a.gems?'✧ '+a.gems+' ':''}${a.gold?'◈ '+a.gold+' ':''}${achItemText(a)}</strong></div><button class="btn ${done&&!claimed?'primary':''}" ${!done||claimed?'disabled':''} onclick="claimAchievement('${a.id}')">${claimed?'受取済み':done?'報酬を受け取る':'達成後に受取'}</button></article>`}).join('')}</div>`;
 }
 function setAudioLevel(kind,value){
  if(kind!=='bgm'&&kind!=='sfx')return;
