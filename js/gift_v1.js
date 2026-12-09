@@ -381,19 +381,26 @@ function ensureStyle(){
   var st = document.createElement('style');
   st.id = 'yb-gift-style';
   st.textContent = '#yb-gift-overlay{position:fixed;inset:0;background:rgba(20,30,50,.45);z-index:1500;display:flex;align-items:flex-end;justify-content:center}'
-    + '#yb-gift-overlay .yb-gift-panel{background:#fff;color:#243853;width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px;box-shadow:0 -8px 40px rgba(30,50,90,.25)}'
-    + '#yb-gift-overlay h3{margin:2px 0 4px;font-size:16px}'
-    + '#yb-gift-overlay .yb-gift-sub{font-size:12px;color:#73809a;margin-bottom:8px}'
-    + '#yb-gift-overlay .yb-gift-result{background:#fdf3e3;border:1px solid #f0dcae;border-radius:12px;padding:9px 11px;font-size:13px;margin:8px 0}'
-    + '#yb-gift-overlay .yb-gift-cat{font-size:12px;font-weight:700;color:#73809a;margin:14px 0 4px}'
-    + '#yb-gift-overlay .yb-gift-row{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid #eef2f9}'
-    + '#yb-gift-overlay .yb-gift-row img{width:38px;height:38px;object-fit:contain}'
-    + '#yb-gift-overlay .yb-gift-row .nm{flex:1;font-size:13.5px}'
-    + '#yb-gift-overlay .yb-gift-row .nm small{display:block;color:#73809a;font-size:11px}'
-    + '#yb-gift-overlay .yb-gift-row button{border:1px solid #d7e2f2;background:#edf3fb;color:#456485;border-radius:10px;padding:6px 10px;font-size:12px;cursor:pointer}'
-    + '#yb-gift-overlay .yb-gift-row button.give{background:#4ca8e9;color:#fff;border-color:#4ca8e9}'
-    + '#yb-gift-overlay .yb-gift-row button:disabled{opacity:.45;cursor:default}'
-    + '#yb-gift-overlay .yb-gift-close{width:100%;margin-top:14px;padding:11px;border:1px solid #d7e2f2;background:#edf3fb;color:#456485;border-radius:12px;font-size:14px;cursor:pointer}';
+    + '#yb-gift-overlay .yb-gift-panel{background:#f7faff;color:#243853;width:min(640px,100%);max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:0 14px 16px;box-shadow:0 -8px 40px rgba(30,50,90,.25)}'
+    + '#yb-gift-overlay .yb-gift-head{position:sticky;top:0;background:#f7faff;padding:14px 2px 8px;z-index:2}'
+    + '#yb-gift-overlay h3{margin:0 0 3px;font-size:17px}'
+    + '#yb-gift-overlay .yb-gift-sub{font-size:12.5px;color:#5b6b87}'
+    + '#yb-gift-overlay .yb-gift-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}'
+    + '#yb-gift-overlay .yb-gift-chips button{border:1px solid #cfddf2;background:#fff;color:#456485;border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer}'
+    + '#yb-gift-overlay .yb-gift-result{background:#fdf3e3;border:1px solid #f0dcae;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:10px 0 2px;line-height:1.55}'
+    + '#yb-gift-overlay .yb-gift-cat{font-size:13px;font-weight:700;color:#fff;background:#7d94b8;border-radius:8px;padding:6px 10px;margin:16px 0 9px}'
+    + '#yb-gift-overlay .yb-gift-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}'
+    + '#yb-gift-overlay .yb-gift-card{background:#fff;border:1.5px solid #e2eaf6;border-radius:14px;padding:10px 10px 9px;text-align:center}'
+    + '#yb-gift-overlay .yb-gift-card.fav{border-color:#f2b544;background:#fffaf0}'
+    + '#yb-gift-overlay .yb-gift-card img{width:74px;height:74px;object-fit:contain}'
+    + '#yb-gift-overlay .yb-gift-card .nm{font-size:13.5px;font-weight:700;margin-top:2px;line-height:1.3}'
+    + '#yb-gift-overlay .yb-gift-card .favtag{color:#d18f06;font-size:11px;font-weight:700}'
+    + '#yb-gift-overlay .yb-gift-card .meta{font-size:11.5px;color:#73809a;margin:3px 0 8px}'
+    + '#yb-gift-overlay .yb-gift-card .btns{display:flex;gap:6px}'
+    + '#yb-gift-overlay .yb-gift-card button{flex:1;border:1px solid #cfddf2;background:#edf3fb;color:#456485;border-radius:10px;padding:8px 0;font-size:13px;cursor:pointer}'
+    + '#yb-gift-overlay .yb-gift-card button.give{background:#4ca8e9;color:#fff;border-color:#4ca8e9;font-weight:700}'
+    + '#yb-gift-overlay .yb-gift-card button:disabled{opacity:.45;cursor:default}'
+    + '#yb-gift-overlay .yb-gift-close{width:100%;margin-top:16px;padding:12px;border:1px solid #cfddf2;background:#fff;color:#456485;border-radius:12px;font-size:14px;cursor:pointer}';
   document.head.appendChild(st);
 }
 var panelPerson = null;
@@ -417,24 +424,34 @@ function panelHtml(pid){
   var p = PEOPLE[pid];
   var aff = (typeof heroAff === 'function') ? heroAff(pid) : 0;
   var found = favFound()[pid];
-  var h = '<h3>' + p.name + ' へのプレゼント</h3>'
-    + '<div class="yb-gift-sub">好感度 ' + aff + ' / 100 · 所持コイン ◈ ' + (S.gold || 0).toLocaleString() + (found && BY_ID[found] ? ' · 好きなもの：' + BY_ID[found].name : '') + '</div>';
+  var chips = '';
+  CATS.forEach(function(catName, ci){ chips += '<button onclick="YoiGiftsJump(' + ci + ')">' + catName + '</button>'; });
+  var h = '<div class="yb-gift-head"><h3>' + p.name + ' へのプレゼント</h3>'
+    + '<div class="yb-gift-sub">好感度 ' + aff + ' / 100 · 所持コイン ◈ ' + (S.gold || 0).toLocaleString() + (found && BY_ID[found] ? ' · 好きなもの：' + BY_ID[found].name + ' ♥' : '') + '</div>'
+    + '<div class="yb-gift-chips">' + chips + '</div></div>';
   if (lastResult) h += '<div class="yb-gift-result">' + lastResult + '</div>';
   CATS.forEach(function(catName, ci){
-    h += '<div class="yb-gift-cat">' + catName + '</div>';
+    h += '<div class="yb-gift-cat" id="yb-gift-cat-' + ci + '">' + catName + '</div><div class="yb-gift-grid">';
     DEFS.forEach(function(d){
       if (d.cat !== ci) return;
       var n = count(d.id);
       var isFav = found === d.id;
-      h += '<div class="yb-gift-row"><img src="assets/items/gifts/' + d.id + '.webp" alt="">'
-        + '<div class="nm">' + d.name + (isFav ? ' ♥' : '') + '<small>好感度 +' + d.aff + (FAV[pid] === d.id && isFav ? '（好きなものは2倍）' : '') + ' · ◈ ' + d.price.toLocaleString() + ' · 所持 ' + n + '</small></div>'
-        + '<button onclick="YoiGiftsBuy(\'' + d.id + '\')">買う</button>'
-        + '<button class="give" ' + (n > 0 ? '' : 'disabled') + ' onclick="YoiGiftsGive(\'' + d.id + '\')">渡す</button></div>';
+      h += '<div class="yb-gift-card' + (isFav ? ' fav' : '') + '"><img src="assets/items/gifts/' + d.id + '.webp" alt="">'
+        + '<div class="nm">' + d.name + '</div>'
+        + (isFav ? '<div class="favtag">♥ 好きなもの（2倍）</div>' : '')
+        + '<div class="meta">好感度 +' + d.aff + ' · ◈ ' + d.price.toLocaleString() + ' · 所持 ' + n + '</div>'
+        + '<div class="btns"><button onclick="YoiGiftsBuy(\'' + d.id + '\')">買う</button>'
+        + '<button class="give" ' + (n > 0 ? '' : 'disabled') + ' onclick="YoiGiftsGive(\'' + d.id + '\')">渡す</button></div></div>';
     });
+    h += '</div>';
   });
   h += '<button class="yb-gift-close" onclick="YoiGiftsClose()">閉じる</button>';
   return h;
 }
+window.YoiGiftsJump = function(ci){
+  var el = document.getElementById('yb-gift-cat-' + ci);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
 function refreshPanel(){
   var ov = document.getElementById('yb-gift-overlay');
   if (ov && panelPerson) ov.querySelector('.yb-gift-panel').innerHTML = panelHtml(panelPerson);
