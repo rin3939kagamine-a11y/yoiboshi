@@ -149,6 +149,7 @@
       if(freeUsed>0)addExpClears(freeUsed);
       actual=eff;
     }
+    try{window.__ybSkipEff={id:id,eff:actual};}catch(_){}
     var xp=(dg?dg.xp:normalQuestXp(q))*actual;
     var party=[]; try{party=visibleParty();}catch(_){party=[];}
     var ups=grantPartyXp(party,xp);
@@ -232,6 +233,7 @@
       try{toast('育成コインが足りません（ムキムキーは1個 ◈'+MUKIMUKI_PRICE.toLocaleString()+'）');}catch(_){}
     }
   };
+  window.ybDungeonSkip=function(id){ try{skipClear(id,1);}catch(_){} if(window.ybDungeon)window.ybDungeon.refresh(); };
   function dungeonTierBtn(id,label,reward){
     var open=gateOpen(id);
     var lockNote=id.endsWith('_2')?'🔒第2章クリアで解放':(id.endsWith('_3')?'🔒第3章クリアで解放':(id.endsWith('_4')?'🔒第4章クリアで解放':''));
@@ -242,7 +244,10 @@
       return '<button type="button" class="btn outline" disabled style="flex:1;padding:8px 4px;font-size:12.5px;line-height:1.35">'+label+' '+reward+'<br><small>無料分終了・キーなし</small></button>';
     }
     var note=isExpDungeon(id)?(expLeftToday()>0?'無料分で入場':'ムキムキー1個で入場'):'';
-    return '<button type="button" class="btn primary" onclick="ybDungeon.enter(\''+id+'\')" style="flex:1;padding:8px 4px;font-size:12.5px;line-height:1.35">'+label+' '+reward+(note?'<br><small>'+note+'</small>':'')+'</button>';
+    var enterBtn='<button type="button" class="btn primary" onclick="ybDungeon.enter(\''+id+'\')" style="width:100%;padding:8px 4px;font-size:12.5px;line-height:1.35">'+label+' '+reward+(note?'<br><small>'+note+'</small>':'')+'</button>';
+    var cleared=false; try{cleared=!!(S.quests[id]&&S.quests[id].complete);}catch(_){cleared=false;}
+    if(!cleared)return enterBtn.replace('width:100%;','flex:1;');
+    return '<div style="flex:1;display:flex;flex-direction:column;gap:4px">'+enterBtn+'<button type="button" class="btn outline" onclick="ybDungeonSkip(\''+id+'\')" style="width:100%;padding:5px 4px;font-size:12px">スキップ ×1<small>（戦闘なしで報酬）</small></button></div>';
   }
   function dungeonOverlayHtml(){
     return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">'
@@ -306,7 +311,7 @@
       var btn=document.createElement('button');
       btn.type='button';
       btn.id='yb-dungeon-btn';
-      btn.className='mock-menu-card yb-dungeon home-picture-card';
+      btn.className='mock-menu-card yb-dungeon home-picture-card story';
       btn.setAttribute('onclick','ybDungeonOpen()');
       btn.innerHTML='<span class="mock-menu-icon">⚑</span><span class="mock-menu-title">ダンジョン<small>DUNGEON</small></span><span class="mock-menu-arrow">›</span>';
       sc.appendChild(btn);

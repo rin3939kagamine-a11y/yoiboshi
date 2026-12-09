@@ -90,8 +90,25 @@
     }
     if(lines.length&&!isGrind)showRewardLines(lines.map(function(t){return 'アイテム獲得：'+t;}));
   };
+  // ---- スキップ時のダンジョンドロップ（party_exp の実効回数に合わせる） ----
+  var origSkipClear=(typeof skipClear==='function')?skipClear:null;
+  if(origSkipClear){
+    skipClear=function(id,count){
+      try{window.__ybSkipEff=null;}catch(_){}
+      origSkipClear.apply(this,arguments);
+      var eff=0;
+      try{ if(window.__ybSkipEff&&window.__ybSkipEff.id===id)eff=window.__ybSkipEff.eff|0; }catch(_){}
+      if(!(eff>0)||!DUNGEON_DROPS[id])return;
+      var dm={},k;
+      for(k in DUNGEON_DROPS[id])dm[k]=DUNGEON_DROPS[id][k]*eff;
+      var rare=DUNGEON_RARE[id];
+      if(rare){ var rc=0; for(var ri=0;ri<eff;ri++)if(Math.random()<rare.rate)rc++; if(rc)dm[rare.id]=(dm[rare.id]||0)+rc; }
+      var lines=grant(dm);
+      if(lines.length){ try{toast('アイテム獲得：'+lines.join(' ／ '));}catch(_){} }
+    };
+  }
   // ---- ログインボーナス（スタートダッシュ7日＋通常30日サイクル） ----
-  var DASH=[{gems:100},{gold:500},{items:{exp_s:1}},{gems:150},{gold:1000},{items:{exp_m:1}},{gems:300,mukimuki:1}];
+  var DASH=[{gems:300},{items:{exp_s:2}},{gold:1000},{gems:300},{items:{exp_m:1}},{gold:2000,mukimuki:1},{gems:500,items:{exp_l:1},mukimuki:1}];
   var CYCLE=[
     {gems:50},{gold:300},{items:{exp_s:1}},{gems:50},{gold:500},{items:{exp_s:1}},{gems:100},
     {gold:300},{items:{exp_s:1}},{mukimuki:1},{gems:50},{gold:500},{items:{exp_s:1}},{gems:100},
@@ -126,6 +143,7 @@
     if(bonusChecked)return;
     if(typeof S==='undefined'||!S||!S.gameStarted)return;
     if(document.getElementById('boot-loading'))return;
+    if(!(typeof view==='string'&&view==='home'))return;
     bonusChecked=true;
     var lb=S.loginBonus;
     if(!lb||typeof lb!=='object')lb={last:'',days:0,cycleDay:0};
@@ -150,7 +168,6 @@
     checkLoginBonus();
     if(bonusChecked)clearInterval(bonusTimer);
   },800);
-  setTimeout(function(){clearInterval(bonusTimer);},60000);
   // ---- 育成画面への差し込み ----
   function injectPanel(){
     var app=document.getElementById('app');
