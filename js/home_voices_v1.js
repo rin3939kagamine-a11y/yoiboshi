@@ -1,0 +1,90 @@
+/* 宵星の契約者 ホームボイス v1（ゆかり・葵・朱音・玲奈・凪・千夏）
+ * ホーム画面で対象のキャラが表示されているとき、表示中のセリフに対応する声を鳴らす。
+ * ももか・みるくボイスと同じ仕組み（単一プレイヤーで再生し、画面を離れたら止める）。
+ * セリフの対応は、ホーム画面が実際に表示に使う並び（isHero なら homeWords、
+ * そうでなければ PEOPLE の lines）の位置で取る。呼び方（責任者さん／あなた）の
+ * 置き換えがあっても、表示文字列そのものと照合するのでずれない。
+ * 音量と消音はゲーム本体の音設定（効果音）に従う。進行や計算には触らない。 */
+(function(){
+  'use strict';
+  var DIR = 'assets/audio/voice/';
+  // 値は音声のあるセリフの本数。朱音は百合子登場後に4本目が増える。
+  var IDS = {yukari:3, aoi:3, akane:4, reina:3, nagi:3, chinatsu:3};
+  var lastKey = '';
+  function volume(){
+    try{
+      if(typeof AudioDirector === 'undefined' || !AudioDirector.snapshot) return 0;
+      var snap = AudioDirector.snapshot();
+      if(!snap || !snap.unlocked) return 0;
+      var v = snap.volume || {};
+      if(v.muted) return 0;
+      return (Number(v.sfx) || 0) / 100;
+    }catch(e){ return 0; }
+  }
+  var player = null;
+  var playingId = '';
+  function play(id, path){
+    var v = volume();
+    if(v <= 0 || !path){
+      if(player){ try{ player.pause(); }catch(e){} }
+      playingId = '';
+      return;
+    }
+    try{
+      if(!player) player = new Audio();
+      try{ player.pause(); player.currentTime = 0; }catch(e){}
+      player.src = path;
+      player.volume = v;
+      playingId = id;
+      var p = player.play();
+      if(p && typeof p.catch === 'function') p.catch(function(){});
+    }catch(e){/* silent */}
+  }
+  function stopHomeVoice(){
+    if(!playingId || !player) return;
+    try{ player.pause(); player.currentTime = 0; }catch(e){}
+    playingId = '';
+    lastKey = '';
+  }
+  function displayLines(id){
+    if(typeof isHero === 'function' && isHero(id) && typeof homeWords === 'function') return homeWords(id);
+    if(typeof PEOPLE !== 'undefined' && PEOPLE[id]) return PEOPLE[id].lines;
+    return null;
+  }
+  function checkHome(){
+    var el = document.querySelector('.mock-dialogue-text');
+    if(!el){ lastKey = ''; return; }
+    try{
+      if(typeof lobbySelected === 'undefined' || !IDS[lobbySelected]) return;
+      var id = lobbySelected;
+      var text = (el.textContent || '').trim();
+      if(!text) return;
+      var key = id + '\n' + text;
+      if(key === lastKey) return;
+      var lines = displayLines(id);
+      if(!lines) return;
+      var idx = lines.indexOf(text);
+      if(idx < 0 || idx >= IDS[id]) return; // タッチ反応などの専用セリフは対象外
+      lastKey = key;
+      play(id, DIR + id + '_home_' + idx + '.mp3');
+    }catch(e){/* silent */}
+  }
+  function guardStop(){
+    try{
+      if(!playingId) return;
+      var onHome = !!document.querySelector('.mock-dialogue-text');
+      var selSame = (typeof lobbySelected !== 'undefined' && lobbySelected === playingId);
+      if(!onHome || !selSame) stopHomeVoice();
+    }catch(e){/* silent */}
+  }
+  function install(){
+    if(window.MutationObserver){
+      var root = document.getElementById('app') || document.body;
+      if(root) new MutationObserver(function(){ checkHome(); guardStop(); }).observe(root, {childList: true, subtree: true, characterData: true});
+    }
+    document.addEventListener('click', function(){ setTimeout(function(){ checkHome(); guardStop(); }, 0); }, true);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install);
+  else install();
+  window.HomeVoices = { checkHome: checkHome };
+})();
