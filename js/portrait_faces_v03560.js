@@ -164,7 +164,7 @@ window.TALK_FACES_V1={
 "ART_V2/full_body/mizuno_miyuki.webp":[0.497,0.103,0.13],
 "ART_V2/full_body/todo_megumi.webp":[0.487,0.115,0.13],
 "ART_V2/full_body/onishi_ria.webp":[0.501,0.135,0.13],
-"ART_V2/full_body/ando_rio.webp":[0.497,0.261,0.13],
+"ART_V2/full_body/ando_rio.webp":[0.5,0.1152,0.1068],
 "ART_V2/full_body/kawaguchi_mana.webp":[0.502,0.135,0.13],
 "ART_V2/full_body/shinoda_mei.webp":[0.495,0.125,0.13],
 "ART_V2/full_body/yozakura_riri.webp":[0.473,0.122,0.13],

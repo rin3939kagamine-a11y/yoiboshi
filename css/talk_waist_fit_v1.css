@@ -1,0 +1,14 @@
+/* Ver.1.09.1.59 会話画面の腰から上統一（js/talk_waist_fit_v1.js）
+   人物の枠そのものが計算済みの画像の箱になる。古い顔合わせの層と
+   上半身の隙間補正は、二重にかからないよう統一中だけ止める。
+   画像の transform には触らないので、跳ねる・揺れる・呼吸の演出は残る。 */
+.tk-fit{
+ position:absolute!important;margin:0!important;max-width:none!important;max-height:none!important;
+ min-width:0!important;min-height:0!important;overflow:visible!important;flex:none!important}
+.tk-fit .story-portrait-fit,.tk-fit .story-portrait-shift{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ transform:none!important;translate:none!important;scale:none!important}
+.tk-fit img,img.tk-fit{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ max-width:none!important;max-height:none!important;object-fit:fill!important;
+ translate:none!important}
