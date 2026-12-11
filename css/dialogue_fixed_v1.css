@@ -1,0 +1,271 @@
+/* Ver.1.09.1.61: 会話欄が台詞の長さで上がったり下がったりしないようにする。
+ *
+ * これまで物語（章・絆・出会い・プロローグ）のセリフ欄は height:auto で、
+ * 台詞の行数ぶんだけ上端が動いていた（393x852 実測: 短い台詞で高さ170px・
+ * 上端674px、最長級116字で高さ266px・上端578px。地の文は名前札の行が
+ * 消えるぶん、さらに30px跳んでいた）。調査だけは .60 で固定だったが、
+ * 高さが物語と合っておらず、広い画面では2行の証言すら欄内スクロールに
+ * なっていた（768幅で本文53px、1280幅で59.5px）。
+ *
+ * 高さの根拠（393幅の実際の文字幅343px・実書体で機械的に数えた表示行数）:
+ *   物語21,667行   中央値25字2行 / 95%点3行 / 4行超は12行(0.06%) / 最長127字6行
+ *   プロローグ52行 中央値53字3行 / 4行10件 / 4行超4件 / 最長115字6行
+ *   調査28,596行   中央値16字1行 / 95%点3行 / 4行超1行 / 最長94字5行
+ *   合計50,315行のうち4行に収まるのは99.97%。3行だとプロローグの27%が
+ *   ページ送りになるため、縦のスマホは本文4行ぶんを固定で確保する。
+ *   393x852 で高さ約199px・上端約645px。人物の腰640px（.60で1cm上げた位置）は
+ *   欄の上に出たままで、顔の下端（会話420点で最大465px）にもかからない。
+ *   広い画面は1行に入る字数が増えるので3行ぶん（1280幅では最長127字でも3行）。
+ *
+ * 置き方: 既存CSSは styles.css / story_landscape_v1.css /
+ * investigation_talk_v1.css / home_landscape_v05010.css に同じ部品の指定が
+ * 散らばっていて、!important も混ざる。どれか1つを直すと読み込み順の後ろの
+ * 指定に負けるため、会話欄の大きさだけを決めるこのファイルを最後に読ませる。
+ * 色・角丸・影・人物の位置・本文・保存・判定には触らない。
+ * 長い台詞は枠を伸ばさず、欄に収まる分ごとにページ分けしてタップで送る
+ * （2026-12-11 本人指摘「セリフは全部見えないんだ」で欄内スクロールは不採用。
+ * js/dialogue_fixed_v1.js が実寸で測り、続きがあるあいだ ▼ と「1/2」を出す）。 */
+
+.vn-story{
+  --dlg-fs:clamp(15px,1.5vw,20px);   /* 標準の文字の大きさ（読者設定で枠は変えない） */
+  --dlg-lh:1.85;
+  --dlg-lines:3;
+  --dlg-head:33px;                    /* 名前札の行。地の文でも同じ高さを空ける */
+  --dlg-actions:30px;                 /* 「次へ」の行 */
+  --dlg-gap:8px;
+  --dlg-pad-t:16px;
+  --dlg-pad-b:12px;
+  --dlg-h:min(calc(4px + var(--dlg-pad-t) + var(--dlg-pad-b) + var(--dlg-head)
+      + var(--dlg-actions) + var(--dlg-gap) * 2
+      + var(--dlg-lines) * var(--dlg-lh) * var(--dlg-fs)),46dvh);
+}
+
+/* 枠そのもの: 物語も調査も同じ上端・下端・高さ */
+.vn-story .story-dialogue,
+.vn-story .story-dialogue.inq-echo{
+  height:var(--dlg-h)!important;
+  min-height:var(--dlg-h)!important;
+  max-height:var(--dlg-h)!important;
+  box-sizing:border-box;
+  display:flex;flex-direction:column;justify-content:flex-start;
+  gap:var(--dlg-gap)!important;
+  padding-top:var(--dlg-pad-t)!important;padding-bottom:var(--dlg-pad-b)!important;
+  /* 序章の「戦闘へ進む」を枠の上へ浮かせるので、枠自体は切り取らない（本文はページ分けで収める） */
+  overflow:visible!important;
+  text-align:left;align-items:stretch;
+}
+/* 名前札の行: 話者がいても地の文でも、本文の始まる位置は同じ */
+.vn-story .vn-dialogue-head{
+  flex:0 0 var(--dlg-head);height:var(--dlg-head);
+  display:flex;align-items:center;gap:12px;margin:0!important;min-width:0;
+}
+.vn-story .vn-speaker{
+  max-height:100%;line-height:1.5;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;min-width:0;
+}
+.vn-story .vn-count{flex:0 0 auto;white-space:nowrap}
+/* 本文: 残りの高さを全部使い、台詞はこの高さに収まるページに分けて出す。
+   旧調査画面の .inq-echo p{max-width:500px} が広い画面で証言だけ細くしていたのも外す */
+.vn-story .story-line,
+.vn-story.chapter-story-v071 .story-line{
+  flex:1 1 auto;min-height:0!important;max-height:none!important;max-width:none;
+  margin:0!important;overflow:hidden;
+  font-size:var(--dlg-fs)!important;line-height:var(--dlg-lh)!important;
+}
+/* 読者設定「大／特大」。これまで styles.css の !important な文字サイズに負けて、
+   スマホの会話では設定しても文字が大きくならなかった。枠の高さは変えず、
+   入る行数が減るぶんページが増える（縦スマホで大=3行・特大=3行） */
+html.reader-size-l .vn-story .story-line,
+html.reader-size-l .vn-story.chapter-story-v071 .story-line{font-size:calc(var(--dlg-fs) * 1.15)!important}
+html.reader-size-xl .vn-story .story-line,
+html.reader-size-xl .vn-story.chapter-story-v071 .story-line{font-size:calc(var(--dlg-fs) * 1.3)!important}
+/* 「次へ」の行: 選択肢が中央レイヤーへ移って空になっても高さを保つ */
+.vn-story .vn-dialogue-actions{
+  flex:0 0 var(--dlg-actions);height:var(--dlg-actions);
+  display:flex;flex-direction:column;align-items:flex-end;justify-content:center;
+  gap:0;margin:0!important;
+}
+.vn-story .vn-dialogue-actions>.vn-next,
+.vn-story .vn-dialogue-actions>.btn{
+  height:var(--dlg-actions);min-height:0!important;margin:0;
+  padding-top:0!important;padding-bottom:0!important;white-space:nowrap;
+}
+/* 序章の途中だけ出る「戦闘へ進む」は、枠を伸ばさず枠の上へ浮かせる */
+.vn-story .vn-dialogue-actions>button[onclick*="leavePrologueToBattle"]{
+  position:absolute;right:0;top:calc(-1 * (var(--dlg-actions) + 12px));
+  height:var(--dlg-actions);padding:0 14px;border-radius:999px;
+  background:#fffdf3ee;box-shadow:0 3px 15px #17253b38;font-size:11px;
+}
+/* 同じ台詞の続きのページがある合図（js/dialogue_fixed_v1.js が付け外しする） */
+.vn-story .story-dialogue.dlg-more::after,
+.date-scene .story-dialogue.dlg-more::after,
+.v676-talk-dialog.dlg-more::after{
+  content:"▼";position:absolute;right:7px;bottom:calc(var(--dlg-actions,30px) + 8px);
+  font-size:13px;line-height:1;color:#226188;pointer-events:none;
+  text-shadow:0 1px 0 #fffdf2,0 -1px 0 #fffdf2,1px 0 0 #fffdf2,-1px 0 0 #fffdf2;
+  animation:dlg-more-bob 1.2s ease-in-out infinite;
+}
+@keyframes dlg-more-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){
+  .vn-story .story-dialogue.dlg-more::after,
+  .date-scene .story-dialogue.dlg-more::after,
+  .v676-talk-dialog.dlg-more::after{animation:none}
+}
+
+/* PC幅: 文字は今までの大きさのまま、本文3行ぶんで固定する。
+   --vn-dlg-h は古い立ち絵合わせが読むので値は変えない（人物は腰統一が置く） */
+@media(min-width:900px){
+  .vn-story{
+    --dlg-fs:clamp(20px,calc(.55vw + 12px),28px);
+    --dlg-lh:1.75;--dlg-lines:3;
+    --dlg-head:36px;--dlg-actions:32px;--dlg-gap:9px;
+    --dlg-pad-t:18px;--dlg-pad-b:14px;
+  }
+}
+
+/* 縦のスマホ: 本文4行ぶん。名前札と「次へ」を少しだけ詰めて、
+   393x852 で上端が腰640pxより下に残る高さにする */
+@media(max-width:600px){
+  .vn-story{
+    --dlg-fs:clamp(14px,3.9vw,17px);
+    --dlg-lh:1.75;--dlg-lines:4;
+    --dlg-head:28px;--dlg-actions:28px;--dlg-gap:6px;
+    --dlg-pad-t:11px;--dlg-pad-b:9px;
+  }
+  .vn-story .vn-speaker{padding:4px 10px}
+  .vn-story .story-dialogue .vn-next{font-size:12.5px}
+}
+
+/* 背の低い縦画面: 文字は今までの13pxのまま4行ぶん（調査が182px固定で
+   物語138px〜とずれていたのを、両方同じ高さにそろえる） */
+@media(max-width:600px) and (max-height:640px){
+  .vn-story{
+    --dlg-fs:13px;--dlg-lh:1.5;--dlg-lines:4;
+    --dlg-head:26px;--dlg-actions:27px;--dlg-gap:5px;
+    --dlg-pad-t:9px;--dlg-pad-b:9px;
+  }
+}
+
+/* 横向きのスマホ: 1行に約48字入るので3行ぶん（最長127字でも3行）。
+   物語と調査で文字の大きさ・行間が違っていたのもそろえる */
+@media(orientation:landscape) and (max-height:560px){
+  .vn-story{
+    --dlg-fs:15px;--dlg-lh:1.65;--dlg-lines:3;
+    --dlg-head:28px;--dlg-actions:28px;--dlg-gap:6px;
+    --dlg-pad-t:10px;--dlg-pad-b:8px;
+  }
+  .vn-story .story-dialogue,
+  .vn-story .story-dialogue.inq-echo{bottom:8px!important}
+  .vn-story .vn-speaker{padding:4px 10px;font-size:12px}
+  .vn-story .story-dialogue .vn-next{font-size:12.5px}
+}
+
+/* ---- オープニング／名前の挨拶: 一文の高さを2行ぶんで固定し、
+   「1 / 7」と「タップして進む」が文ごとに上下しないようにする ---- */
+.onb-opening-line{
+  height:4em;display:flex;align-items:center;justify-content:center;
+  text-align:center;margin:0;
+}
+
+/* ---- 交流・日常の「今日の様子」: カード型で下に操作部が続くため、
+   枠を固定すると相手を切り替えても下の全部が跳ばなくなる。
+   393幅の実測13,408件は中央値1行・99%点2行・3行超4件なので本文3行ぶん ---- */
+.v676-talk-dialog{
+  position:relative;box-sizing:border-box;
+  height:158px;min-height:158px;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.v676-talk-nameplate{flex:0 0 34px;height:34px;flex-wrap:nowrap;min-width:0;overflow:hidden}
+.v676-talk-nameplate span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.v676-talk-nameplate small{flex:0 0 auto;white-space:nowrap}
+.v676-talk-dialog p{
+  flex:1 1 auto;min-height:0;overflow:hidden;
+}
+.v676-talk-dialog.dlg-more::after{bottom:6px}
+@media(max-width:480px){
+  .v676-talk-dialog{height:148px;min-height:148px}
+}
+
+/* ---- おでかけ: 場面の絵の下の枠。本文3行ぶんで固定し（393幅23,201件の
+   99.98%が3行以内）、名前の札と下のボタン列の位置を台詞ごとに動かさない。
+   文字の大きさ・行間は画面ごとの今までの値のままで、高さだけ行数で決める ---- */
+.date-scene .story-dialogue{position:relative}
+.date-scene .story-dialogue>.flex{flex:0 0 32px;height:32px;align-items:center;min-width:0}
+.date-scene .story-dialogue .chip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.date-scene .story-line{
+  height:6.3em;min-height:0!important;flex:0 0 auto;overflow:hidden;
+}
+.date-scene .story-dialogue.dlg-more::after{bottom:56px}
+@media(max-width:840px){.date-scene .story-line{height:5.4em}}
+@media(max-width:520px){.date-scene .story-line{height:4.5em}}
+@media(max-width:520px) and (max-height:700px){.date-scene .story-line{height:4.2em}}
+
+/* ---- ホームのセリフ枠: 縦のスマホは .58 で94px固定済み（募集中カードと
+   上端・下端をそろえてあるので値は変えない）。横画面と広い縦画面だけ
+   height:auto のまま残っていて、852x393 で60px↔103px、1280x800 で
+   80px↔106px と上下していたので、そちらも固定する ---- */
+.home-mock-v301 .mock-hero>.mock-dialogue{
+  height:100px;min-height:100px;box-sizing:border-box;
+  justify-content:flex-start;overflow:visible; /* 名前札は枠の上に付いている */
+}
+.home-mock-v301 .mock-hero>.mock-dialogue .mock-dialogue-text{
+  flex:1 1 auto;min-height:0;max-height:none;
+  overflow:hidden;
+}
+@media(orientation:portrait) and (max-width:760px){
+  .home-mock-v301 .mock-hero>.mock-dialogue{height:94px;min-height:94px}
+}
+@media(orientation:landscape) and (min-width:700px){
+  html body .home-mock-v301>.mock-hero>.mock-dialogue{
+    height:calc(3 * 1.6 * clamp(14px,1.9vh,20px) + 34px)!important;
+    min-height:0!important;overflow:visible!important;
+  }
+  html body .home-mock-v301>.mock-hero>.mock-dialogue .mock-dialogue-text{
+    overflow:hidden!important;min-height:0!important;
+  }
+}
+@media(orientation:landscape) and (min-width:700px) and (max-height:560px){
+  /* スマホ横のホームは段が入り切っておらず、枠を高くすると下のナビへ
+     大きく重なる（852x393 実測: 86pxで下端368px・ナビ上端321px）。
+     今までの短い台詞の高さにそろえて本文2行ぶんにし、長いセリフはタップでページ送り */
+  html body .home-mock-v301>.mock-hero>.mock-dialogue{height:64px!important;margin-top:6px!important}
+}
+
+/* ページ番号（1/2）と、読み切るまで選択肢を出さない仕掛け。
+   交流・ホーム・オープニングも同じ合図にする */
+.vn-story .story-dialogue.dlg-paged::before,
+.date-scene .story-dialogue.dlg-paged::before,
+.v676-talk-dialog.dlg-paged::before{
+  content:attr(data-dlg-pages);position:absolute;right:28px;
+  bottom:calc(var(--dlg-actions,30px) + 8px);
+  font-size:10.5px;line-height:1;letter-spacing:.08em;color:#7d8aa3;
+  pointer-events:none;
+}
+.date-scene .story-dialogue.dlg-paged::before{bottom:56px}
+.v676-talk-dialog.dlg-paged::before{bottom:6px}
+.home-mock-v301 .mock-dialogue{position:relative}
+.home-mock-v301 .mock-dialogue.dlg-paged::before{
+  content:attr(data-dlg-pages);position:absolute;right:26px;bottom:5px;
+  font-size:9.5px;line-height:1;letter-spacing:.08em;color:#7d8aa3;pointer-events:none;
+}
+.home-mock-v301 .mock-dialogue.dlg-more::after{
+  content:"▼";position:absolute;right:8px;bottom:4px;font-size:11px;line-height:1;
+  color:#226188;pointer-events:none;animation:dlg-more-bob 1.2s ease-in-out infinite;
+}
+.onb-opening.dlg-more .onb-opening-next{color:#ffd9a0}
+/* 台詞の続きが残っているあいだは、中央の選択肢をまだ出さない */
+body.dlg-has-more #choices-center-overlay{display:none!important}
+@media(prefers-reduced-motion:reduce){
+  .home-mock-v301 .mock-dialogue.dlg-more::after{animation:none}
+}
+
+/* ---- UIオフ（2026-12-11 本人指示）: 背景と人物だけにする。
+   どこかをタップすると戻る（js/dialogue_fixed_v1.js が送りより先に受ける） ---- */
+body.dlg-ui-off .vn-story .story-dialogue,
+body.dlg-ui-off .vn-story .vn-toolbar,
+body.dlg-ui-off .vn-story .inq-vn-top,
+body.dlg-ui-off .vn-story .inq-vn-panel,
+body.dlg-ui-off .vn-story .story-scene-label,
+body.dlg-ui-off .vn-story .vn-log,
+body.dlg-ui-off #choices-center-overlay{display:none!important}
+body.dlg-ui-off .vn-story{cursor:pointer}
