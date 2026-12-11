@@ -8,9 +8,9 @@
  * 登録先 ART_V2.full_body をそこへそろえる。R・SR・SSR・URのカード絵そのもの、
  * 物語用の上半身・表情、セーブ、確率、戦闘計算は変更しない。
  *
- * ジュリだけはR専用絵の登録がなく、R表示が同じ元絵の上半身切り抜きへ
- * フォールバックしている。全身を上半身へ落とさないよう、その場合だけ
- * 既存の全身登録を残す。
+ * ジュリはR専用絵の登録がなく、R表示が同じ元絵の上半身切り抜きへ
+ * フォールバックしていたため、Ver.1.09.1.59でR側へ全身絵を登録した。
+ * 下の上半身判定は、今後同じ登録漏れが出ても全身を落とさないための保険。
  */
 (function standingArtIsR() {
   'use strict';
@@ -43,7 +43,7 @@
   });
 
   window.YoiStandingR = Object.freeze({
-    version: '1.09.1.57',
+    version: '1.09.1.59',
     changed: Object.freeze(changed.slice()),
     keptFullBody: Object.freeze(keptFullBody.slice())
   });

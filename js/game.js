@@ -3395,10 +3395,11 @@ function chapterStoryCast(script,index){
  // Keep a fixed center slot so switching speakers doesn't swap left/right places.
  let cast=(PEOPLE[current]||STORY_ONLY_CAST[current])&&!STORY_VOICE_ONLY.has(current)?[current]:[];
  if(current==='masked')cast=['kaname']; // マスクの契約者はカナメの既存の立ち絵で表示する
- // The chapter-three embrace is an explicit two-person scene.
- // Show Noel with Touko on the narrated embrace, not in unrelated lines.
+ // 第3章末の抱擁も2人並びにはしない（2026-12-11 本人判断「2人並びはしなくて良い」）。
+ // ナレーション2行だけ、その行の主役を1人出す：泣き始めるノエル（次の行もノエルの台詞）／
+ // 誰にも聞こえない声でつぶやく透子（次の行も透子の台詞）。本文は不変、表示だけ。
  const text=script.lines[index]?.text||'';
- if(storyId==='chapter3_end'&&current==='narrator'&&/透子/.test(text)&&/ノエル/.test(text)&&/抱/.test(text))cast=['touko','noel'];
+ if(storyId==='chapter3_end'&&current==='narrator'&&/透子/.test(text)&&/ノエル/.test(text)&&/抱/.test(text))cast=/泣き始めた/.test(text)?['noel']:['touko'];
  const cueLine=script.lines[index]||{};
  const sceneTag=cueLine.sceneTag||cueLine.tone||script.sceneTag||script.tone||'';
  // Historical 霧島ハルカ is a separate story NPC sharing 'haruka' with the new heroine.
