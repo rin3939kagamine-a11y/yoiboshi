@@ -82,6 +82,48 @@
     -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30px);
     mask-image: linear-gradient(180deg, transparent 0, #000 30px);
   }
+
+  /* 左のセリフ枠と右の募集中カードは、上端・下端・高さをそろえる。
+     バナーの丸印はカードの外へ小さく出し、高さの計算へ入れない。 */
+  .home-mock-v301 .mock-hero > .mock-dialogue {
+    bottom: 9px;
+    height: 94px;
+    min-height: 94px;
+    box-sizing: border-box;
+  }
+
+  .home-mock-v301 .mock-hero > .mock-feature {
+    bottom: 9px;
+    height: 94px;
+  }
+
+  .home-mock-v301 .mock-hero > .mock-feature .mock-feature-card {
+    height: 94px;
+    min-height: 94px;
+    box-sizing: border-box;
+    padding: 22px 30px 8px 9px;
+  }
+
+  .home-mock-v301 .mock-hero > .mock-feature .mock-dots {
+    position: absolute;
+    top: -19px;
+    right: 6px;
+    height: 16px;
+    margin: 0 !important;
+    padding: 0 5px;
+    border-radius: 10px;
+    background: #ffffffbd;
+    backdrop-filter: blur(6px);
+  }
+
+  .home-mock-v301 .mock-hero > .mock-feature .mock-dots button:not(.mock-banner-prev):not(.mock-banner-next),
+  .home-mock-v301 .mock-hero > .mock-feature .mock-dots button.on {
+    flex: 0 0 14px;
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px;
+    min-height: 14px;
+  }
 }
 
 @media (orientation: portrait) and (max-width: 372px) {
