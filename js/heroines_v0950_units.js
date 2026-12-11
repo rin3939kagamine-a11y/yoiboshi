@@ -16,7 +16,7 @@ const NEW_UNIT_DESIGN_V0950=Object.freeze({
  tsukimiya_ayaka_work:{skills:['v0950_ayaka_heal_def','v0950_ayaka_heal_cleanse'],passive:['v0950_heal','月明かりの手当て']}
 });
 const NEW_UNIT_ARTWORK_V0950=Object.freeze(Object.fromEntries(NEW_UNIT_ROSTER_V0950.map(u=>[u.id,{
- portrait:'assets/ART_V2/full_body/'+u.person+'.png'
+ portrait:'assets/ART_V2/full_body/'+u.person+'.webp'
 }])));
 const NEW_UNIT_EFFECTS_V0950=Object.freeze({
  bigHeal:65,smallHeal:22,healAttackPercent:12,healAttackSeconds:8,teamCtSeconds:1.2,

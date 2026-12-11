@@ -13,8 +13,8 @@ const NEW_UNIT_DESIGN_V0840=Object.freeze({
  sakuraba_renka_work:{skills:['renka_strike_down','renka_enemy_ct_all'],passive:['renka_attack','勝負師の勘']}
 });
 const NEW_UNIT_ARTWORK_V0840=Object.freeze({
- chiyozaki_suzuha_work:{portrait:'assets/ART_V2/full_body/chiyozaki_suzuha.png'},
- sakuraba_renka_work:{portrait:'assets/ART_V2/full_body/sakuraba_renka.png'}
+ chiyozaki_suzuha_work:{portrait:'assets/ART_V2/full_body/chiyozaki_suzuha.webp'},
+ sakuraba_renka_work:{portrait:'assets/ART_V2/full_body/sakuraba_renka.webp'}
 });
 const NEW_UNIT_EFFECTS_V0840=Object.freeze({
  suzuhaDefensePercent:22,suzuhaDefenseSeconds:8,suzuhaCleanseHeal:30,
