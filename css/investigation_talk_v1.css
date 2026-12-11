@@ -1,35 +1,128 @@
-/* v1.08.1.0: 調査の聞き込み会話を1画面で読めるようにする（見た目だけ。進行・保存は変えない）。
-   会話中は、舞台の下の枠に同じセリフがもう一度出ていたので、枠には場所名・行数・ボタンだけを残す。 */
-.investigation-view:has(.inq-conversation) .inq-conversation .inq-analysis{display:none!important;}
-.investigation-view:has(.inq-conversation) .inq-conversation{padding:4px 0!important;gap:8px!important;}
-.investigation-view:has(.inq-conversation) .inq-main{min-height:0!important;}
-.investigation-view:has(.inq-conversation) .inq-conversation h2{font-size:16px!important;margin:0 0 4px!important;}
-.investigation-view:has(.inq-conversation) .inq-conversation small{display:block;margin:0 0 8px!important;}
-.investigation-view:has(.inq-conversation) .inq-stage-line p{font-size:15px;line-height:1.65;}
+/* Ver.1.09.1.60: 調査を物語と同じ会話画面（.vn-story）で読む。
+   背景・立ち絵・セリフ欄・上のボタンは物語の見た目をそのまま使い（腰位置の校正も
+   物語用が自動で効く）、ここでは調査だけの部品を足す。
+   ・同行者の一覧＝会話画面の上のスクロールパネル
+   ・聞き込み先／推理＝会話の選択肢と同じ見た目の調査専用パネル
+     （.story-choices にすると画面全体のレイヤーへ移され、中断の確認まで隠れてしまう）
+   ・手がかり＝上部のチップからメモを重ねて表示
+   進行・判定・保存には触らない。旧レイアウト（.inq-stage 等）向けの指定はここから外した。 */
 
-/* 横向きのスマホ：会話中は見出しと進み具合の帯を省き、舞台（背景・立ち絵・セリフ）を画面いっぱいに使う。 */
-@media (orientation:landscape) and (max-height:560px){
-  .investigation-view:has(.inq-conversation) .inq-header p,
-  .investigation-view:has(.inq-conversation) .inq-steps{display:none!important;}
-  .investigation-view:has(.inq-conversation) .inq-header{margin-bottom:0!important;padding-top:0!important;}
-  .investigation-view:has(.inq-conversation) .inq-header h1{font-size:18px!important;margin:0!important;}
-  .investigation-view:has(.inq-conversation) .inq-header small{display:none!important;}
-  .investigation-view:has(.inq-conversation) .inq-stage{height:calc(100dvh - 205px - env(safe-area-inset-bottom))!important;min-height:140px;margin:6px 0 8px!important;}
-  .investigation-view:has(.inq-conversation) .inq-conversation{display:flex!important;flex-direction:row!important;align-items:center;gap:12px;padding:0!important;}
-  .investigation-view:has(.inq-conversation) .inq-main{padding:8px 14px!important;min-height:0!important;}
-  .investigation-view:has(.inq-conversation) .inq-conversation h2{display:none!important;}
-  .investigation-view:has(.inq-conversation) .inq-conversation small{margin:0!important;white-space:nowrap;}
-  .investigation-view:has(.inq-conversation) .inq-conversation .btn{flex:1;max-width:none!important;min-height:40px!important;margin:0!important;}
+.inq-vn{--inq-dialogue:188px}
+.inq-vn.investigation-view{max-width:none;margin:0;padding-bottom:0}
+
+/* 上の束：場所とボタン、その下に進み具合と手がかりのチップ */
+.inq-vn .inq-vn-top{position:absolute;z-index:8;top:max(10px,env(safe-area-inset-top));left:clamp(10px,2vw,30px);right:clamp(10px,2vw,30px);display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.inq-vn .vn-toolbar{position:static;pointer-events:none}
+.inq-vn .vn-top-actions,.inq-vn .inq-clue-chip{pointer-events:auto}
+.inq-vn .vn-location{flex:1 1 auto;min-width:0;max-width:46%}
+.inq-vn .vn-top-actions{flex:0 0 auto;flex-wrap:nowrap;gap:4px}
+.inq-vn .vn-tool{white-space:nowrap}
+.inq-vn .inq-vn-status{display:flex;align-items:center;gap:8px}
+.inq-vn .inq-steps{flex:1;min-width:0;margin:0;padding:6px 8px;background:#11223bb8;border:1px solid #ffffff42;border-radius:999px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.inq-vn .inq-steps>div{color:#aebbd2;font-size:10px;gap:5px;white-space:nowrap}
+.inq-vn .inq-steps i{width:19px;height:19px;background:#ffffff22;border-color:#ffffff38;color:#dbe5f5;font-size:10px}
+.inq-vn .inq-steps>.current{color:#ffd97a}
+.inq-vn .inq-steps>.current i{background:#ffd97a;border-color:#ffd97a;color:#3a2a10}
+.inq-vn .inq-steps>.done{color:#9fe0c8}
+.inq-vn .inq-steps>.done i{background:#2e5c50;border-color:#4a8d82;color:#c9f2e2}
+.inq-vn .inq-clue-chip{flex:0 0 auto;background:#fffdf3e8;color:#6a4a17;border:1px solid #e6c08f;border-radius:999px;padding:8px 13px;min-height:34px;font-size:11px;font-weight:900;box-shadow:0 3px 15px #17253b2b;white-space:nowrap}
+
+/* 選択・結果のあいだはセリフ枠自体を出さない（js/game.js）。同行者の1行は最初の
+   聞き込み会話で読み、依頼の導入文は同行者パネルの頭にあるので、台詞の二重表示はない。
+   そのぶんパネルは画面の下まで広げ、上端は人物の顔全体より下に置く。
+   顔の下端は会話420点の実測表で縦が舞台の54.6%・横が45.0%まで（ももかは縦46.4%）。 */
+/* セリフ欄は物語と同じ。パネルと重ならないよう高さだけそろえ、長い行は欄の中で読む */
+.inq-vn .story-dialogue,.inq-vn .story-dialogue.inq-echo{height:var(--inq-dialogue)!important;min-height:var(--inq-dialogue)!important;max-height:var(--inq-dialogue)!important;text-align:left;align-items:stretch;overflow:hidden}
+.inq-vn .story-dialogue .story-line{flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+.inq-vn .story-dialogue .vn-next{font-size:13px;min-height:34px;padding:6px 10px}
+
+/* 会話画面の上のパネル（共通） */
+.inq-vn .inq-vn-panel{position:absolute;z-index:6;left:50%;transform:translateX(-50%);width:min(92vw,460px);box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;cursor:auto;user-select:text}
+.inq-vn .inq-vn-choices,.inq-vn .inq-vn-companions{
+  bottom:calc(12px + env(safe-area-inset-bottom));min-height:0;
+  background:rgba(16,13,32,.93);border:1px solid rgba(255,255,255,.22);border-radius:16px;
+  padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.5);color:#eef2ff}
+.inq-vn .inq-vn-choices,.inq-vn .inq-vn-deduce{top:55.5dvh;width:min(94vw,480px)}
+.inq-vn .inq-vn-companions{top:112px}
+.inq-vn .inq-vn-panel h2{color:#fff;font-size:17px;margin:0 0 8px}
+.inq-vn .inq-vn-panel .inq-small{color:#c2cde6;margin:0 0 12px}
+.inq-vn .inq-vn-panel .inq-vn-count{margin:12px 0 0;text-align:center}
+.inq-vn .inq-vn-panel .inq-skill{width:100%;margin:0 0 12px;box-sizing:border-box}
+.inq-vn .inq-vn-panel .inq-skill-notice{margin:0 0 12px}
+.inq-vn .inq-vn-panel .inq-analysis{margin:0 0 12px}
+.inq-vn .inq-vn-panel .inq-question{margin:0 0 12px}
+.inq-vn .inq-vn-panel .inq-feedback{margin:0 0 12px}
+.inq-vn .inq-vn-panel .inq-rescue{width:100%}
+.inq-vn .inq-site-grid{grid-template-columns:1fr;gap:9px}
+.inq-vn .inq-site,.inq-vn .inq-answers button{width:100%;box-sizing:border-box;padding:12px 14px}
+.inq-vn .inq-answers{gap:9px}
+.inq-vn .inq-hero-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.inq-vn .inq-hero{padding:10px 5px}
+.inq-vn .inq-hero img{width:min(72px,100%)}
+
+.inq-vn .inq-vn-lead{margin:0 0 8px;color:#e8dfc8;font-size:12.5px;line-height:1.7}
+.inq-vn .inq-vn-head{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.inq-vn .inq-vn-panel .inq-vn-head h2{flex:1;min-width:0;margin:0;font-size:15px}
+.inq-vn .inq-vn-chip{flex:0 0 auto;background:#ffffff1f;border:1px solid #ffffff38;color:#dbe5f5;border-radius:999px;padding:4px 10px;font-size:10.5px;font-weight:900;white-space:nowrap}
+.inq-vn .inq-vn-replay{flex:0 0 auto;white-space:nowrap;font-size:10.5px;font-weight:800;padding:7px 9px;min-height:32px;border-radius:999px}
+.inq-vn .inq-vn-panel .inq-small{margin:0 0 8px;font-size:11.5px;line-height:1.6}
+.inq-vn .inq-vn-panel .inq-skill{padding:9px 12px;gap:3px;border-radius:13px;margin:0 0 8px}
+.inq-vn .inq-vn-panel .inq-skill small{font-size:10.5px;line-height:1.5}
+.inq-vn .inq-vn-panel .inq-skill-notice{padding:7px 10px;font-size:11px;line-height:1.55;margin:0 0 8px}
+.inq-vn .inq-vn-panel .inq-question{padding:10px 12px;font-size:14px;line-height:1.55;margin:0 0 8px}
+.inq-vn .inq-site,.inq-vn .inq-answers button{padding:10px 12px;gap:4px;border-radius:14px}
+.inq-vn .inq-vn-panel .inq-vn-count{margin:8px 0 0}
+
+/* 結果は弱点の解明・ボーナス・出撃だけの札を、会話の上に置く */
+.inq-vn .inq-vn-result{bottom:calc(14px + env(safe-area-inset-bottom));max-height:44dvh;width:min(94vw,440px)}
+.inq-vn .inq-vn-result .inq-result{box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.inq-vn .inq-vn-result .inq-result h2{color:#344169}
+.inq-vn .inq-vn-result .btn{width:100%}
+
+/* 調査メモの重ね表示（ログと同じ器） */
+.inq-vn .inq-memo-overlay{z-index:31}
+.inq-vn .inq-memo-overlay .inq-memo{background:transparent;border:0;padding:0}
+.inq-vn .inq-memo-overlay .inq-memo h3{display:none}
+
+@media(max-width:600px){
+  .inq-vn{--inq-dialogue:182px}
+  .inq-vn .inq-vn-top{top:max(7px,env(safe-area-inset-top));left:8px;right:8px;gap:6px}
+  .inq-vn .inq-steps{padding:5px 6px}
+  .inq-vn .inq-steps>div{font-size:9px;gap:3px;flex-direction:row}
+  .inq-vn .inq-steps i{display:none}
+  .inq-vn .inq-steps>div{font-size:10px}
+  .inq-vn .vn-location{max-width:none;font-size:10px;padding:7px 9px}
+  .inq-vn .vn-tool{min-height:30px;padding:6px 7px;font-size:10px}
+  .inq-vn .inq-clue-chip{padding:7px 10px;min-height:31px;font-size:10px}
+  .inq-vn .inq-vn-choices,.inq-vn .inq-vn-companions{padding:14px}
+  .inq-vn .inq-vn-panel h2{font-size:16px}
 }
 
-/* fix22 item1: 低丈の横画面でも同行者カードが下部メニューの裏に隠れないように */
-@media (max-height:500px){
- .inq-header{padding:6px 8px 4px}
- .inq-header h1{font-size:20px;margin:2px 0}
- .inq-steps{padding:6px 8px;margin-bottom:8px}
- .inq-hero-grid{gap:6px}
- .inq-hero{padding:6px 4px;gap:3px}
- .inq-hero img{width:44px}
- .inq-hero strong{font-size:12px}
- .inq-small{font-size:11px;margin:4px 0}
+/* 横向きのスマホ：セリフ欄を低くし、パネルは上の束とセリフ欄のあいだでスクロールする */
+@media (orientation:landscape) and (max-height:560px){
+  .inq-vn{--inq-dialogue:130px}
+  .inq-vn .inq-vn-top{top:6px;left:10px;right:10px;gap:5px}
+  .inq-vn .vn-location{padding:6px 10px}
+  .inq-vn .inq-steps{padding:4px 8px}
+  .inq-vn .inq-steps>div{font-size:10px}
+  .inq-vn .story-dialogue,.inq-vn .story-dialogue.inq-echo{bottom:8px!important;padding:9px 18px 7px!important;gap:4px}
+  .inq-vn .vn-speaker{padding:3px 10px;font-size:12px}
+  .inq-vn .story-dialogue .story-line{font-size:14.5px!important;line-height:1.55!important}
+  .inq-vn .story-dialogue .vn-next{min-height:27px;padding:3px 10px}
+  /* 横は高さが393pxしかないので、顔の下（46%）から画面下までを左右2列で使う。
+     左＝見出し・説明・特技、右＝選択肢で、それぞれスクロールするので
+     特技や整理ボタンが選択肢を画面外へ押し出さない。 */
+  .inq-vn .inq-vn-choices,.inq-vn .inq-vn-deduce{top:46dvh;bottom:8px;width:min(96vw,820px);padding:11px 13px}
+  .inq-vn .inq-vn-choices:has(.inq-vn-side){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;overflow:hidden}
+  .inq-vn .inq-vn-side,.inq-vn .inq-vn-list{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:2px}
+  .inq-vn .inq-vn-companions{top:84px;bottom:8px;width:min(96vw,820px);padding:11px 13px}
+  .inq-vn .inq-vn-panel h2{font-size:15px}
+  .inq-vn .inq-vn-head{flex-wrap:wrap}
+  .inq-vn .inq-hero-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .inq-vn .inq-hero img{width:52px}
+  .inq-vn .inq-vn-result{bottom:8px;max-height:52dvh;width:min(80vw,560px)}
+  .inq-vn .inq-vn-result .inq-result{padding:12px 18px}
+  .inq-vn .inq-vn-result .inq-result h2{font-size:17px;margin:0 0 4px}
+  .inq-vn .inq-vn-result .inq-result p{font-size:12.5px;line-height:1.55;margin:5px 0}
+  .inq-vn .inq-vn-result .btn{min-height:40px;margin-top:8px}
 }
