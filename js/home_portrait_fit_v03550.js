@@ -14,7 +14,10 @@
  var cache=Object.create(null);
 
  function fullBodySrc(src){
-  // 上半身の寄り画像は、同じ人物の全身画像に置き換える
+  // 上半身の寄り画像は、人物立ち絵の登録（Ver.1.09.1.57以降はRの絵）に置き換える。
+  // ファイル名から古い full_body/<id> を組み立てると、SR衣装の旧立ち絵へ戻ってしまう。
+  var m=src.match(/\/ART_V2\/upper_body\/([^/.]+)\./);
+  if(m&&typeof ART_V2!=='undefined'&&ART_V2.full_body&&ART_V2.full_body[m[1]])return ART_V2.full_body[m[1]];
   return src.replace('/ART_V2/upper_body/','/ART_V2/full_body/');
  }
  function measure(src){
@@ -47,8 +50,9 @@
   var hero=el.closest('.mock-hero');
   if(!hero||hero.classList.contains('mock-hero-scene'))return;
   var src=el.getAttribute('src')||'';
-  // 透過の全身・上半身・SRカード画像が対象。不透明な一枚絵は測定で除外される
-  if(!/\/ART_V2\/(full_body|upper_body)\/|\/UNIT_ART\/[^/]+_work\.webp/.test(src))return;
+  // 透過の全身・上半身・R／SRカード画像が対象。不透明な一枚絵は測定で除外される。
+  // 以前は *_work だけだったため、momoka_daily のようなR絵が位置合わせから漏れていた。
+  if(!/\/ART_V2\/(full_body|upper_body)\/|\/UNIT_ART\/[^/]+\.(webp|png)/.test(src))return;
   el.dataset.hpFit='pending';
   var full=fullBodySrc(src);
   el.classList.add('hp-pending');

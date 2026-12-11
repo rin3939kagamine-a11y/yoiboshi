@@ -1,0 +1,95 @@
+/* Ver.1.09.1.57 — 縦画面のホームで、相談室カードがキャラの顔を隠さないようにする。
+   以前は通貨の下に相談室カードが二段で置かれ、下端が顔の真ん中に来ていた。
+   上段を「左＝相談室／右＝通貨」の一列にまとめ、一枚絵も少し下げて顔の場所を空ける。 */
+@media (orientation: portrait) and (max-width: 760px) {
+  .home-mock-v301 .mock-header {
+    min-height: 62px;
+  }
+
+  .home-mock-v301 .mock-profile {
+    position: absolute;
+    top: calc(8px + env(safe-area-inset-top));
+    left: 8px;
+    margin: 0;
+    width: min(178px, calc(100% - 214px));
+    max-width: min(178px, calc(100% - 214px));
+    min-height: 50px;
+    gap: 6px;
+    padding: 3px 8px 3px 3px;
+    box-sizing: border-box;
+  }
+
+  .home-mock-v301 .mock-profile img {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+  }
+
+  .home-mock-v301 .mock-profile > div {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .home-mock-v301 .mock-profile strong {
+    font-size: 11px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .home-mock-v301 .mock-profile small {
+    display: block;
+    font-size: 8px;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .home-mock-v301 .mock-exp-track {
+    width: 100%;
+    margin-top: 3px;
+  }
+
+  /* 「キャラ変更」の文字まで入れると横に広がりすぎるため、縦画面ではハートだけ残す。 */
+  .home-mock-v301 .mock-profile-hint {
+    position: absolute;
+    left: 35px;
+    bottom: 1px;
+    display: grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-sizing: border-box;
+    font-size: 0;
+  }
+
+  .home-mock-v301 .mock-profile-hint::before {
+    content: "♡";
+    font-size: 11px;
+    line-height: 1;
+  }
+
+  /* SSR・URの一枚絵：上端を切らず、上段のぶんだけ下げて顔を見せる。
+     上の境目は短いグラデーションでホーム背景へなじませる。 */
+  .home-mock-v301 .mock-hero.mock-hero-scene .mock-character {
+    top: 30px;
+    height: calc(100% - 30px);
+    object-position: center top;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30px);
+    mask-image: linear-gradient(180deg, transparent 0, #000 30px);
+  }
+}
+
+@media (orientation: portrait) and (max-width: 372px) {
+  .home-mock-v301 .mock-currency-row { gap: 2px; }
+  .home-mock-v301 .mock-pill { padding: 4px 3px; font-size: 9px; }
+  .home-mock-v301 .mock-icon-button { width: 26px; padding: 3px; }
+  .home-mock-v301 .mock-profile {
+    width: calc(100% - 196px);
+    max-width: calc(100% - 196px);
+  }
+}
