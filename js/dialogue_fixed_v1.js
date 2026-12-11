@@ -20,15 +20,20 @@
    のでUIオフは入れていない。
 
    対象: 物語（章・絆・出会い）／プロローグ／調査会話・残響／おでかけ／
-         交流の「今日の様子」（枠をタップでページ送り）／ホームのセリフ／
-         オープニング。 */
+         交流の「今日の様子」（枠をタップでページ送り）／ホームのセリフ。
+
+   Ver.1.09.1.62: オープニングは対象から外した。元々1文ずつタップで
+   進む画面なのにページ分けが割り込み、7文目が何ページにも割れて最後の
+   ページに「く。」だけが残り、本文が切れて見えた（2026-12-12 本人の
+   実機スクリーンショット）。名前入力後の挨拶も同じ .onb-opening-line と
+   finishNameGreeting を使うので、あわせて対象から外した。オープニングの
+   文は全文をそのまま出す。 */
 (function dialogueFixedV1(){
  'use strict';
  var TEXTS='.vn-story .story-dialogue .story-line,'+
            '.date-scene .story-dialogue .story-line,'+
            '.v676-talk-dialog p,'+
-           '.home-mock-v301 .mock-dialogue-text,'+
-           '.onb-opening-line';
+           '.home-mock-v301 .mock-dialogue-text';
  // ページの頭に置かない字（句読点・閉じ括弧・長音・小書き・空白など。
  // 「……」は文の頭に来てよいので入れない＝句点で切った直後を邪魔しない）
  var NO_START='、。，．・：；？！ー」』）〕］｝〉》】〙〗”’ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ々ゝゞ～〜 　\n';
@@ -113,7 +118,7 @@
  }
 
  function boxOf(el){
-  return el.closest('.story-dialogue,.v676-talk-dialog,.mock-dialogue,.onb-opening')||el.parentElement;
+  return el.closest('.story-dialogue,.v676-talk-dialog,.mock-dialogue')||el.parentElement;
  }
  function nextButton(el){
   var box=boxOf(el); if(!box)return null;
@@ -126,7 +131,6 @@
   if(el.closest('.date-scene'))return 'date';
   if(el.closest('.v676-talk-dialog'))return 'talk';
   if(el.closest('.mock-dialogue'))return 'home';
-  if(el.closest('.onb-opening'))return 'opening';
   if(el.closest('.onb-prologue'))return 'prologue';
   return 'story';
  }
@@ -332,10 +336,8 @@
   wrapNext('nextRomanceLine','date');
   wrapPrev('previousRomanceLine','date');
   wrapNext('lobbyTalk','home');
-  wrapNext('advanceOpening','opening',function(e){
-   return !!(e&&e.target&&e.target.closest&&e.target.closest('button'));
-  });
-  wrapNext('finishNameGreeting','opening');
+  // オープニング（advanceOpening）と名前入力後の挨拶（finishNameGreeting）は
+  // 包まない。.62でページ分け対象から外した（上の頭書き参照）。
  }
 
  /* ---- UIオフ ---- */

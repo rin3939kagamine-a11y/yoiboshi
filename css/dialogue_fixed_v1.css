@@ -160,10 +160,12 @@ html.reader-size-xl .vn-story.chapter-story-v071 .story-line{font-size:calc(var(
   .vn-story .story-dialogue .vn-next{font-size:12.5px}
 }
 
-/* ---- オープニング／名前の挨拶: 一文の高さを2行ぶんで固定し、
-   「1 / 7」と「タップして進む」が文ごとに上下しないようにする ---- */
+/* ---- オープニング／名前の挨拶: 「タップして進む」が文ごとに上下しない
+   よう下限だけ2行ぶん空け、高さは固定しない。.61 は height:4em の固定で、
+   3行になる文（393幅で7文目など）が枠に収まらず切れて見えた（.62）。
+   ページ分けも .62 で対象から外したので、文は全文そのまま入る ---- */
 .onb-opening-line{
-  height:4em;display:flex;align-items:center;justify-content:center;
+  min-height:4em;display:flex;align-items:center;justify-content:center;
   text-align:center;margin:0;
 }
 
@@ -232,7 +234,7 @@ html.reader-size-xl .vn-story.chapter-story-v071 .story-line{font-size:calc(var(
 }
 
 /* ページ番号（1/2）と、読み切るまで選択肢を出さない仕掛け。
-   交流・ホーム・オープニングも同じ合図にする */
+   交流・ホームも同じ合図にする（オープニングは .62 で対象外） */
 .vn-story .story-dialogue.dlg-paged::before,
 .date-scene .story-dialogue.dlg-paged::before,
 .v676-talk-dialog.dlg-paged::before{
@@ -252,7 +254,6 @@ html.reader-size-xl .vn-story.chapter-story-v071 .story-line{font-size:calc(var(
   content:"▼";position:absolute;right:8px;bottom:4px;font-size:11px;line-height:1;
   color:#226188;pointer-events:none;animation:dlg-more-bob 1.2s ease-in-out infinite;
 }
-.onb-opening.dlg-more .onb-opening-next{color:#ffd9a0}
 /* 台詞の続きが残っているあいだは、中央の選択肢をまだ出さない */
 body.dlg-has-more #choices-center-overlay{display:none!important}
 @media(prefers-reduced-motion:reduce){

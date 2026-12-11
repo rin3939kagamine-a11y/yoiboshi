@@ -1502,7 +1502,7 @@ const OPENING_LINES=Object.freeze([
  '八年前の嵐の夜。ひとつの小さな光が、海へ消えた。',
  'そして今日。残響を鎮める光、「星灯」を手に、小さな相談室の扉が開く。'
 ]);
-function openingPage(){const line=OPENING_LINES[Math.min(openingStep,OPENING_LINES.length-1)];return `<main class="onb-opening" aria-label="オープニング" onclick="advanceOpening(event)"><button type="button" class="onb-skip" onclick="skipOpening(event)">スキップ</button><div class="onb-night"><div class="onb-star">✧</div><p class="onb-opening-line" aria-live="polite">${esc(line)}</p><p class="onb-opening-progress">${openingStep+1} / ${OPENING_LINES.length}</p><span class="onb-opening-next">タップして進む　›</span></div></main>`}
+function openingPage(){const line=OPENING_LINES[Math.min(openingStep,OPENING_LINES.length-1)];return `<main class="onb-opening" aria-label="オープニング" onclick="advanceOpening(event)"><button type="button" class="onb-skip" onclick="skipOpening(event)">スキップ</button><div class="onb-night"><div class="onb-star">✧</div><p class="onb-opening-line" aria-live="polite">${esc(line)}</p><span class="onb-opening-next">タップして進む　›</span></div></main>`}
 function advanceOpening(e){if(e?.target?.closest('button'))return;openingStep++;if(openingStep>=OPENING_LINES.length){skipOpening();return}render()}
 let openingReplay=false;
 function replayOpening(){openingReplay=true;openingStep=0;view='opening';render();window.scrollTo(0,0)}
