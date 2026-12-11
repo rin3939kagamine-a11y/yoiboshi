@@ -1,0 +1,32 @@
+name: Convert chibi/full_body PNG to WebP (one-time)
+# Ver.1.09.1.56 の容量手当て用の一回限り。変換して同じブランチへ
+# コミットし、このワークフロー自体も取り除く。
+on:
+  push:
+    branches: [release-109156]
+    paths: ['.github/workflows/convert-png-webp-once.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - name: PNGをWebP q90へ変換
+        run: python3 tools/convert_png_to_webp.py .
+      - name: コミットして戻す
+        run: |
+          rm .github/workflows/convert-png-webp-once.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "feat(size): ちび・立ち絵PNGをWebP q90化（白フチ修正済み8人は修正版WebPを維持）"
+          git push

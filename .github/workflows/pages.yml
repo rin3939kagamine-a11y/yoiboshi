@@ -1,0 +1,48 @@
+name: Deploy to GitHub Pages
+# 公開物から原画・停止中動画・道具類を除いて公開する（リポジトリには残す）。
+# 2026-12-11: 成果物1.47GBがPages上限1GBを超えて公開が止まったため、
+# ブランチ直公開からこの方式へ切り替えた。除外してもゲームが指す
+# 全パス（実行時2,814件）が公開物に残ることは切り替え時に全数確認済み。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 公開物を組み立てる
+        run: |
+          mkdir _site
+          rsync -a \
+            --exclude='/.git' \
+            --exclude='/.github' \
+            --exclude='/docs' \
+            --exclude='/tools' \
+            --exclude='/_site' \
+            --exclude='/assets/UR_ANIM' \
+            --exclude='/assets/ART_V2/source_originals' \
+            --exclude='/assets/character_candidates/2026-11-11_6_standees' \
+            --exclude='/assets/character_candidates/2026-11-13_4_standees' \
+            --exclude='/assets/character_candidates/2026-11-13_9_standees' \
+            --exclude='/assets/UNIT_ART/*.png' \
+            ./ _site/
+          echo "公開物の容量:"; du -sh _site; echo "ファイル数:"; find _site -type f | wc -l
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
