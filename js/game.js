@@ -1419,10 +1419,15 @@ function fleshoutMigrateV03413(save){
   if(!save.lighthouseMet&&Number.isSafeInteger(save.lighthouseMeetingProgress)&&save.lighthouseMeetingProgress>=7)save.lighthouseMeetingProgress+=1;
   save.storyFlags.__fleshout_v03413=true;}catch(_){}
 }
+// Ver.1.09.1.60: q1の正解後の3行が戦闘前ストーリー q1_ready へ移った。
+// すでにq1をクリアしているセーブは既読扱いにし、章メニューから読み返せるようにする（進行は変えない）。
+function investigationVnMigrateV109160(save){
+ try{if(save?.quests?.q1?.complete){if(!save.storyFlags)save.storyFlags={};save.storyFlags.q1_ready=true;}}catch(_){}
+}
 function load(){
   const raw=SaveStore.read();
   if(raw===null)return fresh();
-  try{const migrated=migrateSave(JSON.parse(raw));fleshoutMigrateV03413(migrated);return migrated}
+  try{const migrated=migrateSave(JSON.parse(raw));fleshoutMigrateV03413(migrated);investigationVnMigrateV109160(migrated);return migrated}
   catch(e){console.warn('[Yoiboshi] Corrupt save; using in-memory defaults. Original key left untouched:',e);return fresh()}
 }
 let gachaMode='normal';
@@ -1838,6 +1843,10 @@ const CHAPTER_STORIES={...(typeof YAYOI_STORIES_V108319!=='undefined'?YAYOI_STOR
    {who:'akane',text:'「使われていない設備もあるから、勝手に奥へ入らないでね。立ち入れる範囲を確認するよ。」'},
    {who:'you',text:'「まずは調べられる場所から確かめよう。」'},
    {who:'narrator',text:'人が並んでいた通路は空いたままなのに、頭上では光だけが夜を照らしていた。'}]},
+  q1_ready:{title:'商店街の時計音・出撃前',place:'東雲商店街',requires:[],lines:[
+   {who:'aoi',text:'「時計に残された未練は、ほどけました。でも、星灯の反応がまだ消えていません。」'},
+   {who:'akane',text:'「みんな、下がって！ 何かが出てくる！」'},
+   {who:'narrator',text:'静まった鐘の余韻から、黒い影がゆっくりと形を成した。'}]},
   q6_ready:{title:'宵の星灯台・出撃前',place:'宵星港・旧灯台',requires:[],lines:[
    {who:'narrator',text:'灯台の奥で、残響が大きな輪郭を取り始めていた。観測器の表示は落ち着かず、足元を伝う振動が少しずつ強くなる。'},
    {who:'akane',text:'「港への立入制限は続けてるよ！　戻るときの通路も確認した。何かあったら、すぐに知らせて！」'},
@@ -2023,7 +2032,7 @@ q3_lead:{title:'消えない踏切の警報・導入',place:'東雲駅前',requi
   {who:'narrator',title:'第一章・完',text:'街の灯りはいつも通りだった。その裏で何者かが残響を増幅させている。そして、灯した想いの奥でも、何かが少しずつ欠け始めていた――。'}]}
 };
 const CHAPTER_CLEAR_GEMS=1000;
-const CHAPTER_SCENE_TIMES=Object.freeze({chapter4_open:'午前',chapter4_end:'夜',q19_intro:'昼',q19_pre:'夕方',q19:'夕方',q20_intro:'昼',q20_pre:'夕方',q20:'夕方',q21_intro:'昼',q21_pre:'夕方',q21:'夕方',q22_intro:'昼',q22_pre:'夕方',q22:'夕方',q23_intro:'昼',q23_pre:'夕方',q23:'夕方',q24_intro:'昼',q24_pre:'夕方',q24:'夕方',chapter2_open:'朝',q7:'夜',q8:'深夜',q9:'夜明け',q10:'午後',q11:'深夜',q12:'夜明け',kaname_meet:'朝',kaede_meet:'午後',chapter2_end:'夜',chapter3_open:'夜',q16_intro:'昼',q16:'夕方',nazuna_meet:'午後',q17_intro:'夜',q17:'深夜',q18_intro:'夜',q18:'夜明け',chapter3_end:'午後',yayoi_ep1:'昼',q13:'夕暮れ',q14:'夜',q15:'翌日',saki_yuzu_meet:'夜',chiyo_meet:'夕方',reiko_meet:'午後',anzu_meet:'午後',chapter1_open:'夕方',q1_lead:'夕暮れ',q2_lead:'夕暮れ',q3_lead:'夕方',q4_lead:'夜',q5_lead:'夜',q6_ready:'夜',q7_lead:'夕方',q8_lead:'夜',q9_lead:'夜',q10_lead:'昼',q11_lead:'夜',q12_lead:'夜',q3:'夕暮れ',q4:'夜',q5:'夜',q6:'深夜',chapter1_end:'夜'});
+const CHAPTER_SCENE_TIMES=Object.freeze({chapter4_open:'午前',chapter4_end:'夜',q19_intro:'昼',q19_pre:'夕方',q19:'夕方',q20_intro:'昼',q20_pre:'夕方',q20:'夕方',q21_intro:'昼',q21_pre:'夕方',q21:'夕方',q22_intro:'昼',q22_pre:'夕方',q22:'夕方',q23_intro:'昼',q23_pre:'夕方',q23:'夕方',q24_intro:'昼',q24_pre:'夕方',q24:'夕方',chapter2_open:'朝',q7:'夜',q8:'深夜',q9:'夜明け',q10:'午後',q11:'深夜',q12:'夜明け',kaname_meet:'朝',kaede_meet:'午後',chapter2_end:'夜',chapter3_open:'夜',q16_intro:'昼',q16:'夕方',nazuna_meet:'午後',q17_intro:'夜',q17:'深夜',q18_intro:'夜',q18:'夜明け',chapter3_end:'午後',yayoi_ep1:'昼',q13:'夕暮れ',q14:'夜',q15:'翌日',saki_yuzu_meet:'夜',chiyo_meet:'夕方',reiko_meet:'午後',anzu_meet:'午後',chapter1_open:'夕方',q1_lead:'夕暮れ',q2_lead:'夕暮れ',q3_lead:'夕方',q4_lead:'夜',q5_lead:'夜',q1_ready:'夕暮れ',q6_ready:'夜',q7_lead:'夕方',q8_lead:'夜',q9_lead:'夜',q10_lead:'昼',q11_lead:'夜',q12_lead:'夜',q3:'夕暮れ',q4:'夜',q5:'夜',q6:'深夜',chapter1_end:'夜'});
 const CHAPTER_CHOICE_REPLIES=Object.freeze({
  field:'「現場を優先しましょう。朱音さんと避難誘導の段取りを合わせます。」',
  record:'「まず波形の記録を照合します。増幅が始まった時刻を絞り込めるはずです。」'
@@ -2128,9 +2137,9 @@ function openBondEpisode(id,i){
 }
 const CHAPTER4_MEET_ORDER=Object.freeze({q19:['sena','towa'],q20:['mizuki','ritsu'],q21:['karen','meru'],q22:['chihiro','sanae'],q23:['kagari','miyabi'],q24:['kurumi','yuriko']});
 // v0.34.13.0〜: 第1章の肉付け（初回の調査前に読む導入）
-const FLESHOUT_SOLVED_TAILS=Object.freeze({q1:['葵「時計に残された未練は、ほどけました。でも、星灯の反応がまだ消えていません。」','朱音「みんな、下がって！ 何かが出てくる！」','静まった鐘の余韻から、黒い影がゆっくりと形を成した。']});
+// Ver.1.09.1.60: q1の正解後の3行は、結果パネルから戦闘前ストーリー q1_ready へ移した（本文は不変）。
 const FLESHOUT_LEADS=Object.freeze({q1_lead:'q1',q2_lead:'q2',q3_lead:'q3',q4_lead:'q4',q5_lead:'q5',q7_lead:'q7',q8_lead:'q8',q9_lead:'q9',q10_lead:'q10',q11_lead:'q11',q12_lead:'q12'});
-const FLESHOUT_PREBATTLE=Object.freeze({q6_ready:'q6'});
+const FLESHOUT_PREBATTLE=Object.freeze({q1_ready:'q1',q6_ready:'q6'});
 function storyAllowed(id){
  if(id==='hero74_backlog')return hero74PendingQuestIds(S).length>0;
  if(id.startsWith('hero74_')){
@@ -2138,7 +2147,12 @@ function storyAllowed(id){
   return !!HERO74_ENCOUNTERS[qid]&&!!S.quests?.[qid]?.complete;
  }
  if(FLESHOUT_LEADS[id])return questNarrativeReady(QUEST_BY_ID[FLESHOUT_LEADS[id]]);
- if(FLESHOUT_PREBATTLE[id])return investigationState(FLESHOUT_PREBATTLE[id])?.phase==='ready'||!!S.storyFlags?.[id];
+ if(FLESHOUT_PREBATTLE[id]){
+  const st=investigationState(FLESHOUT_PREBATTLE[id]);
+  // q1_ready は推理が当たったときの場面。当たっていないのに開くと、出撃の流れと食い違う。
+  // 既読・クリア済み（旧セーブは読み込み時に既読化）は章メニューから読み返せる。
+  return (st?.phase==='ready'&&(id!=='q1_ready'||st.solved))||!!S.storyFlags?.[id]||(id==='q1_ready'&&!!S.quests?.q1?.complete);
+ }
  if(id==='chapter151_open')return !!S.storyFlags?.chapter150_end;
  if(id==='chapter151_end')return !!S.storyFlags?.q904;
  if(typeof CHAPTER151_STORIES!=='undefined'&&CHAPTER151_STORIES[id]){
@@ -3477,7 +3491,7 @@ function storyMenu(){
  const q=n=>!!S.quests['q'+n]?.complete;
  const meet=(id,cond,label,flag)=>{const it=item(id,cond,label);it.read=it.read||!!S[flag];return it;};
  const chapters=[
-  {title:'序章',items:[{id:'__prologue',label:'第0話　相談室、はじめました。',ok:true,read:!!S.storyFlags?.prologue},auto('q1_lead'),auto('q1'),auto('q2_lead'),auto('q2'),
+  {title:'序章',items:[{id:'__prologue',label:'第0話　相談室、はじめました。',ok:true,read:!!S.storyFlags?.prologue},auto('q1_lead'),auto('q1_ready'),auto('q1'),auto('q2_lead'),auto('q2'),
     meet('shinonome_meet',()=>q(1),'東雲商店街の出会い','shinonomeMet'),meet('oldcafe_meet',()=>q(2),'旧喫茶街の出会い','oldcafeMet')]},
   {title:'第1章　増幅する残響',items:[auto('chapter1_open'),auto('q3_lead'),auto('q3'),meet('station_meet',()=>q(3),'東雲駅前の出会い','stationMet'),auto('q4_lead'),auto('q4'),
     meet('school_meet',()=>q(4),'旧校舎の出会い','schoolMet'),meet('office_meet',()=>q(4)&&S.schoolMet,'相談室の新しい顔ぶれ','officeMet'),auto('q5_lead'),auto('q5'),
@@ -4135,10 +4149,19 @@ function questMapIcon(name){
  };
  return `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]||icons.home}</svg>`;
 }
+// 出撃の直後に実際に再生される戦闘前ストーリーのID（読了・クリア状況は見ない）。
+// 調査の残響と台詞が重ならないようにするための照合にも使う。
+function questPreBattleStoryId(qid){
+ const q=QUEST_BY_ID[qid];
+ if(!q)return null;
+ return (q.chapter>=4&&q.chapter<=150)?qid+'_pre':FLESHOUT_PREBATTLE[qid+'_ready']?qid+'_ready':null;
+}
 function questPreBattleStory(qid){
  const q=QUEST_BY_ID[qid];
  if(!q||S.quests?.[qid]?.complete)return null;
- const id=(q.chapter>=4&&q.chapter<=150)?qid+'_pre':FLESHOUT_PREBATTLE[qid+'_ready']?qid+'_ready':null;
+ const id=questPreBattleStoryId(qid);
+ // q1_ready は推理が当たったときだけ（storyAllowed と同じ門。片方だけだと出撃で詰まる）。
+ if(id==='q1_ready'&&!investigationState(qid)?.solved)return null;
  return id&&!S.storyFlags?.[id]?id:null;
 }
 function questAfterStory(qid){
@@ -5728,6 +5751,181 @@ document.addEventListener('error',event=>{
 /* Ver.0.13.0.0 — investigation engine. No changes to approved QUESTS/ENEMY_BALANCE. */
 /* Conversation display is transient; S.investigations retains its existing shape. */
 let investigationDialogue=null;
+/* Ver.1.09.1.60 — 調査を物語と同じ会話画面で読む。
+ * 変えるのは描画だけ。S.investigations の形・聞き込み3か所まで・推理の判定・特技・
+ * 報酬・弱点・戦闘・掃討と再挑戦は今までのまま。新しく保存するのは任意の項目2つだけ:
+ * 会話の途中位置 st.talkPos と、読み終えた手がかり整理の本文 st.hintSeen
+ * （古いセーブに無ければ、整理の台詞を1回だけ会話で読んでから推理に入る）。 */
+let investigationLogOpen=false,investigationMemoOpen=false,investigationAutoTimer=0;
+// 地点の説明文は各章の CHAPTERn_SITE_LINES にある。第6章以降は起動後に裏で読み込むため、
+// js/investigation.js の適用が間に合わず q31〜q900 の説明が空白のままだった（4,350行）。
+// ここでは表示のときに引くだけにして、手がかりの補完（難易度が変わる部分）には触らない。
+const INVESTIGATION_SITE_LINES_BY_CHAPTER=Object.freeze({
+ 6:()=>typeof CHAPTER6_SITE_LINES!=='undefined'?CHAPTER6_SITE_LINES:null,7:()=>typeof CHAPTER7_SITE_LINES!=='undefined'?CHAPTER7_SITE_LINES:null,8:()=>typeof CHAPTER8_SITE_LINES!=='undefined'?CHAPTER8_SITE_LINES:null,
+ 9:()=>typeof CHAPTER9_SITE_LINES!=='undefined'?CHAPTER9_SITE_LINES:null,10:()=>typeof CHAPTER10_SITE_LINES!=='undefined'?CHAPTER10_SITE_LINES:null,11:()=>typeof CHAPTER11_SITE_LINES!=='undefined'?CHAPTER11_SITE_LINES:null,
+ 12:()=>typeof CHAPTER12_SITE_LINES!=='undefined'?CHAPTER12_SITE_LINES:null,13:()=>typeof CHAPTER13_SITE_LINES!=='undefined'?CHAPTER13_SITE_LINES:null,14:()=>typeof CHAPTER14_SITE_LINES!=='undefined'?CHAPTER14_SITE_LINES:null,
+ 15:()=>typeof CHAPTER15_SITE_LINES!=='undefined'?CHAPTER15_SITE_LINES:null,16:()=>typeof CHAPTER16_SITE_LINES!=='undefined'?CHAPTER16_SITE_LINES:null,17:()=>typeof CHAPTER17_SITE_LINES!=='undefined'?CHAPTER17_SITE_LINES:null,
+ 18:()=>typeof CHAPTER18_SITE_LINES!=='undefined'?CHAPTER18_SITE_LINES:null,19:()=>typeof CHAPTER19_SITE_LINES!=='undefined'?CHAPTER19_SITE_LINES:null,20:()=>typeof CHAPTER20_SITE_LINES!=='undefined'?CHAPTER20_SITE_LINES:null,
+ 21:()=>typeof CHAPTER21_SITE_LINES!=='undefined'?CHAPTER21_SITE_LINES:null,22:()=>typeof CHAPTER22_SITE_LINES!=='undefined'?CHAPTER22_SITE_LINES:null,23:()=>typeof CHAPTER23_SITE_LINES!=='undefined'?CHAPTER23_SITE_LINES:null,
+ 24:()=>typeof CHAPTER24_SITE_LINES!=='undefined'?CHAPTER24_SITE_LINES:null,25:()=>typeof CHAPTER25_SITE_LINES!=='undefined'?CHAPTER25_SITE_LINES:null,26:()=>typeof CHAPTER26_SITE_LINES!=='undefined'?CHAPTER26_SITE_LINES:null,
+ 27:()=>typeof CHAPTER27_SITE_LINES!=='undefined'?CHAPTER27_SITE_LINES:null,28:()=>typeof CHAPTER28_SITE_LINES!=='undefined'?CHAPTER28_SITE_LINES:null,29:()=>typeof CHAPTER29_SITE_LINES!=='undefined'?CHAPTER29_SITE_LINES:null,
+ 30:()=>typeof CHAPTER30_SITE_LINES!=='undefined'?CHAPTER30_SITE_LINES:null,31:()=>typeof CHAPTER31_SITE_LINES!=='undefined'?CHAPTER31_SITE_LINES:null,32:()=>typeof CHAPTER32_SITE_LINES!=='undefined'?CHAPTER32_SITE_LINES:null,
+ 33:()=>typeof CHAPTER33_SITE_LINES!=='undefined'?CHAPTER33_SITE_LINES:null,34:()=>typeof CHAPTER34_SITE_LINES!=='undefined'?CHAPTER34_SITE_LINES:null,35:()=>typeof CHAPTER35_SITE_LINES!=='undefined'?CHAPTER35_SITE_LINES:null,
+ 36:()=>typeof CHAPTER36_SITE_LINES!=='undefined'?CHAPTER36_SITE_LINES:null,37:()=>typeof CHAPTER37_SITE_LINES!=='undefined'?CHAPTER37_SITE_LINES:null,38:()=>typeof CHAPTER38_SITE_LINES!=='undefined'?CHAPTER38_SITE_LINES:null,
+ 39:()=>typeof CHAPTER39_SITE_LINES!=='undefined'?CHAPTER39_SITE_LINES:null,40:()=>typeof CHAPTER40_SITE_LINES!=='undefined'?CHAPTER40_SITE_LINES:null,41:()=>typeof CHAPTER41_SITE_LINES!=='undefined'?CHAPTER41_SITE_LINES:null,
+ 42:()=>typeof CHAPTER42_SITE_LINES!=='undefined'?CHAPTER42_SITE_LINES:null,43:()=>typeof CHAPTER43_SITE_LINES!=='undefined'?CHAPTER43_SITE_LINES:null,44:()=>typeof CHAPTER44_SITE_LINES!=='undefined'?CHAPTER44_SITE_LINES:null,
+ 45:()=>typeof CHAPTER45_SITE_LINES!=='undefined'?CHAPTER45_SITE_LINES:null,46:()=>typeof CHAPTER46_SITE_LINES!=='undefined'?CHAPTER46_SITE_LINES:null,47:()=>typeof CHAPTER47_SITE_LINES!=='undefined'?CHAPTER47_SITE_LINES:null,
+ 48:()=>typeof CHAPTER48_SITE_LINES!=='undefined'?CHAPTER48_SITE_LINES:null,49:()=>typeof CHAPTER49_SITE_LINES!=='undefined'?CHAPTER49_SITE_LINES:null,50:()=>typeof CHAPTER50_SITE_LINES!=='undefined'?CHAPTER50_SITE_LINES:null,
+ 51:()=>typeof CHAPTER51_SITE_LINES!=='undefined'?CHAPTER51_SITE_LINES:null,52:()=>typeof CHAPTER52_SITE_LINES!=='undefined'?CHAPTER52_SITE_LINES:null,53:()=>typeof CHAPTER53_SITE_LINES!=='undefined'?CHAPTER53_SITE_LINES:null,
+ 54:()=>typeof CHAPTER54_SITE_LINES!=='undefined'?CHAPTER54_SITE_LINES:null,55:()=>typeof CHAPTER55_SITE_LINES!=='undefined'?CHAPTER55_SITE_LINES:null,56:()=>typeof CHAPTER56_SITE_LINES!=='undefined'?CHAPTER56_SITE_LINES:null,
+ 57:()=>typeof CHAPTER57_SITE_LINES!=='undefined'?CHAPTER57_SITE_LINES:null,58:()=>typeof CHAPTER58_SITE_LINES!=='undefined'?CHAPTER58_SITE_LINES:null,59:()=>typeof CHAPTER59_SITE_LINES!=='undefined'?CHAPTER59_SITE_LINES:null,
+ 60:()=>typeof CHAPTER60_SITE_LINES!=='undefined'?CHAPTER60_SITE_LINES:null,61:()=>typeof CHAPTER61_SITE_LINES!=='undefined'?CHAPTER61_SITE_LINES:null,62:()=>typeof CHAPTER62_SITE_LINES!=='undefined'?CHAPTER62_SITE_LINES:null,
+ 63:()=>typeof CHAPTER63_SITE_LINES!=='undefined'?CHAPTER63_SITE_LINES:null,64:()=>typeof CHAPTER64_SITE_LINES!=='undefined'?CHAPTER64_SITE_LINES:null,65:()=>typeof CHAPTER65_SITE_LINES!=='undefined'?CHAPTER65_SITE_LINES:null,
+ 66:()=>typeof CHAPTER66_SITE_LINES!=='undefined'?CHAPTER66_SITE_LINES:null,67:()=>typeof CHAPTER67_SITE_LINES!=='undefined'?CHAPTER67_SITE_LINES:null,68:()=>typeof CHAPTER68_SITE_LINES!=='undefined'?CHAPTER68_SITE_LINES:null,
+ 69:()=>typeof CHAPTER69_SITE_LINES!=='undefined'?CHAPTER69_SITE_LINES:null,70:()=>typeof CHAPTER70_SITE_LINES!=='undefined'?CHAPTER70_SITE_LINES:null,71:()=>typeof CHAPTER71_SITE_LINES!=='undefined'?CHAPTER71_SITE_LINES:null,
+ 72:()=>typeof CHAPTER72_SITE_LINES!=='undefined'?CHAPTER72_SITE_LINES:null,73:()=>typeof CHAPTER73_SITE_LINES!=='undefined'?CHAPTER73_SITE_LINES:null,74:()=>typeof CHAPTER74_SITE_LINES!=='undefined'?CHAPTER74_SITE_LINES:null,
+ 75:()=>typeof CHAPTER75_SITE_LINES!=='undefined'?CHAPTER75_SITE_LINES:null,76:()=>typeof CHAPTER76_SITE_LINES!=='undefined'?CHAPTER76_SITE_LINES:null,77:()=>typeof CHAPTER77_SITE_LINES!=='undefined'?CHAPTER77_SITE_LINES:null,
+ 78:()=>typeof CHAPTER78_SITE_LINES!=='undefined'?CHAPTER78_SITE_LINES:null,79:()=>typeof CHAPTER79_SITE_LINES!=='undefined'?CHAPTER79_SITE_LINES:null,80:()=>typeof CHAPTER80_SITE_LINES!=='undefined'?CHAPTER80_SITE_LINES:null,
+ 81:()=>typeof CHAPTER81_SITE_LINES!=='undefined'?CHAPTER81_SITE_LINES:null,82:()=>typeof CHAPTER82_SITE_LINES!=='undefined'?CHAPTER82_SITE_LINES:null,83:()=>typeof CHAPTER83_SITE_LINES!=='undefined'?CHAPTER83_SITE_LINES:null,
+ 84:()=>typeof CHAPTER84_SITE_LINES!=='undefined'?CHAPTER84_SITE_LINES:null,85:()=>typeof CHAPTER85_SITE_LINES!=='undefined'?CHAPTER85_SITE_LINES:null,86:()=>typeof CHAPTER86_SITE_LINES!=='undefined'?CHAPTER86_SITE_LINES:null,
+ 87:()=>typeof CHAPTER87_SITE_LINES!=='undefined'?CHAPTER87_SITE_LINES:null,88:()=>typeof CHAPTER88_SITE_LINES!=='undefined'?CHAPTER88_SITE_LINES:null,89:()=>typeof CHAPTER89_SITE_LINES!=='undefined'?CHAPTER89_SITE_LINES:null,
+ 90:()=>typeof CHAPTER90_SITE_LINES!=='undefined'?CHAPTER90_SITE_LINES:null,91:()=>typeof CHAPTER91_SITE_LINES!=='undefined'?CHAPTER91_SITE_LINES:null,92:()=>typeof CHAPTER92_SITE_LINES!=='undefined'?CHAPTER92_SITE_LINES:null,
+ 93:()=>typeof CHAPTER93_SITE_LINES!=='undefined'?CHAPTER93_SITE_LINES:null,94:()=>typeof CHAPTER94_SITE_LINES!=='undefined'?CHAPTER94_SITE_LINES:null,95:()=>typeof CHAPTER95_SITE_LINES!=='undefined'?CHAPTER95_SITE_LINES:null,
+ 96:()=>typeof CHAPTER96_SITE_LINES!=='undefined'?CHAPTER96_SITE_LINES:null,97:()=>typeof CHAPTER97_SITE_LINES!=='undefined'?CHAPTER97_SITE_LINES:null,98:()=>typeof CHAPTER98_SITE_LINES!=='undefined'?CHAPTER98_SITE_LINES:null,
+ 99:()=>typeof CHAPTER99_SITE_LINES!=='undefined'?CHAPTER99_SITE_LINES:null,100:()=>typeof CHAPTER100_SITE_LINES!=='undefined'?CHAPTER100_SITE_LINES:null,101:()=>typeof CHAPTER101_SITE_LINES!=='undefined'?CHAPTER101_SITE_LINES:null,
+ 102:()=>typeof CHAPTER102_SITE_LINES!=='undefined'?CHAPTER102_SITE_LINES:null,103:()=>typeof CHAPTER103_SITE_LINES!=='undefined'?CHAPTER103_SITE_LINES:null,104:()=>typeof CHAPTER104_SITE_LINES!=='undefined'?CHAPTER104_SITE_LINES:null,
+ 105:()=>typeof CHAPTER105_SITE_LINES!=='undefined'?CHAPTER105_SITE_LINES:null,106:()=>typeof CHAPTER106_SITE_LINES!=='undefined'?CHAPTER106_SITE_LINES:null,107:()=>typeof CHAPTER107_SITE_LINES!=='undefined'?CHAPTER107_SITE_LINES:null,
+ 108:()=>typeof CHAPTER108_SITE_LINES!=='undefined'?CHAPTER108_SITE_LINES:null,109:()=>typeof CHAPTER109_SITE_LINES!=='undefined'?CHAPTER109_SITE_LINES:null,110:()=>typeof CHAPTER110_SITE_LINES!=='undefined'?CHAPTER110_SITE_LINES:null,
+ 111:()=>typeof CHAPTER111_SITE_LINES!=='undefined'?CHAPTER111_SITE_LINES:null,112:()=>typeof CHAPTER112_SITE_LINES!=='undefined'?CHAPTER112_SITE_LINES:null,113:()=>typeof CHAPTER113_SITE_LINES!=='undefined'?CHAPTER113_SITE_LINES:null,
+ 114:()=>typeof CHAPTER114_SITE_LINES!=='undefined'?CHAPTER114_SITE_LINES:null,115:()=>typeof CHAPTER115_SITE_LINES!=='undefined'?CHAPTER115_SITE_LINES:null,116:()=>typeof CHAPTER116_SITE_LINES!=='undefined'?CHAPTER116_SITE_LINES:null,
+ 117:()=>typeof CHAPTER117_SITE_LINES!=='undefined'?CHAPTER117_SITE_LINES:null,118:()=>typeof CHAPTER118_SITE_LINES!=='undefined'?CHAPTER118_SITE_LINES:null,119:()=>typeof CHAPTER119_SITE_LINES!=='undefined'?CHAPTER119_SITE_LINES:null,
+ 120:()=>typeof CHAPTER120_SITE_LINES!=='undefined'?CHAPTER120_SITE_LINES:null,121:()=>typeof CHAPTER121_SITE_LINES!=='undefined'?CHAPTER121_SITE_LINES:null,122:()=>typeof CHAPTER122_SITE_LINES!=='undefined'?CHAPTER122_SITE_LINES:null,
+ 123:()=>typeof CHAPTER123_SITE_LINES!=='undefined'?CHAPTER123_SITE_LINES:null,124:()=>typeof CHAPTER124_SITE_LINES!=='undefined'?CHAPTER124_SITE_LINES:null,125:()=>typeof CHAPTER125_SITE_LINES!=='undefined'?CHAPTER125_SITE_LINES:null,
+ 126:()=>typeof CHAPTER126_SITE_LINES!=='undefined'?CHAPTER126_SITE_LINES:null,127:()=>typeof CHAPTER127_SITE_LINES!=='undefined'?CHAPTER127_SITE_LINES:null,128:()=>typeof CHAPTER128_SITE_LINES!=='undefined'?CHAPTER128_SITE_LINES:null,
+ 129:()=>typeof CHAPTER129_SITE_LINES!=='undefined'?CHAPTER129_SITE_LINES:null,130:()=>typeof CHAPTER130_SITE_LINES!=='undefined'?CHAPTER130_SITE_LINES:null,131:()=>typeof CHAPTER131_SITE_LINES!=='undefined'?CHAPTER131_SITE_LINES:null,
+ 132:()=>typeof CHAPTER132_SITE_LINES!=='undefined'?CHAPTER132_SITE_LINES:null,133:()=>typeof CHAPTER133_SITE_LINES!=='undefined'?CHAPTER133_SITE_LINES:null,134:()=>typeof CHAPTER134_SITE_LINES!=='undefined'?CHAPTER134_SITE_LINES:null,
+ 135:()=>typeof CHAPTER135_SITE_LINES!=='undefined'?CHAPTER135_SITE_LINES:null,136:()=>typeof CHAPTER136_SITE_LINES!=='undefined'?CHAPTER136_SITE_LINES:null,137:()=>typeof CHAPTER137_SITE_LINES!=='undefined'?CHAPTER137_SITE_LINES:null,
+ 138:()=>typeof CHAPTER138_SITE_LINES!=='undefined'?CHAPTER138_SITE_LINES:null,139:()=>typeof CHAPTER139_SITE_LINES!=='undefined'?CHAPTER139_SITE_LINES:null,140:()=>typeof CHAPTER140_SITE_LINES!=='undefined'?CHAPTER140_SITE_LINES:null,
+ 141:()=>typeof CHAPTER141_SITE_LINES!=='undefined'?CHAPTER141_SITE_LINES:null,142:()=>typeof CHAPTER142_SITE_LINES!=='undefined'?CHAPTER142_SITE_LINES:null,143:()=>typeof CHAPTER143_SITE_LINES!=='undefined'?CHAPTER143_SITE_LINES:null,
+ 144:()=>typeof CHAPTER144_SITE_LINES!=='undefined'?CHAPTER144_SITE_LINES:null,145:()=>typeof CHAPTER145_SITE_LINES!=='undefined'?CHAPTER145_SITE_LINES:null,146:()=>typeof CHAPTER146_SITE_LINES!=='undefined'?CHAPTER146_SITE_LINES:null,
+ 147:()=>typeof CHAPTER147_SITE_LINES!=='undefined'?CHAPTER147_SITE_LINES:null,148:()=>typeof CHAPTER148_SITE_LINES!=='undefined'?CHAPTER148_SITE_LINES:null,149:()=>typeof CHAPTER149_SITE_LINES!=='undefined'?CHAPTER149_SITE_LINES:null,
+ 150:()=>typeof CHAPTER150_SITE_LINES!=='undefined'?CHAPTER150_SITE_LINES:null,151:()=>typeof CHAPTER151_SITE_LINES!=='undefined'?CHAPTER151_SITE_LINES:null,152:()=>typeof CHAPTER152_SITE_LINES!=='undefined'?CHAPTER152_SITE_LINES:null,
+ 153:()=>typeof CHAPTER153_SITE_LINES!=='undefined'?CHAPTER153_SITE_LINES:null,154:()=>typeof CHAPTER154_SITE_LINES!=='undefined'?CHAPTER154_SITE_LINES:null,155:()=>typeof CHAPTER155_SITE_LINES!=='undefined'?CHAPTER155_SITE_LINES:null,
+ 156:()=>typeof CHAPTER156_SITE_LINES!=='undefined'?CHAPTER156_SITE_LINES:null,157:()=>typeof CHAPTER157_SITE_LINES!=='undefined'?CHAPTER157_SITE_LINES:null
+});
+function investigationSiteLine(qid,site,index){
+ if(typeof site?.line==='string'&&site.line.trim())return site.line;
+ const chapter=QUEST_BY_ID[qid]?.chapter;
+ const table=INVESTIGATION_SITE_LINES_BY_CHAPTER[chapter]?.();
+ const line=table?.[qid]?.[index];
+ return typeof line==='string'?line:'';
+}
+// 残響の行のうち、直後の出撃で実際に再生される戦闘前ストーリーと一字一句同じものは、
+// そちらに一本化して残響では読まない（同じ台詞を2回読ませない）。重複でない行は消さない。
+// 戦闘前ストーリーが再生されない依頼（第151章以降など）は、残響の行をそのまま残す。
+function investigationEchoLines(st,q){
+ const lines=(q.release||[]).filter(text=>typeof text==='string'&&text.trim());
+ const preId=questPreBattleStoryId(st.qid);
+ if(!preId)return lines;
+ let pre=null;try{pre=romanceScript(preId)}catch(_){}
+ if(!pre?.lines?.length)return lines;
+ const inPre=new Set(pre.lines.map(line=>line.text));
+ return lines.filter(text=>!inPre.has(text));
+}
+// 会話の途中位置だけを保存する（中断して戻ってきても、読んでいた行から続けられる）。
+function setInvestigationDialogue(st,scene){
+ investigationDialogue=scene;
+ if(scene)st.talkPos={kind:scene.kind,siteIndex:scene.siteIndex??null,clues:scene.clues?[...scene.clues]:[],step:scene.step||0,...(scene.replay?{replay:true}:{})};
+ else delete st.talkPos;
+}
+function restoreInvestigationDialogue(st,q){
+ if(investigationDialogue?.qid===st.qid)return;
+ const pos=st.talkPos;
+ if(!pos||typeof pos!=='object')return;
+ // クリア済みの調査メモ表示や、段階と合わない古い位置では会話を蒸し返さない。
+ if(S.quests?.[st.qid]?.complete){delete st.talkPos;return;}
+ if(pos.kind==='site'&&['interview','deduce'].includes(st.phase)&&Number.isInteger(pos.siteIndex)&&q.sites[pos.siteIndex]&&st.chosen.includes(pos.siteIndex)){
+  investigationDialogue={qid:st.qid,kind:'site',siteIndex:pos.siteIndex,clues:(Array.isArray(pos.clues)?pos.clues:[]).filter(id=>q.clues.some(c=>c.id===id)),step:0};
+ }else if(pos.kind==='wrong'&&st.phase==='ready'&&st.deductionFeedback){
+  setInvestigationDialogue(st,{qid:st.qid,kind:'wrong',step:0});
+ }else if(pos.kind==='analysis'&&st.phase==='deduce'&&!(st.failedChoices||[]).length){
+  investigationDialogue={qid:st.qid,kind:'analysis',step:0,...(pos.replay?{replay:true}:{})};
+ }else if(pos.kind==='feedback'&&st.phase==='interview'&&st.deductionFeedback){
+  investigationDialogue={qid:st.qid,kind:'feedback',step:0};
+ }else{delete st.talkPos;return;}
+ const lines=investigationDialogueLines(st,q);
+ if(!lines.length){investigationDialogue=null;delete st.talkPos;return;}
+ investigationDialogue.step=Math.max(0,Math.min(Number(pos.step)||0,lines.length-1));
+}
+// いま1行ずつ読んでいる場面（証言・振り返り・残響）。選択中は null で、
+// オートとスキップが推理や特技を飛ばすことはない。
+function investigationTalkState(st,q){
+ const lines=investigationDialogueLines(st,q);
+ if(lines.length&&investigationDialogue)return {kind:'scene',lines,step:Math.max(0,Math.min(investigationDialogue.step||0,lines.length-1))};
+ if(st.phase==='echo'){
+  const echo=investigationEchoLines(st,q);
+  if(echo.length)return {kind:'echo',lines:echo.map(text=>({who:'',text})),step:Math.max(0,Math.min(st.echoIndex||0,echo.length-1))};
+ }
+ return null;
+}
+function advanceInvestigationTalk(){
+ const st=investigationState(S.currentQuest),q=st&&INVESTIGATION_CASES[st.qid];
+ if(!st||!q)return;
+ const talk=investigationTalkState(st,q);
+ if(!talk)return;
+ if(talk.kind==='scene')advanceInvestigationDialogue();else advanceInvestigationEcho();
+}
+function previousInvestigationLine(){
+ const st=investigationState(S.currentQuest),q=st&&INVESTIGATION_CASES[st.qid];
+ if(!st||!q)return;
+ const talk=investigationTalkState(st,q);
+ if(!talk||talk.step<=0)return;
+ clearTimeout(investigationAutoTimer);
+ if(talk.kind==='scene'){investigationDialogue.step=talk.step-1;setInvestigationDialogue(st,investigationDialogue);}
+ else st.echoIndex=talk.step-1;
+ persist();render();
+}
+function skipInvestigationTalk(){
+ const st=investigationState(S.currentQuest),q=st&&INVESTIGATION_CASES[st.qid];
+ if(!st||!q)return;
+ const talk=investigationTalkState(st,q);
+ if(!talk)return; // 選択中はスキップで推理・特技を飛ばさない
+ clearTimeout(investigationAutoTimer);
+ if(talk.kind==='scene'){finishInvestigationScene(st,investigationDialogue);setInvestigationDialogue(st,null);}
+ else{st.echoIndex=talk.lines.length;st.phase='ready';}
+ investigationLogOpen=false;persist();render();
+}
+function toggleInvestigationLog(){investigationLogOpen=!investigationLogOpen;investigationMemoOpen=false;clearTimeout(investigationAutoTimer);render();if(investigationLogOpen)setTimeout(()=>{const b=document.getElementById('inq-log-body');if(b)b.scrollTop=b.scrollHeight},0);}
+function toggleInvestigationMemo(){investigationMemoOpen=!investigationMemoOpen;investigationLogOpen=false;clearTimeout(investigationAutoTimer);render();}
+function toggleInvestigationAuto(){readerPrefs().auto=!readerPrefs().auto;clearTimeout(investigationAutoTimer);render();}
+function investigationTap(event){
+ if(investigationLogOpen||investigationMemoOpen||interruptConfirm||dialog)return;
+ if(event.target.closest('button,a,input,select,textarea,[role="button"],.inq-vn-panel,.vn-log'))return;
+ advanceInvestigationTalk();
+}
+function scheduleInvestigationAuto(st,talk){
+ clearTimeout(investigationAutoTimer);
+ // 物語のオートと同じ速さ・同じ止まり方（最後の行では止まる）。選択中は予約しない。
+ if(!talk||!readerPrefs().auto||investigationLogOpen||investigationMemoOpen||talk.step>=talk.lines.length-1)return '';
+ const base={slow:2600,normal:1700,fast:1000}[readerPrefs().speed]||1700;
+ const per={slow:110,normal:75,fast:45}[readerPrefs().speed]||75;
+ const wait=Math.min(9000,base+String(talk.lines[talk.step]?.text||'').length*per);
+ const qid=st.qid,kind=talk.kind,step=talk.step;
+ investigationAutoTimer=setTimeout(()=>{
+  const now=investigationState(S.currentQuest),q=now&&INVESTIGATION_CASES[now.qid];
+  if(view!=='investigation'||!now||now.qid!==qid||!q||!readerPrefs().auto||investigationLogOpen||investigationMemoOpen||interruptConfirm||dialog)return;
+  const current=investigationTalkState(now,q);
+  if(current&&current.kind===kind&&current.step===step)advanceInvestigationTalk();
+ },wait);
+ return '';
+}
+function investigationLogMarkup(talk){
+ const rows=talk.lines.slice(0,talk.step+1).map(line=>`<div class="vn-log-row ${line.who?'':'is-narration'}">${line.who?`<b>${esc(line.who)}</b>`:''}<p>${esc(substitutePlayerName(line.text))}</p></div>`).join('');
+ return `<div class="vn-log" role="dialog" aria-label="読み返しログ" onclick="if(event.target===this)toggleInvestigationLog()"><div class="vn-log-panel"><div class="vn-log-head"><b>ログ</b><button type="button" class="vn-tool" onclick="toggleInvestigationLog()">閉じる</button></div><div class="vn-log-body" id="inq-log-body">${rows}</div></div></div>`;
+}
+function investigationMemoOverlay(st){
+ return `<div class="vn-log inq-memo-overlay" role="dialog" aria-label="調査メモ" onclick="if(event.target===this)toggleInvestigationMemo()"><div class="vn-log-panel"><div class="vn-log-head"><b>調査メモ</b><button type="button" class="vn-tool" onclick="toggleInvestigationMemo()">閉じる</button></div><div class="vn-log-body">${investigationMemo(st)}</div></div></div>`;
+}
 // Temporary generic text; dedicated dialogue is authored separately by the story team.
 const INVESTIGATION_GENERIC_LINES=Object.freeze({
  interview:['「今の話、記録しておきましょう。」','「ほかの手がかりとも比べてみましょう。」','「小さな違いも見逃さないようにします。」'],
@@ -5751,6 +5949,22 @@ function investigationTestimonyLines(site){
   return [];
  });
 }
+// 名前札に葵と出るので、本文の頭の「葵」は表示のときだけ外す（記録そのものは変えない）。
+function investigationAoiLine(text){return {who:'葵',text:String(text||'').replace(/^葵(?=「)/,'')};}
+// 葵の台詞の場面を読み終えた／スキップしたときの後始末。整理は本文で既読にするので、
+// 再訪・再挑戦・証拠不足の救済から戻っても同じ台詞を強制せず、手がかりが増えて
+// 本文が変わったときだけ新しく読む。指摘の台詞は読んだら消す（パネルに残さない）。
+function finishInvestigationScene(st,scene){
+ if(!scene)return;
+ if(scene.kind==='analysis'){st.hintSeen=investigationPairHint(st);st.deductionFeedback='';}
+ else if(scene.kind==='feedback')st.deductionFeedback='';
+}
+function replayInvestigationHint(){
+ const st=investigationState(S.currentQuest);
+ if(!st||st.phase!=='deduce'||(st.failedChoices||[]).length)return;
+ setInvestigationDialogue(st,{qid:st.qid,kind:'analysis',step:0,replay:true});
+ investigationLogOpen=false;persist();render();
+}
 function investigationDialogueLines(st,q){
  const scene=investigationDialogue;
  if(!scene||scene.qid!==st.qid)return [];
@@ -5759,16 +5973,29 @@ function investigationDialogueLines(st,q){
   if(!site)return [];
   const clues=(scene.clues||[]).map(id=>q.clues.find(c=>c.id===id)).filter(Boolean);
   return [
-   {who:'',text:site.line},
+   {who:'',text:investigationSiteLine(st.qid,site,scene.siteIndex)},
    ...investigationTestimonyLines(site),
    ...(st.chosen.length===1?[{who:PEOPLE[st.hero]?.name||'',text:investigationCompanionLine(st,q,'interview',scene.siteIndex)}]:[]),
    ...clues.map(c=>({who:'手がかり：'+c.title,text:c.text}))
-  ];
+  ].filter(line=>typeof line.text==='string'&&line.text.trim());
+ }
+ if(scene.kind==='analysis'){
+  // 推理の前に会話で読む葵の台詞。選択パネルには台詞を置かない。
+  // 裏付け不足の指摘があれば先にそれを読み、手がかり整理は未読（本文が変わった）ときか、
+  // パネルのボタンで自分から聞き直したときだけ読む。本文は今までのまま。
+  const lines=[];
+  if(st.deductionFeedback)lines.push(investigationAoiLine(st.deductionFeedback));
+  const hint=investigationPairHint(st);
+  if(scene.replay||hint!==st.hintSeen)lines.push(investigationAoiLine(hint));
+  return lines.filter(line=>typeof line.text==='string'&&line.text.trim());
+ }
+ if(scene.kind==='feedback'){
+  return st.deductionFeedback?[investigationAoiLine(st.deductionFeedback)]:[];
  }
  if(scene.kind==='wrong'){
-  const lines=[{who:'葵',text:st.deductionFeedback||''}];
+  const lines=[investigationAoiLine(st.deductionFeedback)];
   if(typeof q.companionReflect?.[st.hero]==='string'&&q.companionReflect[st.hero].trim())lines.push({who:PEOPLE[st.hero]?.name||'',text:q.companionReflect[st.hero]});
-  return lines;
+  return lines.filter(line=>typeof line.text==='string'&&line.text.trim());
  }
  return [];
 }
@@ -5776,18 +6003,19 @@ function advanceInvestigationDialogue(){
  const st=investigationState(S.currentQuest),q=st&&INVESTIGATION_CASES[st.qid];
  if(!st||!q||!investigationDialogue||investigationDialogue.qid!==st.qid)return;
  investigationDialogue.step++;
- if(investigationDialogue.step>=investigationDialogueLines(st,q).length)investigationDialogue=null;
- render();
+ if(investigationDialogue.step>=investigationDialogueLines(st,q).length){finishInvestigationScene(st,investigationDialogue);setInvestigationDialogue(st,null);}
+ else setInvestigationDialogue(st,investigationDialogue);
+ investigationLogOpen=false;persist();render();
 }
 function finishLegacyInvestigationFailure(){
  const st=investigationState(S.currentQuest);
  if(!st||st.phase!=='deduce'||!(st.failedChoices||[]).length)return;
  st.phase='ready';st.solved=false;st.firstTryBonus=false;
  S.quests[st.qid]={...(S.quests[st.qid]||{}),clues:2,complete:false};
- investigationDialogue={qid:st.qid,kind:'wrong',step:0};
+ setInvestigationDialogue(st,{qid:st.qid,kind:'wrong',step:0});
  persist();render();
 }
-function openInvestigationReview(qid){if(!S.quests?.[qid]?.complete||!investigationState(qid))return;S.currentQuest=qid;view='investigation';render();}
+function openInvestigationReview(qid){if(!S.quests?.[qid]?.complete||!investigationState(qid))return;investigationDialogue=null;investigationLogOpen=false;investigationMemoOpen=true;clearTimeout(investigationAutoTimer);S.currentQuest=qid;view='investigation';render();}
 function investigationFresh(qid){return {qid,phase:'companion',hero:null,chosen:[],clues:[],skillUsed:false,markedIrrelevant:[],removedOption:null,answer:null,solved:false,echoIndex:0,failedChoices:[],rescueUsed:false,skillMessage:'',deductionFeedback:'',firstTryBonus:false}}
 function investigationState(qid){const state=S.investigations?.[qid];return state&&state.qid===qid?state:null}
 function startInvestigation(qid){
@@ -5796,10 +6024,12 @@ function startInvestigation(qid){
  if(!questUnlocked(q))return toast(questUnlockReason(q));
  if(!S.investigations)S.investigations={};
  if(!investigationState(qid)||investigationState(qid).phase==='ready'){
+  const hintSeen=investigationState(qid)?.hintSeen;
   S.investigations[qid]=investigationFresh(qid);
+  if(typeof hintSeen==='string'&&hintSeen)S.investigations[qid].hintSeen=hintSeen; // 再挑戦でも同じ整理の台詞を強制しない
   S.quests[qid]={...(S.quests[qid]||{}),clues:0,complete:false};
  }
- investigationDialogue=null;
+ investigationDialogue=null;investigationLogOpen=false;investigationMemoOpen=false;clearTimeout(investigationAutoTimer);
  S.currentQuest=qid;citySheetQuest=qid;view='investigation';persist();render();
 }
 // Choose relevant companions from the existing seven skill-bearing investigation heroes.
@@ -5992,7 +6222,7 @@ function investigateAt(index){
  const gained=[];caseData.sites[index].clues.forEach(id=>{if(!st.clues.includes(id)){addInvestigationClue(st,id);gained.push(id)}});
  st.lastClueId=gained[gained.length-1]||null;
  st.skillMessage=gained.length?`${caseData.sites[index].name}で、手がかりを${gained.length}件見つけた。`:`${caseData.sites[index].name}では、新しい手がかりは見つからなかった。`;
- investigationDialogue={qid:st.qid,kind:'site',siteIndex:index,clues:gained,step:0};
+ setInvestigationDialogue(st,{qid:st.qid,kind:'site',siteIndex:index,clues:gained,step:0});
  if(st.chosen.length>=investigationInterviewLimit(st))investigationStartDeductions(st);
  AudioDirector.sfx('confirm');persist();render();
 }
@@ -6000,6 +6230,7 @@ function investigationExtraInterview(){
  const st=investigationState(S.currentQuest),q=st&&INVESTIGATION_CASES[st.qid];
  if(!st||st.phase!=='deduce'||st.rescueUsed||investigationRealClues(st).length>=2||st.chosen.length>=q.sites.length)return;
  st.rescueUsed=true;st.rescueTarget=Math.min(st.chosen.length+1,q.sites.length);st.phase='interview';st.deductionFeedback='葵「別の場所も調べて、記録を照合しましょう。」';
+ setInvestigationDialogue(st,{qid:st.qid,kind:'feedback',step:0});
  AudioDirector.sfx('confirm');persist();render();
 }
 function finishInvestigationWithoutClues(){
@@ -6045,7 +6276,7 @@ function investigationPairHint(st){
 function resolveInvestigation(choice){
  const st=investigationState(S.currentQuest),q=st&&INVESTIGATION_CASES[st.qid];
  if(!st||st.phase!=='deduce'||!q||!q.answers.some(a=>a.id===choice)||choice===st.removedOption||(st.failedChoices||[]).length>0)return;
- if(investigationRealClues(st).length<2){st.deductionFeedback='葵「手がかりの裏付けがまだ足りません。別の場所を調べてください。」';persist();render();return;}
+ if(investigationRealClues(st).length<2){st.deductionFeedback='葵「手がかりの裏付けがまだ足りません。別の場所を調べてください。」';setInvestigationDialogue(st,{qid:st.qid,kind:'analysis',step:0});persist();render();return;}
  st.answer=choice;
  if(choice!==q.correct){
   st.failedChoices=st.failedChoices||[];st.failedChoices.push(choice);
@@ -6055,20 +6286,21 @@ function resolveInvestigation(choice){
   st.deductionFeedback=`葵「その仮説は『${item.title}』と噛み合いません。${contextual?contextual+' ':''}別の可能性を考えましょう。」`;
   st.solved=false;st.firstTryBonus=false;st.phase='ready';
   S.quests[st.qid]={...(S.quests[st.qid]||{}),clues:2,complete:false};
-  investigationDialogue={qid:st.qid,kind:'wrong',step:0};
+  setInvestigationDialogue(st,{qid:st.qid,kind:'wrong',step:0});
   AudioDirector.sfx('cancel');persist();render();return;
  }
  st.solved=true;st.firstTryBonus=(st.failedChoices||[]).length===0;
- st.phase='echo';st.echoIndex=0;st.deductionFeedback='';
+ st.echoIndex=0;st.phase=investigationEchoLines(st,q).length?'echo':'ready';st.deductionFeedback='';
  S.quests[st.qid]={...(S.quests[st.qid]||{}),clues:2,complete:false};
  AudioDirector.sfx('affection');persist();render();
 }
 
 function advanceInvestigationEcho(){
- const st=investigationState(S.currentQuest);if(!st||st.phase!=='echo')return;
- st.echoIndex++;
- if(st.echoIndex>=INVESTIGATION_CASES[st.qid].release.length)st.phase='ready';
- persist();render();
+ const st=investigationState(S.currentQuest),q=st&&INVESTIGATION_CASES[st.qid];
+ if(!st||!q||st.phase!=='echo')return;
+ st.echoIndex=(st.echoIndex||0)+1;
+ if(st.echoIndex>=investigationEchoLines(st,q).length)st.phase='ready';
+ investigationLogOpen=false;persist();render();
 }
 function investigationMemo(st){
  const entries=investigationClues(st);
@@ -6100,51 +6332,83 @@ function investigationFace(st){
  if(st.chosen&&st.chosen.length)return 'smile';
  return 'normal';
 }
-function investigationStageMarkup(st,q){
+function investigationCastMarkup(st,talk){
  if(!st.hero)return '';
- const bg=investigationBg(st.qid),face=investigationFace(st);
- const sceneLines=investigationDialogueLines(st,q),sceneLine=sceneLines[investigationDialogue?.step||0];
- const line=sceneLine?.text||investigationCompanionLine(st,q);
- const speaker=sceneLine?.who||PEOPLE[st.hero].name;
- return `<div class="inq-stage"><div class="inq-stage-bg" style="background-image:url('${bg}')" aria-hidden="true"></div>
-  <div class="inq-stage-cast">${expressionPortraitMarkup(st.hero,face,`inq:${st.qid}:${st.phase}:${(st.chosen||[]).length}`,{wrapperClass:'story-character',stateClass:'is-speaking',alt:`${PEOPLE[st.hero].name}の立ち絵`,chapterStoryFit:true})}</div>
-  <span class="inq-stage-label">${esc(QUEST_BY_ID[st.qid]?.location||'')}</span>
-  <div class="inq-stage-line"><b>${esc(speaker)}</b><p>${esc(substitutePlayerName(line))}</p></div></div>`;
+ // 葵が喋る場面（手がかり整理・指摘・振り返り）は葵の立ち絵を出す。
+ // 証言者には立ち絵がないので別人には差し替えず、同行者を聞き手としてそのまま残す。
+ const speakerId=talk?.kind==='scene'&&talk.lines[talk.step]?.who==='葵'?'aoi':st.hero;
+ return expressionPortraitMarkup(speakerId,investigationFace(st),`inq:${st.qid}:${st.phase}:${(st.chosen||[]).length}:${speakerId}`,{wrapperClass:'story-character',stateClass:'is-speaking',alt:`${PEOPLE[speakerId].name}の立ち絵`,chapterStoryFit:true});
 }
 function investigationPage(){
  const st=investigationState(S.currentQuest),q=st&&INVESTIGATION_CASES[st.qid],quest=st&&QUEST_BY_ID[st.qid];
  if(!st||!q)return `<section class="card pad"><h2>調査が見つかりません</h2><button class="btn" onclick="confirmInterrupt()">マップに戻る</button></section>`;
- const head=`<div class="inq-header"><div><small>FIELD INVESTIGATION / ${esc(st.qid.toUpperCase())}</small><h1>${esc(quest.name)}</h1><p>${esc(quest.location)} · 未練の正体を探る</p></div><button class="btn outline mini" onclick="requestInterrupt()">中断</button></div>`;
+ restoreInvestigationDialogue(st,q);
+ // 残響が戦闘前ストーリーとの重複だけで出来ていた依頼は、空の残響画面を挟まず結果へ進む。
+ // 旧セーブで残響の途中だった場合もここで正規化するので、詰まることはない。
+ if(st.phase==='echo'&&!investigationDialogueLines(st,q).length&&!investigationEchoLines(st,q).length){st.phase='ready';persist();}
+ // 推理の選択パネルには台詞を置かない。未読の手がかり整理（手がかりが増えて本文が
+ // 変わった場合を含む）と葵の指摘は、パネルの前に会話で1行ずつ読む。既読の整理は
+ // 再訪・再挑戦・救済から戻っても強制せず、パネルのボタンから聞き直せる。
+ // クリア済みの調査メモ表示と、旧セーブの失敗済み（振り返りへ進む形）では挟まない。
+ if(investigationDialogue?.qid!==st.qid&&st.phase==='deduce'&&!(st.failedChoices||[]).length&&!S.quests?.[st.qid]?.complete&&(st.deductionFeedback||investigationPairHint(st)!==st.hintSeen)){
+  setInvestigationDialogue(st,{qid:st.qid,kind:'analysis',step:0});persist();
+ }
+ const talk=investigationTalkState(st,q);
  const stages=['同行者選択','聞き込み 3か所','星灯解析','出撃準備'];
  const at=st.phase==='companion'?0:st.phase==='interview'?1:st.phase==='deduce'?2:3;
  const stepper=`<div class="inq-steps">${stages.map((label,i)=>`<div class="${i===at?'current':i<at?'done':''}"><i>${i<at?'✓':i+1}</i><span>${esc(label)}</span></div>`).join('')}</div>`;
- const companion=st.hero?`<div class="inq-companion"><img src="${characterIcon(st.hero)}" alt=""><div><strong>${esc(PEOPLE[st.hero].name)}</strong><small>${esc(investigationCompanionLine(st,q))}</small></div></div>`:'';
- const skill=st.hero&&INVESTIGATION_HERO_IDS.includes(st.hero)&&!investigationDialogueLines(st,q).length&&['interview','deduce'].includes(st.phase)?`<button class="inq-skill" ${st.skillUsed?'disabled':''} onclick="useInvestigationSkill()"><strong>特技：${esc(INVESTIGATION_HERO_SKILLS[st.hero].name)}</strong><small>${st.skillUsed?'この調査では使用済み':esc(INVESTIGATION_HERO_SKILLS[st.hero].text)}</small></button>`:'';
- const notice=st.skillMessage&&!investigationDialogueLines(st,q).length?`<p class="inq-skill-notice" role="status">${esc(st.skillMessage)}</p>`:'';
- let content='';
- const sceneLines=investigationDialogueLines(st,q),sceneLine=sceneLines[investigationDialogue?.step||0];
- if(sceneLine){
-  const last=investigationDialogue.step===sceneLines.length-1;
-  content=`<div class="inq-echo inq-conversation"><h2>${esc(investigationDialogue.kind==='site'?q.sites[investigationDialogue.siteIndex].name:'星灯解析の振り返り')}</h2><div class="inq-analysis"><strong>${esc(sceneLine.who)}</strong><p>${esc(sceneLine.text)}</p></div><small>${investigationDialogue.step+1} / ${sceneLines.length}</small><button class="btn primary full" onclick="advanceInvestigationDialogue()">${last?'調査を続ける':'続きを読む　→'}</button></div>`;
+ const skill=st.hero&&INVESTIGATION_HERO_IDS.includes(st.hero)&&!talk&&['interview','deduce'].includes(st.phase)?`<button class="inq-skill" ${st.skillUsed?'disabled':''} onclick="useInvestigationSkill()"><strong>特技：${esc(INVESTIGATION_HERO_SKILLS[st.hero].name)}</strong><small>${st.skillUsed?'この調査では使用済み':esc(INVESTIGATION_HERO_SKILLS[st.hero].text)}</small></button>`:'';
+ const notice=st.skillMessage&&!talk?`<p class="inq-skill-notice" role="status">${esc(st.skillMessage)}</p>`:'';
+ let panel='',speaker='',line='',count='',nextButton='',sceneTitle='',dialogueClass='';
+ if(talk){
+  const current=talk.lines[talk.step],last=talk.step===talk.lines.length-1;
+  speaker=current.who||'';line=current.text;count=`${talk.step+1} / ${talk.lines.length}`;
+  if(talk.kind==='scene'){
+   sceneTitle={site:q.sites[investigationDialogue.siteIndex]?.name,analysis:'葵の手がかり整理',feedback:'星灯解析',wrong:'星灯解析の振り返り'}[investigationDialogue.kind]||'';
+   dialogueClass='inq-echo inq-conversation';
+   const doneLabel={analysis:'推理へ進む',feedback:'聞き込みへ進む'}[investigationDialogue.kind]||'調査を続ける';
+   nextButton=`<button type="button" class="vn-next" onclick="advanceInvestigationDialogue()">${last?doneLabel:'続きを読む　→'}</button>`;
+  }else{
+   sceneTitle='未練の響きがほどけていく';
+   dialogueClass='inq-echo';
+   nextButton=`<button type="button" class="vn-next" onclick="advanceInvestigationEcho()">${last?'調査結果へ':'続きを読む　→'}</button>`;
+  }
  }
- else if(st.phase==='companion')content=`<h2>誰と一緒に調査する？</h2><p class="inq-small">所持しているヒロインから選べます。特技のある同行者は1回だけ使えます。恋愛パートの1日3行動は消費しません。</p><div class="inq-hero-grid">${investigationSelectableHeroes(st.qid).map(id=>`<button class="inq-hero" onclick="chooseInvestigationHero('${id}')"><img src="${characterIcon(id)}" alt=""><strong>${esc(PEOPLE[id].name)}</strong><small>${(INVESTIGATION_RECOMMENDED[st.qid]||INVESTIGATION_RECOMMENDED_DEFAULT).includes(id)?'★ 推奨 · ':''}${INVESTIGATION_HERO_SKILLS[id]?esc(INVESTIGATION_HERO_SKILLS[id].name):'同行者'}</small></button>`).join('')}</div>`;
+ else if(st.phase==='companion'){
+  // 選択中はセリフ枠を出さない。依頼の導入文（地の文）だけパネルの頭に置く。
+  panel=`<div class="inq-vn-panel inq-vn-companions inq-main"><h2>誰と一緒に調査する？</h2>${quest.lead?`<p class="inq-vn-lead">${esc(substitutePlayerName(quest.lead))}</p>`:''}<p class="inq-small">所持しているヒロインから選べます。特技のある同行者は1回だけ使えます。恋愛パートの1日3行動は消費しません。</p><div class="inq-hero-grid">${investigationSelectableHeroes(st.qid).map(id=>`<button class="inq-hero" onclick="chooseInvestigationHero('${id}')"><img src="${characterIcon(id)}" alt=""><strong>${esc(PEOPLE[id].name)}</strong><small>${(INVESTIGATION_RECOMMENDED[st.qid]||INVESTIGATION_RECOMMENDED_DEFAULT).includes(id)?'★ 推奨 · ':''}${INVESTIGATION_HERO_SKILLS[id]?esc(INVESTIGATION_HERO_SKILLS[id].name):'同行者'}</small></button>`).join('')}</div></div>`;
+ }
  else if(st.phase==='interview'){
   const limit=investigationInterviewLimit(st),extra=st.rescueUsed;
-  content=`<h2>${extra?'追加の聞き込み：残り1か所':'聞き込み先を3か所選ぶ'}</h2><p class="inq-small">${q.sites.length}か所のうち、${extra?'もう1か所だけ追加調査できます。':'3か所を選んで、証言と記録を照らし合わせましょう。'} 気になる説明を読んで選んでください。</p><div class="inq-site-grid">${q.sites.map((site,i)=>`<button class="inq-site" ${st.chosen.includes(i)||st.chosen.length>=limit?'disabled':''} onclick="investigateAt(${i})"><span>${st.chosen.includes(i)?'✓ 調査済み':`調査先 ${i+1}`}</span><strong>${esc(site.name)}</strong><small>${esc(site.line)}</small></button>`).join('')}</div><p class="inq-small">選択済み ${st.chosen.length}/${limit}</p>`;
+  // 同行者の1行は最初の聞き込み会話で読むので、選択画面の下に残さない。
+  panel=`<div class="inq-vn-panel inq-vn-choices inq-main"><div class="inq-vn-side"><div class="inq-vn-head"><h2>${extra?'追加の聞き込み：残り1か所':'聞き込み先を3か所選ぶ'}</h2><span class="inq-vn-chip">選択済み ${st.chosen.length}/${limit}</span></div><p class="inq-small">${q.sites.length}か所のうち、${extra?'もう1か所だけ追加調査できます。':'3か所を選んで、証言と記録を照らし合わせましょう。'} 気になる説明を読んで選んでください。</p>${notice}${skill}</div><div class="inq-vn-list"><div class="inq-site-grid">${q.sites.map((site,i)=>`<button class="inq-site" ${st.chosen.includes(i)||st.chosen.length>=limit?'disabled':''} onclick="investigateAt(${i})"><span>${st.chosen.includes(i)?'✓ 調査済み':`調査先 ${i+1}`}</span><strong>${esc(site.name)}</strong><small>${esc(investigationSiteLine(st.qid,site,i))}</small></button>`).join('')}</div></div></div>`;
  }
  else if(st.phase==='deduce'){
   if((st.failedChoices||[]).length){
-   content='<div class="inq-echo"><h2>星灯解析：過去の検討結果</h2><p>'+esc(st.deductionFeedback||'')+'</p><button class="btn primary full" onclick="finishLegacyInvestigationFailure()">振り返りを確認して出撃準備へ</button></div>';
+   panel=`<div class="inq-vn-panel inq-vn-choices inq-main"><div class="inq-echo"><h2>星灯解析：過去の検討結果</h2><button class="btn primary full" onclick="finishLegacyInvestigationFailure()">振り返りを確認して出撃準備へ</button></div></div>`;
   }else{
-  const canRescue=investigationRealClues(st).length<2 && !st.rescueUsed && st.chosen.length<q.sites.length;
-  const noClues=investigationRealClues(st).length<2;
-  const hypotheses=q.answers.map((a,i)=>`<button ${a.id===st.removedOption?'disabled aria-disabled="true"':''} onclick="resolveInvestigation('${a.id}')"><span>仮説 ${i+1}${a.id===st.removedOption?' · 除外':''}</span><strong>${esc(a.text)}</strong></button>`).join('');
-  content=`<h2>星灯解析：未練を見抜く</h2><div class="inq-analysis" role="note"><strong>葵の手がかり整理</strong><p>${esc(investigationPairHint(st))}</p></div><div class="inq-mobile-memo">${investigationMemo(st)}</div><p class="inq-question">${esc(q.prompt)}</p>${st.deductionFeedback?`<p class="inq-feedback" role="status">${esc(st.deductionFeedback)}</p>`:''}<div class="inq-answers">${hypotheses}</div>${canRescue?'<button class="btn outline full inq-rescue" onclick="investigationExtraInterview()">もう一か所、聞き込みに行く（1回のみ）</button>':''}${noClues&&(st.rescueUsed||st.chosen.length>=q.sites.length)?'<button class="btn outline full inq-rescue" onclick="finishInvestigationWithoutClues()">証拠不足のまま出撃準備へ進む</button>':''}<p class="inq-small">仮説の選択は1回で確定します。</p>`;
+   const canRescue=investigationRealClues(st).length<2 && !st.rescueUsed && st.chosen.length<q.sites.length;
+   const noClues=investigationRealClues(st).length<2;
+   const hypotheses=q.answers.map((a,i)=>`<button ${a.id===st.removedOption?'disabled aria-disabled="true"':''} onclick="resolveInvestigation('${a.id}')"><span>仮説 ${i+1}${a.id===st.removedOption?' · 除外':''}</span><strong>${esc(a.text)}</strong></button>`).join('');
+   panel=`<div class="inq-vn-panel inq-vn-choices inq-vn-deduce inq-main"><div class="inq-vn-side"><div class="inq-vn-head"><h2>星灯解析：未練を見抜く</h2><button type="button" class="btn outline inq-vn-replay" onclick="replayInvestigationHint()">葵の手がかり整理を聞く</button></div>${notice}<p class="inq-question">${esc(q.prompt)}</p>${skill}</div><div class="inq-vn-list"><div class="inq-answers">${hypotheses}</div>${canRescue?'<button class="btn outline full inq-rescue" onclick="investigationExtraInterview()">もう一か所、聞き込みに行く（1回のみ）</button>':''}${noClues&&(st.rescueUsed||st.chosen.length>=q.sites.length)?'<button class="btn outline full inq-rescue" onclick="finishInvestigationWithoutClues()">証拠不足のまま出撃準備へ進む</button>':''}<p class="inq-small inq-vn-count">仮説の選択は1回で確定します。</p></div></div>`;
   }
  }
- else if(st.phase==='echo')content=`<div class="inq-echo"><div class="inq-echo-light">✧</div><h2>未練の響きがほどけていく</h2><p>${esc(q.release[st.echoIndex])}</p><small>${st.echoIndex+1} / ${q.release.length}</small><button class="btn primary full" onclick="advanceInvestigationEcho()">${st.echoIndex===q.release.length-1?'調査結果へ':'続きを読む　→'}</button></div>`;
- else if(st.phase==='ready')content=`<div class="inq-result ${st.solved?'success':''}"><h2>${st.solved?'弱点を見抜いた！':'手がかりを結びつけられなかった'}</h2><p>${st.solved?(tbSelected()?'未練の弱点色を解明。ターン制では敵の弱点色が戦闘開始時から表示されます。':'現場の未練を読み解いた。戦闘では味方の与ダメージが30%上昇します。'):'推理に必要な証拠が足りないか、仮説が違ったようです。弱点なしで戦闘へ進めます。'}</p>${st.solved&&FLESHOUT_SOLVED_TAILS[st.qid]?`<div class="inq-solved-tail">${FLESHOUT_SOLVED_TAILS[st.qid].map(t=>`<p>${esc(t)}</p>`).join('')}</div>`:''}${st.solved&&st.firstTryBonus?'<p>正解ボーナス：初回クリア時に星晶石＋20</p>':''}${st.hero==='akane'&&st.skillUsed?'<p>朱音の避難誘導：味方の被ダメージ30%減少</p>':''}${battleModeChoiceMarkup(st.qid)}<button class="btn primary full" onclick="startBattle('${st.qid}')">${S.quests?.[st.qid]?.complete?'もう一度出撃する':`弱点${st.solved?'あり':'なし'}で出撃する`}</button></div>`;
- return `<section class="investigation-view">${head}${stepper}${investigationStageMarkup(st,q)}<div class="inq-body">${st.hero?'':companion}<div class="inq-main">${notice}${content}</div><aside class="inq-side">${skill}${investigationMemo(st)}</aside></div></section>`;
+ else if(st.phase==='ready'){
+  // 結果表示中も古い同行者台詞のセリフ枠は残さない。
+  // 結果パネルは弱点の解明・ボーナス・出撃だけ（戦闘方式の注意書きはクエストの詳細と設定にある）。
+  panel=`<div class="inq-vn-panel inq-vn-result"><div class="inq-result ${st.solved?'success':''}"><h2>${st.solved?'弱点を見抜いた！':'手がかりを結びつけられなかった'}</h2><p>${st.solved?(tbSelected()?'未練の弱点色を解明。ターン制では敵の弱点色が戦闘開始時から表示されます。':'現場の未練を読み解いた。戦闘では味方の与ダメージが30%上昇します。'):'推理に必要な証拠が足りないか、仮説が違ったようです。弱点なしで戦闘へ進めます。'}</p>${st.solved&&st.firstTryBonus?'<p>正解ボーナス：初回クリア時に星晶石＋20</p>':''}${st.hero==='akane'&&st.skillUsed?'<p>朱音の避難誘導：味方の被ダメージ30%減少</p>':''}<button class="btn primary full" onclick="startBattle('${st.qid}')">${S.quests?.[st.qid]?.complete?'もう一度出撃する':`弱点${st.solved?'あり':'なし'}で出撃する`}</button></div></div>`;
+ }
+ const castMarkup=investigationCastMarkup(st,talk);
+ const clueCount=investigationClues(st).length;
+ const place=`${quest.location} · ${quest.name}${sceneTitle?` · ${sceneTitle}`:''}`;
+ return `<section class="investigation-view story-panel card chapter-story chapter-story-v071 vn-story inq-vn" aria-label="${esc(quest.name)}の調査" onclick="investigationTap(event)">
+ <div class="story-scene ${castMarkup?'':'no-cast'} has-bg"><div class="story-bg" style="background-image:url('${investigationBg(st.qid)}')" aria-hidden="true"></div><div class="story-skyline" style="pointer-events:none"></div><div class="story-cast" style="pointer-events:none">${castMarkup}</div>
+ <div class="inq-vn-top"><div class="vn-toolbar"><span class="vn-location">${esc(place)}</span><div class="vn-top-actions"><button type="button" class="vn-tool" onclick="toggleInvestigationLog()" ${talk?'':'disabled'}>ログ</button><button type="button" class="vn-tool ${readerPrefs().auto?'is-on':''}" aria-pressed="${readerPrefs().auto?'true':'false'}" onclick="toggleInvestigationAuto()" ${talk?'':'disabled'}>オート</button><button type="button" class="vn-tool" onclick="previousInvestigationLine()" ${talk&&talk.step>0?'':'disabled'}>戻る</button><button type="button" class="vn-tool" onclick="skipInvestigationTalk()" ${talk?'':'disabled'}>スキップ</button><button type="button" class="vn-tool" onclick="requestInterrupt()">中断</button></div></div>
+ <div class="inq-vn-status">${stepper}<button type="button" class="inq-clue-chip" onclick="toggleInvestigationMemo()">手がかり ${clueCount}件</button></div></div>
+ ${panel}
+ ${talk?`<div class="story-dialogue ${dialogueClass}"><div class="vn-dialogue-head"><span class="vn-speaker">${esc(speaker)}</span>${count?`<span class="vn-count">${esc(count)}</span>`:''}</div>
+ <p class="story-line">${esc(substitutePlayerName(line))}</p>
+ <div class="vn-dialogue-actions">${nextButton}</div></div>`:''}${investigationLogOpen&&talk?investigationLogMarkup(talk):''}${investigationMemoOpen?investigationMemoOverlay(st):''}</div></section>${scheduleInvestigationAuto(st,talk)}`;
 }
 
 render();

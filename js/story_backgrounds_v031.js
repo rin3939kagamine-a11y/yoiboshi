@@ -3181,6 +3181,7 @@ const STORY_BACKGROUNDS = Object.freeze({
   bond_nagi_0: Object.freeze({bg:'kaihin',time:'night'}),
   seaside_meet: Object.freeze({bg:'kaihin',time:'day'}),
   q1_lead: Object.freeze({bg:'shotengai',time:'dusk'}),
+  q1_ready: Object.freeze({bg:'shotengai',time:'dusk'}),
   q3_lead: Object.freeze({bg:'ekimae',time:'dusk'}),
   q6_ready: Object.freeze({bg:'lighthouse',time:'night'}),
   q12_lead: Object.freeze({bg:'lighthouse',time:'night'}),
