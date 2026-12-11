@@ -16,9 +16,9 @@ const NEW_UNIT_DESIGN_V0850=Object.freeze({
  ueda_kana_work:{skills:['heal_one','kana_heal_all_25'],passive:['heal','みんなの笑顔']}
 });
 const NEW_UNIT_ARTWORK_V0850=Object.freeze({
- ginjo_cecil_work:{portrait:'assets/ART_V2/full_body/ginjo_cecil.png'},
- hasegawa_honoka_work:{portrait:'assets/ART_V2/full_body/hasegawa_honoka.png'},
- ueda_kana_work:{portrait:'assets/ART_V2/full_body/ueda_kana.png'}
+ ginjo_cecil_work:{portrait:'assets/ART_V2/full_body/ginjo_cecil.webp'},
+ hasegawa_honoka_work:{portrait:'assets/ART_V2/full_body/hasegawa_honoka.webp'},
+ ueda_kana_work:{portrait:'assets/ART_V2/full_body/ueda_kana.webp'}
 });
 const NEW_UNIT_BASE_STATS_V0850=Object.freeze({
  ueda_kana_work:Object.freeze({hp:165,atk:11,def:5,rate:1.65})

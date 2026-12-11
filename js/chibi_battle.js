@@ -41,7 +41,7 @@
   var HIT_DELAY = 340; // 攻撃の動きで、相手に当たる瞬間(ms、等速のとき)
 
   function has(id){ return CHIBI_IDS.indexOf(key(id)) >= 0; }
-  function src(id){ return CHIBI_DIR + key(id) + '_chibi.png'; }
+  function src(id){ return CHIBI_DIR + key(id) + '_chibi.webp'; }
   function el(tag, cls){ var e=document.createElement(tag); if(cls) e.className=cls; return e; }
   function play(node, cls){
     node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls);
@@ -69,7 +69,7 @@
       var img = el('img');
       img.alt = ''; img.draggable = false;
       if(m.chibiSrc){ img.src = m.chibiSrc; }
-      else if(has(m.id)){ img.src = dir + key(m.id) + '_chibi.png'; }
+      else if(has(m.id)){ img.src = dir + key(m.id) + '_chibi.webp'; }
       else { actor.classList.add('yc-fallback'); img.src = m.fallbackSrc || ''; }
       img.onerror = function(){ if(m.fallbackSrc && img.src.indexOf(m.fallbackSrc) < 0){ actor.classList.add('yc-fallback'); img.src = m.fallbackSrc; } };
       actor.appendChild(img);

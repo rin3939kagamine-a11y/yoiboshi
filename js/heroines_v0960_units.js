@@ -164,5 +164,5 @@ const NEW_UNIT_DESIGN_V0960=Object.freeze({
   ]
  }
 });
-const NEW_UNIT_ARTWORK_V0960=Object.freeze(Object.fromEntries(NEW_UNIT_ROSTER_V0960.map(u=>[u.id,{portrait:'assets/ART_V2/full_body/'+u.person+'.png'}])));
+const NEW_UNIT_ARTWORK_V0960=Object.freeze(Object.fromEntries(NEW_UNIT_ROSTER_V0960.map(u=>[u.id,{portrait:'assets/ART_V2/full_body/'+u.person+'.webp'}])));
 const NEW_UNIT_EFFECTS_V0960=Object.freeze({healBig:65,healSmall:22,hanaDefensePercent:12,hanaDefenseSeconds:8,nemuStrike:30,nemuAttackPercent:15,nemuAttackSeconds:6,mikuDefensePercent:12,mikuDefenseSeconds:8,makiAttackPercent:12,makiAttackSeconds:8});
