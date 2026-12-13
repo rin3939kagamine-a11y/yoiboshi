@@ -1677,13 +1677,31 @@ const PROLOGUE=[
    {who:'narrator',title:'物語の始まり',text:'何でもない一日のはずだった。でも、あなたたちはまだ知らない。宵星市の夕暮れに、いくつもの過去が眠っていることを。'},
    {who:'narrator',title:'はじめての依頼',text:'商店街の時計音――相談室に届いた最初の依頼を、確かめに行こう。'}
   ];
-function openPrologue(){storySession={step:0,choice:null};view='prologue';render();window.scrollTo(0,0)}
+function openPrologue(){
+ const saved=S.storyFlags?.prologue?null:S.prologueCheckpoint;
+ const step=Number.isInteger(saved?.step)&&saved.step>=0&&saved.step<PROLOGUE.length?saved.step:0;
+ storySession={step,choice:step&&['people','place'].includes(saved?.choice)?saved.choice:null};
+ view='prologue';render();window.scrollTo(0,0);
+}
 function skipPrologue(){if(view==='prologue'&&storySession)finishPrologue()}
 function prologueTap(event){if(!storySession||PROLOGUE[storySession.step]?.choices||event.target.closest('button,a,input,select,textarea,[role="button"]'))return;nextPrologue()}
 function nextPrologue(){if(!storySession)return;storySession.step++;if(storySession.step>=PROLOGUE.length)return finishPrologue();render()}
 function choosePrologue(choice){if(!storySession||!['people','place'].includes(choice)||!PROLOGUE[storySession.step]?.choices)return;storySession.choice=choice;nextPrologue()}
-function leavePrologueToBattle(){if(view!=='prologue'||!storySession)return;if(!S.storyFlags)S.storyFlags={};S.storyFlags.prologue_break=true;if(S.onboarding?.enabled&&S.onboarding.stage==='prologue'){S.onboarding.stage='q1';S.questGuideSeen=true;}persist();storySession=null;view='city';citySheetQuest='';render();toast('クエストへ進みました。序章の続きは物語の画面から読めます');window.scrollTo(0,0)}
-function finishPrologue(){if(!S.storyFlags)S.storyFlags={};const first=!S.storyFlags.prologue;S.storyFlags.prologue=true;if(first&&['people','place'].includes(storySession?.choice))S.chapterChoiceMemory.prologue=storySession.choice;if(first)S.gems+=150;if(S.onboarding?.enabled&&S.onboarding.stage==='prologue'){S.onboarding.stage='q1';S.questGuideSeen=true;}persist();storySession=null;view='story';citySheetQuest='';render();toast(first?'序章クリア：星晶石150（初回のみ）':'序章を再読しました');window.scrollTo(0,0)}
+function leavePrologueToBattle(){
+ if(view!=='prologue'||!storySession||S.storyFlags?.prologue)return;
+ if(!S.storyFlags)S.storyFlags={};
+ S.prologueCheckpoint={step:storySession.step,choice:storySession.choice};
+ S.storyFlags.prologue_break=true;
+ if(S.onboarding?.enabled&&S.onboarding.stage==='prologue'){S.onboarding.stage='q1';S.questGuideSeen=true;}
+ if(!S.storyFlags.q1_lead){
+  persist();
+  questStoryFlow={type:'q1Lead',qid:'q1',storyId:'q1_lead'};
+  openStory('q1_lead');
+  return;
+ }
+ storySession=null;view='city';selectedQuestMapChapter=0;selectQuest('q1');window.scrollTo(0,0);
+}
+function finishPrologue(){if(!S.storyFlags)S.storyFlags={};const first=!S.storyFlags.prologue;S.storyFlags.prologue=true;delete S.prologueCheckpoint;if(first&&['people','place'].includes(storySession?.choice))S.chapterChoiceMemory.prologue=storySession.choice;if(first)S.gems+=150;if(S.onboarding?.enabled&&S.onboarding.stage==='prologue'){S.onboarding.stage='q1';S.questGuideSeen=true;}persist();storySession=null;view='story';citySheetQuest='';render();toast(first?'序章クリア：星晶石150（初回のみ）':'序章を再読しました');window.scrollTo(0,0)}
 // Narrative-only portrait cast; not a recruitable heroine and never serialized.
 // 立ち絵のない、声だけで登場する人物（名前は出すが立ち絵の枠は出さない）
 const STORY_VOICE_ONLY=new Set(['anokata','toyo','okinu','sawa','yoichi_ko','kurimi','yado','mura_ko','hikari','yoiyami','isana','shiranami','shiranami_ko','sakuya_koe','shiori_koe','siena','luka','meiling','tsuki_kyaku','shion_koe','nadia','zahra','mob_marka','ibuki_koe','eleanor','gray','maggie','mob_elms','haruka_koe','tokoyo_koe','mob_yoiboshi','omen_kitsune','omen_okame','omen_kumadori','omen_agyo','omen_hannya']); // v0.65.1.0: 常夜は会話絵あり
@@ -1698,7 +1716,7 @@ function prologuePage(){
  let line=sc.text;
  if(line==='branch')line=storySession.choice==='people'?'商店街のお店に電話すると、「夕方になると、昔の時計が七回鳴る」と教えてくれた。時計自体は何年も前に撤去されているという。':'相談室に届いた商店街の録音を確かめた。時計はもうないはずなのに、音声の最後に古いベルの音が一瞬だけ混じっていた。';
  let choices=sc.choices?`<div class="story-choices">${sc.choices.map(([id,label])=>`<button class="btn outline" onclick="choosePrologue('${id}')">${esc(label)}　↗</button>`).join('')}</div>`:`<button class="btn primary" onclick="nextPrologue()">${i===PROLOGUE.length-1?'序章を終える':'続きを読む　→'}</button>`;
- if(i===35&&!S.storyFlags?.prologue)choices+=`<button class="btn outline" onclick="leavePrologueToBattle()">戦闘へ進む（序章の続きは後で読めます）</button>`;
+ if(i===35&&!S.storyFlags?.prologue)choices+=`<button class="btn outline" onclick="leavePrologueToBattle()">最初の依頼へ進む（序章はあとで続きから）</button>`;
  // Only characters speaking on this line are visible; narrative / player lines are cast-free.
  const currentPortrait=PEOPLE[sp]||STORY_ONLY_CAST[sp]?sp:null;
  const prologueFaces=authoredStoryFaceState('prologue',PROLOGUE,i).faces;
@@ -3394,6 +3412,7 @@ function finishStory(){
  const flow=questStoryFlow?.storyId===id?questStoryFlow:null;
  if(flow)questStoryFlow=null;
  persist();storySession=null;
+ if(flow?.type==='q1Lead'){view='city';selectedQuestMapChapter=0;selectQuest(flow.qid);window.scrollTo(0,0);return;}
  if(flow?.type==='pre'){view='city';startBattle(flow.qid);return;}
  // An independent encounter starts after the original epilogue finishes.
  view=flow?.type==='post'?'city':'story';render();
