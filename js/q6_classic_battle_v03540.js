@@ -154,7 +154,7 @@
   topHud(b,field);
   arrange(b,field);
   var attack=root.querySelector('.tb-commands button[onclick="tbAction(\'attack\')"]');
-  if(attack){attack.classList.add('q6-attack-btn');attack.textContent='ATTACK';}
+  if(attack){attack.classList.add('q6-attack-btn');attack.textContent='こうげき';}
  }
  tbRender=function(){
   var result=originalRender.apply(this,arguments);

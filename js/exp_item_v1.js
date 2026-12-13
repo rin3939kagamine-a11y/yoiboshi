@@ -132,10 +132,10 @@
     var ov=document.createElement('div');
     ov.id='yb-loginbonus-overlay';
     ov.setAttribute('style','position:fixed;inset:0;z-index:1400;background:rgba(10,18,34,.55);overflow-y:auto;padding:18px 12px;box-sizing:border-box');
-    ov.innerHTML='<div class="card" style="max-width:480px;margin:8vh auto 0;padding:16px 18px">'
+    ov.innerHTML='<div class="card" style="max-width:480px;margin:8vh auto 0;padding:16px 18px;background:#f7f9ff;color:#1d2a44">'
       +'<b style="font-size:16px">ログインボーナス</b>'
       +'<p style="margin:10px 0;line-height:1.7">'+lines.map(function(t){return t.replace(/</g,'&lt;');}).join('<br>')+'</p>'
-      +'<button type="button" class="btn primary" style="width:100%" onclick="document.getElementById(\'yb-loginbonus-overlay\').remove()">受け取る</button></div>';
+      +'<button type="button" class="btn primary" style="width:100%" onclick="document.getElementById(\'yb-loginbonus-overlay\').remove();try{render()}catch(_){}">受け取る</button></div>';
     document.body.appendChild(ov);
   }
   var bonusChecked=false;
@@ -143,7 +143,9 @@
     if(bonusChecked)return;
     if(typeof S==='undefined'||!S||!S.gameStarted)return;
     if(document.getElementById('boot-loading'))return;
-    if(!(typeof view==='string'&&view==='home'))return;
+    // Ver.1.09.2.0: ホーム以外のメニュー画面でも受け取れるようにする（物語・戦闘・調査の最中は待つ）
+    if(!(typeof view==='string'&&['home','story','city','roster','gacha','talk','records','training'].includes(view)))return;
+    try{if(typeof storySession!=='undefined'&&storySession)return;if(typeof battle!=='undefined'&&battle)return;if(typeof battleResult!=='undefined'&&battleResult)return;}catch(_){}
     bonusChecked=true;
     var lb=S.loginBonus;
     if(!lb||typeof lb!=='object')lb={last:'',days:0,cycleDay:0};

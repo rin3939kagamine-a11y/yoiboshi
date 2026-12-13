@@ -1,0 +1,52 @@
+/* 宵星の契約者 RE:START Ver.1.09.2.0 — 表示の手直し */
+/* 下メニュー「ホーム」の受け取り印 */
+.bottomnav button.yb-has-badge{position:relative}
+.bottomnav button.yb-has-badge::after{content:"";position:absolute;top:6px;right:calc(50% - 16px);width:9px;height:9px;border-radius:50%;background:#ff5a6e;box-shadow:0 0 0 2px #0f1a33}
+/* 調査の特技：確認待ち */
+.inq-skill.yb-skill-armed{outline:2px solid #ffd36b;outline-offset:2px}
+/* 灯す：対象を選んでいる間、味方の札に灯火の名前を出す */
+.tb-party .yb-light-hint{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:#b5542b;line-height:1.2}
+.tb-party .yb-party-number-ct{white-space:nowrap}
+/* 戦闘の初回案内（透子さんのメモ）は、戦場に重ねず、読んで閉じる窓にする */
+.onb-guide.onb-combat-guide{left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%);z-index:1600!important;box-shadow:0 0 0 100vmax rgba(6,12,28,.55),0 10px 40px rgba(0,0,0,.5)!important}
+/* 練習の窓と戦闘ログは、開いても画面中央をふさがない（上の帯の下に細く出す） */
+.combat-page .tb-root.yb-immersive .tb-q1-practice[open],
+.combat-page .tb-root.yb-battle-dashboard .tb-q1-practice[open]{
+ position:fixed!important;z-index:980!important;
+ top:calc(max(3px,env(safe-area-inset-top)) + 158px)!important;bottom:auto!important;
+ left:calc(50% + 50px)!important;right:auto!important;transform:translateX(-50%)!important;
+ width:min(420px,calc(100vw - 20px))!important;min-height:0!important;max-height:26dvh!important;
+ height:auto!important;padding:7px 10px!important;overflow:auto!important;
+ background:#fff8e8f2!important;color:#554124!important;border:1px solid #e3c77d!important;border-radius:10px!important;
+ font-size:12px!important;line-height:1.5!important;
+}
+.combat-page .tb-root.yb-immersive .tb-log[open],
+.combat-page .tb-root.yb-battle-dashboard .tb-log[open]{
+ position:fixed!important;z-index:980!important;
+ top:calc(max(3px,env(safe-area-inset-top)) + 158px)!important;bottom:auto!important;
+ left:auto!important;right:8px!important;transform:none!important;
+ width:min(380px,calc(100vw - 20px))!important;max-height:40dvh!important;height:auto!important;overflow:auto!important;
+}
+@media(orientation:portrait){
+ .combat-page .tb-root.yb-immersive .tb-q1-practice[open],
+ .combat-page .tb-root.yb-battle-dashboard .tb-q1-practice[open],
+ .combat-page .tb-root.yb-immersive .tb-log[open],
+ .combat-page .tb-root.yb-battle-dashboard .tb-log[open]{top:auto!important;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 210px)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}
+}
+/* 調査の特技は、パネルの見出しの横に小さく置く（台詞送りのタップ位置から離す） */
+.inq-vn-head{flex-wrap:wrap;gap:6px}
+.inq-vn-head .inq-skill{flex:0 0 auto;width:auto!important;min-height:0!important;margin:0 0 0 auto!important;padding:4px 10px!important;border-radius:999px!important;font-size:11px!important;line-height:1.3!important;display:inline-flex!important;flex-direction:column;align-items:flex-start;max-width:260px}
+.inq-vn-head .inq-skill strong{font-size:11.5px!important}
+.inq-vn-head .inq-skill small{font-size:10px!important;display:none}
+.inq-vn-head .inq-skill.yb-skill-armed small,.inq-vn-head .inq-skill[disabled] small{display:block}
+/* 推理：選んだ仮説と決定ボタン */
+.inq-answers button.yb-answer-picked{outline:3px solid #ffd36b!important;outline-offset:1px;background:#fff6dc!important}
+.yb-answer-confirm{position:fixed!important;z-index:1500!important;top:calc(max(6px,env(safe-area-inset-top)) + 100px)!important;left:50%!important;transform:translateX(-50%)!important;padding:11px 26px!important;border-radius:999px!important;font-size:15px!important;font-weight:800!important;background:#ffcf5a!important;color:#3a2a06!important;border:0!important;box-shadow:0 6px 22px rgba(0,0,0,.45)!important;min-height:0!important}
+.yb-answer-note{margin:4px 0 0;font-size:11.5px;color:#ffe7a6}
+/* 練習の窓（閉じているとき）は、敵の情報帯に重ねず、その下の右端に1行で出す */
+.combat-page .tb-root.yb-immersive .tb-q1-practice:not([open]),
+.combat-page .tb-root.yb-battle-dashboard .tb-q1-practice:not([open]){
+ position:absolute!important;top:calc(max(3px,env(safe-area-inset-top)) + 156px)!important;right:8px!important;left:auto!important;
+ height:auto!important;max-height:none!important;min-height:0!important;line-height:1.3!important;padding:4px 9px!important;z-index:130!important;
+}
+.combat-page .tb-root .tb-q1-practice:not([open]) summary{font-size:11px!important;line-height:1.3!important}
