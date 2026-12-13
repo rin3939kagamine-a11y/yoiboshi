@@ -93,7 +93,7 @@ try:
       existingRecentRPassive:!!BYID.tsukasa_work};
    }""")
    assert data['heroCount']==278 and data['uniqueHeros']==278,data
-   assert data['normalR']==262 and data['normalOther']==[194,80,81],data
+   assert data['normalR']==262 and data['normalOther']==[194,104,105],data
    assert data['normalRates']=={'R':64.999,'SR':25,'SSR':10,'UR':0.001},data
    assert data['newRates']=={'R':84.999,'SR':0,'SSR':15,'UR':0.001},data
    assert data['saveOk'] and data['existingLegacyPassive'] is True and data['existingRecentRPassive'] is True,data

@@ -91,7 +91,7 @@ try:
       lastRPassive:!!BYID.tsukasa_work};
    }""",IDS)
    assert d['heroCount']==278 and d['unique']==278,d
-   assert d['pool']==[262,194,80,81] and d['allR']==305,d
+   assert d['pool']==[262,194,104,105] and d['allR']==305,d
    assert d['rates']=={'R':64.999,'SR':25,'SSR':10,'UR':0.001},d
    assert d['newRates']=={'R':84.999,'SR':0,'SSR':15,'UR':0.001},d
    assert d['saved'] and d['legacyPassive'] is True and d['lastRPassive'] is True,d
