@@ -91,7 +91,7 @@ try:
                  saveOk,entries,casts};
             }""",{"ids":IDS,"unitIds":NEW,"gates":GATES})
             assert res["heroes"]==278 and res["unique"]==278,res
-            assert res["normal"]==[262,194,80,81],res
+            assert res["normal"]==[262,194,104,105],res
             assert res["new19"]==[19,0,19,19] and res["allR"]==305,res
             assert res["rates"]=={"R":64.999,"SR":25,"SSR":10,"UR":0.001},res
             assert res["newRates"]=={"R":84.999,"SR":0,"SSR":15,"UR":0.001},res

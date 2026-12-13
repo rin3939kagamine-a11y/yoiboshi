@@ -172,7 +172,7 @@ try:
       return r;
     }""",id)
     assert data["key"]=="yoiboshi-reboot-v1" and data["rates"]=={"R":60,"SR":25,"SSR":10,"UR":5},(mode,id,data)
-    assert data["ids"]==list(IDS) and data["personRegistered"] and data["totalHeroes"]==247,(mode,id,data)
+    assert data["ids"]==list(IDS) and data["personRegistered"] and data["totalHeroes"]==278,(mode,id,data)
     assert data["noUnit"] and data["noNormal"] and data["noSpecial"],(mode,id,data)
     assert data["cohortBefore"]==0 and data["cohortAfter"]==20,(mode,id,data)
     assert data["profile"]["name"]==name and data["profile"]["age"]==age and data["peopleName"]==name,(mode,id,data)
