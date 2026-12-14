@@ -78,30 +78,40 @@
      const boss=e.kind==='boss';
      let left,w,bottom,actorHeight;
      if(boss){
-       // Stable 30% of the ENTIRE stage (=60% of the enemy half).
-       // Never enlarge when a minion dies.
-       left=68;w=32;bottom=1;actorHeight=96;
+       // Stable share of the ENTIRE stage (landscape 34% / portrait 32% =
+       // 64-68% of the enemy half). Never enlarge when a minion dies.
+       // Portrait keeps the original share so minions beside the boss
+       // do not slide under the boss art.
+       if(width>height){left=66;w=34;}else{left=68;w=32;}
+       bottom=1;actorHeight=96;
      }else if(hasBoss){
        const rank=Math.max(0,minionIndices.indexOf(index));
        // Keep minions readable: stack their lanes vertically beside the
        // fixed-size boss, entirely within the right-side 50% zone.
        // Original roster indices preserve lane/size after a knock-out.
-       left=50.5;w=20;
+       left=49.8;w=21;
        if(nonBossCount===1){
-         bottom=10;actorHeight=78;
+         bottom=10;actorHeight=84;
        }else{
-         const lane=88/nonBossCount;
-         actorHeight=Math.min(46,lane-2);
-         bottom=6+(nonBossCount-1-rank)*lane;
+         const lane=92/nonBossCount;
+         actorHeight=Math.min(50,lane-2);
+         bottom=4+(nonBossCount-1-rank)*lane;
        }
+     }else if(height>=350&&nonBossCount>=3){
+       // Ver.1.09.3: tall stages give 3+ enemies a 2-column grid (like the
+       // ally formation) so each enemy can be wider than a 3-across row.
+       const rank=Math.max(0,minionIndices.indexOf(index));
+       w=22;
+       left=51.5+(rank%2)*24;
+       bottom=rank<2?4:50;actorHeight=46;
      }else{
        const rank=Math.max(0,minionIndices.indexOf(index));
-       w=Math.min(16,49/Math.max(1,nonBossCount));
+       w=nonBossCount===1?26:Math.min(22,49/Math.max(1,nonBossCount));
        // No boss: center the entire group within the RIGHT 50% once
        // per wave, using original enemy indices (not currently alive count).
        const stride=49/nonBossCount;
        left=50.5+(rank*stride)+Math.max(0,(stride-w)/2);
-       bottom=5;actorHeight=88;
+       bottom=5;actorHeight=92;
      }
      setPercent(node,'left',left);
      setPercent(node,'width',w);

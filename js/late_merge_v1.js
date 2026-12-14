@@ -460,6 +460,8 @@ function mergeLateChapters(){
  if(typeof CHAPTER157_STORIES!=='undefined')Object.assign(CHAPTER_STORIES,CHAPTER157_STORIES);
  if(typeof CHAPTER157_QUESTS!=='undefined')for(const q of CHAPTER157_QUESTS){if(q&&q.id&&!QUEST_BY_ID[q.id]){QUESTS.push(q);QUEST_BY_ID[q.id]=q;}}
  if(typeof CHAPTER157_INVESTIGATION_CASES!=='undefined'&&typeof INVESTIGATION_CASES!=='undefined')Object.assign(INVESTIGATION_CASES,CHAPTER157_INVESTIGATION_CASES);
+ /* Ver.1.09.4: 後から合体したケースにも、手がかり題名と地点名の重なり解消を適用する。 */
+ if(typeof normalizeInvestigationClueTitles==='function'&&typeof INVESTIGATION_CASES!=='undefined')for(const cd of Object.values(INVESTIGATION_CASES))normalizeInvestigationClueTitles(cd);
 }
 function loadLateChapters(){
  let i=0;

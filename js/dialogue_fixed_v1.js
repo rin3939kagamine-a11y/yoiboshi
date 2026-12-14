@@ -241,6 +241,7 @@
  function clearBodyTimers(){
   try{if(typeof storyAutoTimer!=='undefined')clearTimeout(storyAutoTimer);}catch(e){}
   try{if(typeof investigationAutoTimer!=='undefined')clearTimeout(investigationAutoTimer);}catch(e){}
+  try{if(typeof prologueAutoTimer!=='undefined')clearTimeout(prologueAutoTimer);}catch(e){}
  }
  function maybeAuto(el){
   var st=el&&el._dlg;
@@ -354,6 +355,10 @@
   var el=current(null), st=el&&el._dlg;
   if(st&&(st.route==='story'||st.route==='investigation')&&!autoBlocked(st.route)){
    if(st.page<st.pages.length-1)maybeAuto(el); else scheduleNextLine(el);
+  }
+  // Ver.1.09.3: プロローグのオートも、UIを戻したら今のページから予約し直す
+  else if(st&&st.route==='prologue'&&typeof schedulePrologueAuto==='function'){
+   try{schedulePrologueAuto(el.textContent);}catch(e){}
   }
  },true);
 

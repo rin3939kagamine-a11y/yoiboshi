@@ -5,8 +5,12 @@
  */
 const TB_WEAK_COLORS = Object.freeze(['red','blue','yellow','green','white']);
 const TB_WEAK_NAMES = Object.freeze({red:'赤',blue:'青',yellow:'黄',green:'緑',white:'白'});
+/* Ver.1.09.3.0: 弱点を突いたときの効きを強める（weaknessMultiplier 1.50→1.75）。
+ * 敵のHP・攻撃は現行のまま下げない（本人の方針 2026-12-14）。係数は物語だけ進行・
+ * AUTO測定（q3/q4/q6/q8/q12）で決定：全クエスト勝利、q12の最悪残HP 0.29→0.48、
+ * 一方で全クエストとも平均残HPは0.79以下で trivial にはなっていない。 */
 const TB_WEAK_BALANCE = Object.freeze({
-  weaknessMultiplier:1.50, breakMultiplier:1.30,
+  weaknessMultiplier:1.75, breakMultiplier:1.30,
   staggerRequired:{normal:3,swift:3,armored:4,boss:5},
   breakRounds:1, breakSkips:1, oneMorePerBreak:1,
   weakLightGain:1, guardMultiplier:0.65,guardRounds:1,
@@ -18,15 +22,29 @@ const TB_WEAK_BALANCE = Object.freeze({
 function tbHash(text){let v=2166136261;for(const ch of String(text)){v=Math.imul(v^ch.charCodeAt(0),16777619)>>>0;}return v>>>0;}
 function tbColorForUnit(id){
  const pid=unit(id)?.person||String(id);
+ // Ver.1.09.3: 物語の灯火色から割り当てた表（flame_colors_v1093.js）を最優先にする。
+ if(typeof TB_FLAME_COLOR_MAP!=='undefined'&&TB_FLAME_COLOR_MAP[pid])return TB_FLAME_COLOR_MAP[pid];
  const canonicalHints={saki:'blue',yuzu:'yellow',reiko:'red'};
- // Temporary identity-to-color map, not the hero's final flame data.
  return canonicalHints[pid]||TB_WEAK_COLORS[tbHash(pid)%TB_WEAK_COLORS.length];
 }
 function tbColorName(id){return TB_WEAK_NAMES[id]||'?';}
 function tbWeakInitWave(b,q){
+ // Ver.1.09.3: 弱点の8割を編成の持ち色から決める（決定的ハッシュで毎回同じ結果）。
+ // 当初は序盤（q1〜q6）だけだったが、本人の指示で全クエスト共通にした。弱点はこの関数が
+ // 毎回決めるもので、固定の弱点を持つ敵はいないため、章が進んでも仕組みは破綻しない
+ // （編成の色は最大4色。残り2割は持ち色以外から出すので、外の色も必ず混ざる）。
+ const early=!!b.allies.length;
+ const partyColors=early?[...new Set(b.allies.map(a=>tbColorForUnit(a.id)))]:[];
+ const outsideColors=early?TB_WEAK_COLORS.filter(c=>!partyColors.includes(c)):[];
  b.enemies.forEach((e,i)=>{
-  // Q1 teaches the first battle's available colors; other quests keep their previous mapping.
-  e.weakColor=q.id==='q1'&&b.allies.length?tbColorForUnit(b.allies[i%b.allies.length].id):TB_WEAK_COLORS[tbHash(`${q.id}/${b.wave}/${e.id}/${i}`)%TB_WEAK_COLORS.length];
+  const seed=`${q.id}/${b.wave}/${e.id}/${i}`;
+  let weak;
+  if(q.id==='q1'&&b.allies.length)weak=tbColorForUnit(b.allies[i%b.allies.length].id);
+  else if(early&&partyColors.length){
+   if(tbHash(seed+'/bias')%10<8||!outsideColors.length)weak=partyColors[tbHash(seed+'/pick')%partyColors.length];
+   else weak=outsideColors[tbHash(seed+'/pick')%outsideColors.length];
+  }else weak=TB_WEAK_COLORS[tbHash(seed)%TB_WEAK_COLORS.length];
+  e.weakColor=weak;
   e.weakRevealed=!!b.investigation?.weakness;
   e.stagger=0;
   e.staggerMax=q.id==='q1'&&b.wave===0&&i===0?2:(TB_WEAK_BALANCE.staggerRequired[e.kind]||TB_WEAK_BALANCE.staggerRequired.normal);

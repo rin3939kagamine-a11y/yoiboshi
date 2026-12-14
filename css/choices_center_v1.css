@@ -7,7 +7,11 @@
   align-items:center;
   justify-content:center;
   background:rgba(5,4,14,.45);
+  /* Ver.1.09.3: 当たり判定は選択肢パネルだけに絞る。レイヤー全体で受けると
+     選択肢の行では上部のボタン（スキップ・UIオフ等）が覆われて押せなかった。 */
+  pointer-events:none;
 }
+#choices-center-overlay .story-choices{pointer-events:auto}
 #choices-center-overlay .story-choices{
   position:static !important;
   transform:none !important;

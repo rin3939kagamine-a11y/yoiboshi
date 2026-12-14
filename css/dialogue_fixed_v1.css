@@ -90,6 +90,15 @@ html.reader-size-xl .vn-story.chapter-story-v071 .story-line{font-size:calc(var(
   height:var(--dlg-actions);min-height:0!important;margin:0;
   padding-top:0!important;padding-bottom:0!important;white-space:nowrap;
 }
+/* Ver.1.09.3: 物語の最後に出る小さな「メニューに戻る」も、枠を伸ばさず枠の上へ浮かせる。
+   台詞の続きページが残っているあいだは出さない（ページ送りが優先）。 */
+.vn-story .vn-dialogue-actions{position:relative}
+.vn-story .vn-dialogue-actions>.vn-menu-link{
+  position:absolute;left:0;top:calc(-1 * (var(--dlg-actions) + 12px));
+  height:26px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25);
+  background:rgba(13,17,34,.85);color:#cfd8ec;font-size:11px;white-space:nowrap;cursor:pointer;
+}
+body.dlg-has-more .vn-menu-link{display:none!important}
 /* 序章の途中だけ出る「戦闘へ進む」は、枠を伸ばさず枠の上へ浮かせる */
 .vn-story .vn-dialogue-actions>button[onclick*="leavePrologueToBattle"]{
   position:absolute;right:0;top:calc(-1 * (var(--dlg-actions) + 12px));

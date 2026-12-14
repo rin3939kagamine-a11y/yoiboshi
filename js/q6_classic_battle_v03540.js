@@ -105,14 +105,14 @@
    var count=visibleNodes.length;
    var left,width;
    if(bossPresent){
-     if(count===1){left=57;width=42;}
+     if(count===1){left=55;width=44;}
      else if(count===2){
-       if(giant){left=65;width=34;}
-       else {left=48.5;width=15.5;}
-     }else if(giant){left=71;width=28;}
-     else {left=48+(smallCount++)*12;width=12.5;}
+       if(giant){left=63;width=36;}
+       else {left=46.5;width=16.5;}
+     }else if(giant){left=70;width=29;}
+     else {left=48+(smallCount++)*12;width=13.5;}
    }else{
-     var slots={1:[[65,33]],2:[[53,22],[76,22]],3:[[49,16],[66,16],[83,16]]};
+     var slots={1:[[63,36]],2:[[52,24],[75,24]],3:[[49,16],[66,16],[83,16]]};
      var slot=(slots[count]||slots[3])[i]||[50,14];
      left=slot[0];width=slot[1];
    }
