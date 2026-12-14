@@ -76,6 +76,8 @@
     var q=null; try{q=QUEST_BY_ID[qid];}catch(_){q=null;}
     var dg=isDungeon(qid)?DUNGEON_REWARD[qid]:null;
     var xp=dg?dg.xp:normalQuestXp(q);
+    // Ver.1.09.3: 初回クリアの経験値だけ2.5倍（周回・ダンジョンは不変）。物語だけで進めたときの到達レベルを推奨に合わせる。
+    if(!dg&&!wasComplete)xp=Math.round(xp*2.5);
     var keyUsed=0;
     if(dg&&isExpDungeon(qid)){
       if(expLeftToday()>0){addExpClears(1);}
