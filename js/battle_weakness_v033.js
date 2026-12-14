@@ -5,12 +5,21 @@
  */
 const TB_WEAK_COLORS = Object.freeze(['red','blue','yellow','green','white']);
 const TB_WEAK_NAMES = Object.freeze({red:'赤',blue:'青',yellow:'黄',green:'緑',white:'白'});
-/* Ver.1.09.3.0: 弱点を突いたときの効きを強める（weaknessMultiplier 1.50→1.75）。
- * 敵のHP・攻撃は現行のまま下げない（本人の方針 2026-12-14）。係数は物語だけ進行・
- * AUTO測定（q3/q4/q6/q8/q12）で決定：全クエスト勝利、q12の最悪残HP 0.29→0.48、
- * 一方で全クエストとも平均残HPは0.79以下で trivial にはなっていない。 */
+/* Ver.1.09.3.1: 弱点の仕組みを差し替え（本人の決定 2026-12-14）。
+ * 弱点ヒット自体のダメージ倍率は無くし（weaknessMultiplier 1.75→1.0）、代わりに
+ * 弱点を突くと敵が弱体化する形にする：弱点ヒットで敵の攻撃が40%低下する
+ * （weakDebuff=0.40、weakDownRounds で管理。スキル由来の攻撃低下24%とは別枠で、
+ * 両方あるときは強い方だけが効き、効果量は重ならない）。
+ * 持続は3ラウンド、弱点を突くたびに更新される（代入＝更新制、スキルと同じ形）。
+ * 防御低下は弱点ヒットでは付けない：AUTO測定で攻撃+防御の併用が q8 0/3・q12 0/2 と
+ * 攻撃のみより悪く、裏付けが取れなかったため（PROGRESS_WEAKDEBUFF.md）。
+ * ほころび蓄積／BREAKは弱点を突く蓄積として残す（breakMultiplier 1.30 据え置き）。
+ * 敵のHP・攻撃（ENEMY_BALANCE）は現行のまま変えない。
+ * 測定（物語だけ進行・初期4人・AUTO）：弱体化なしでは q8 が4ラウンドで全滅（0/3）に
+ * 対し、攻撃低下40%では q8 2/3・q4 2/3・q3/q6 2/2 で通る。q12 は全形態で長期戦。 */
 const TB_WEAK_BALANCE = Object.freeze({
-  weaknessMultiplier:1.75, breakMultiplier:1.30,
+  weaknessMultiplier:1.0, breakMultiplier:1.30,
+  weakWeakenRounds:3, weakDefDownRounds:0, weakDebuff:0.40,
   staggerRequired:{normal:3,swift:3,armored:4,boss:5},
   breakRounds:1, breakSkips:1, oneMorePerBreak:1,
   weakLightGain:1, guardMultiplier:0.65,guardRounds:1,
@@ -81,6 +90,17 @@ function tbWeakHit(i,e,damage){
  if(!e.weakRevealed){e.weakRevealed=true;logBattle(`${e.name}の弱点を発見：${tbColorName(e.weakColor)}`);}
  t.light=Math.min(TB_BALANCE.maxLight,t.light+TB_WEAK_BALANCE.weakLightGain);
  if(e.hp<=0)return; // Killing blow needs no break or extra action.
+ // Ver.1.09.3.1: 弱点ヒットで弱体化を付ける（更新制・重ねがけなし）。
+ // 付けた瞬間だけログに出す（更新時は出さない＝ログが流れないように）。
+ const wasWeakened=(e.weakenRounds||0)>0,wasDefDown=(e.defDownRounds||0)>0;
+ if(TB_WEAK_BALANCE.weakWeakenRounds>0){e.weakenRounds=TB_WEAK_BALANCE.weakWeakenRounds;e.weakDownRounds=TB_WEAK_BALANCE.weakWeakenRounds;}
+ if(TB_WEAK_BALANCE.weakDefDownRounds>0)e.defDownRounds=TB_WEAK_BALANCE.weakDefDownRounds;
+ if((TB_WEAK_BALANCE.weakWeakenRounds>0&&!wasWeakened)||(TB_WEAK_BALANCE.weakDefDownRounds>0&&!wasDefDown)){
+  const parts=[];
+  if(TB_WEAK_BALANCE.weakWeakenRounds>0)parts.push(`攻撃低下 ${TB_WEAK_BALANCE.weakWeakenRounds}ラウンド`);
+  if(TB_WEAK_BALANCE.weakDefDownRounds>0)parts.push(`防御低下 ${TB_WEAK_BALANCE.weakDefDownRounds}ラウンド`);
+  logBattle(`${e.name}が弱体化：${parts.join('・')}`);
+ }
  if(tbIsBroken(e))return; // Cannot stagger again during an active break.
  e.stagger=Math.min(e.staggerMax,e.stagger+1);
  logBattle(`${e.name}に弱点攻撃！ ほころび ${e.stagger}/${e.staggerMax}、灯火+1`);
