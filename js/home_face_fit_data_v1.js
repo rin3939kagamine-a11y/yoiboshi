@@ -472,5 +472,10 @@ window.YOI_HOME_FACE_FIT={
 "assets/UNIT_ART/nemu_stream.webp":[0.5127, 0.1055, 0.125, 0.005, 0.39],
 "assets/UNIT_ART/miku_zakka.webp":[0.5, 0.0931, 0.1094, 0.005, 0.35],
 "assets/UNIT_ART/maki_boutique.webp":[0.4648, 0.1074, 0.1263, 0.007, 0.375],
-"assets/UNIT_ART/yu_denim.webp":[0.4741, 0.1078, 0.1296, 0.007, 0.405]
+"assets/UNIT_ART/yu_denim.webp":[0.4741, 0.1078, 0.1296, 0.007, 0.405],
+"assets/UNIT_ART/hibari_cabin.webp":[0.483, 0.095, 0.09, 0.013, 0.44],
+"assets/UNIT_ART/soyoka_cove.webp":[0.482, 0.101, 0.092, 0.008, 0.375],
+"assets/UNIT_ART/temari_night.webp":[0.51, 0.112, 0.093, 0.012, 0.378],
+"assets/UNIT_ART/izumi_stamp.webp":[0.48, 0.1, 0.09, 0.005, 0.352],
+"assets/UNIT_ART/mafuyu_harbor.webp":[0.5, 0.099, 0.098, 0.018, 0.392],
 };
