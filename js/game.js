@@ -4646,6 +4646,10 @@ function levelMax(id){
   S.gold-=cost;d.lv=to;persist();render();toast(`Lv.${before} → Lv.${to} に一括育成（◈ ${cost}）`);
 }
 function limitBreak(id){const d=data(id);if(!d||d.lb>=7||d.copies<=0)return;d.copies--;d.lb++;persist();render();toast(`${d.lb}回目の限界突破！${d.lb>=4?' スキル強化解放！':''}`)}
+// Ver.1.09.3.8: ガチャで同じユニットを引いたら、その場で自動合成して上限レベルを上げる。
+// lb が最大(7)のときだけ従来どおり copies として残す（上限はもう上がらない）。
+function applyGachaDuplicate(id){const d=data(id);if(!d)return {id,isCopy:true};const lbB=d.lb||0,capB=levelCapFor(d);if(lbB<7){d.lb=lbB+1;return {id,isCopy:true,capUp:true,lbBefore:lbB,lbAfter:d.lb,capBefore:capB,capAfter:levelCapFor(d)}}d.copies=(d.copies||0)+1;return {id,isCopy:true,capMax:true,lbBefore:lbB,lbAfter:lbB,capBefore:capB,capAfter:capB}}
+function revertGachaDuplicate(result){const d=data(result&&result.id);if(!d)return;if(result.capUp)d.lb=Math.max(0,(d.lb||0)-1);else if(result.isCopy)d.copies=Math.max(0,(d.copies||0)-1)}
 function summonHero(){
  const mode=gachaMode==='new19'?'new19':gachaMode!=='normal'&&pickupActive(gachaMode)?gachaMode:'normal';
  const label=mode==='normal'?'通常募集':mode==='new19'?'新ヒロイン19人募集':'期間限定ピックアップ';
@@ -4721,14 +4725,14 @@ function trialNagiRecruit(){
   // Provisional, non-monetized onboarding gacha only. One new version, no rerolls.
   S.nagiTrial=true;
   const id=R2SR('nagi_dusk'),d=data(id);
-  if(d){d.copies++;drawResults=[{id,isCopy:true}]}else{S.owned[id]={lv:newCardJoinLv(),aff:isHero(unit(id)?.person)?heroAff(unit(id).person):0,lb:0,copies:0};drawResults=[{id,isCopy:false}]}
+  if(d){drawResults=[applyGachaDuplicate(id)]}else{S.owned[id]={lv:newCardJoinLv(),aff:isHero(unit(id)?.person)?heroAff(unit(id).person):0,lb:0,copies:0};drawResults=[{id,isCopy:false}]}
   S.selected=id;S.pulls++;persist();render();toast('新しい仲間・白峰 凪が加入しました');
 }
 function trialReinaRecruit(){
  if(S.reinaTrial)return toast('玲奈のお試し募集は完了しています');
  S.reinaTrial=true;
  const id=R2SR('reina_daily'),d=data(id);
- if(d){d.copies++;drawResults=[{id,isCopy:true}]}
+ if(d){drawResults=[applyGachaDuplicate(id)]}
  else{S.owned[id]={lv:newCardJoinLv(),aff:isHero(unit(id)?.person)?heroAff(unit(id).person):0,lb:0,copies:0};drawResults=[{id,isCopy:false}]}
  S.selected=id;S.pulls++;persist();render();toast('新しい仲間・黒瀬 玲奈が加入しました');
 }
@@ -4736,7 +4740,7 @@ function trialAkaneRecruit(){
  if(S.akaneTrial||data(R2SR('akane_daily')))return toast('朱音は加入済みです。お試し募集はできません');
  S.akaneTrial=true;
  const id=R2SR('akane_daily'),d=data(id);
- if(d){d.copies++;drawResults=[{id,isCopy:true}]}
+ if(d){drawResults=[applyGachaDuplicate(id)]}
  else{S.owned[id]={lv:newCardJoinLv(),aff:isHero(unit(id)?.person)?heroAff(unit(id).person):0,lb:0,copies:0};drawResults=[{id,isCopy:false}]}
  S.selected=id;S.pulls++;persist();render();toast('新しい仲間・藤崎 朱音が加入しました');
 }
@@ -4744,7 +4748,7 @@ function trialAoiRecruit(){
  if(S.aoiTrial||data(R2SR('aoi_daily')))return toast('葵は加入済みです。お試し募集はできません');
  S.aoiTrial=true;
  const id=R2SR('aoi_daily'),d=data(id);
- if(d){d.copies++;drawResults=[{id,isCopy:true}]}
+ if(d){drawResults=[applyGachaDuplicate(id)]}
  else{S.owned[id]={lv:newCardJoinLv(),aff:isHero(unit(id)?.person)?heroAff(unit(id).person):0,lb:0,copies:0};drawResults=[{id,isCopy:false}]}
  S.selected=id;S.pulls++;persist();render();toast('新しい仲間・瀬名 葵が加入しました');
 }
@@ -4752,13 +4756,13 @@ function trialChinatsuRecruit(){
  if(S.chinatsuTrial)return toast('千夏のお試し募集は完了しています');
  S.chinatsuTrial=true;
  const id=R2SR('chinatsu_daily'),d=data(id);
- if(d){d.copies++;drawResults=[{id,isCopy:true}]}
+ if(d){drawResults=[applyGachaDuplicate(id)]}
  else{S.owned[id]={lv:newCardJoinLv(),aff:isHero(unit(id)?.person)?heroAff(unit(id).person):0,lb:0,copies:0};drawResults=[{id,isCopy:false}]}
  S.selected=id;S.pulls++;persist();render();toast('新しい仲間・篠原 千夏が加入しました');
 }
 function pull(n){if(document.getElementById('recruit-reveal'))return;if(![1,10].includes(n))return;const cost=n===10?GACHA_CONFIG.TEN_COST:GACHA_CONFIG.ONE_COST;if(S.gems<cost)return toast('星晶石が足りません');AudioDirector.sfx('gacha');const snap={gems:S.gems,pulls:S.pulls,pity:S.gachaPity,streak:S.gachaSrStreak,owned:JSON.stringify(S.owned)};const firstTen=n===10&&(S.pulls||0)<10;
-try{S.gems-=cost;drawResults=[];for(let i=0;i<n;i++){S.pulls++;const u=drawNormalGachaUnit();const d=data(u.id);if(d){d.copies++;drawResults.push({id:u.id,isCopy:true})}else{S.owned[u.id]={lv:newCardJoinLv(),aff:isHero(u.person)?heroAff(u.person):0,lb:0,copies:0};drawResults.push({id:u.id,isCopy:false})}}
-if(firstTen){const hasHigh=drawResults.some(r=>{const u=unit(r.id);return u&&(u.rarity==='SSR'||u.rarity==='UR')});if(!hasHigh){const ssrPool=availableNormalPool().filter(u=>u.rarity==='SSR');if(ssrPool.length){let idx=-1;for(let i=drawResults.length-1;i>=0;i--){const u=unit(drawResults[i].id);if(u&&u.rarity==='R'){idx=i;break}}if(idx<0)idx=drawResults.length-1;const old=drawResults[idx];if(old.isCopy){const od=data(old.id);if(od)od.copies--;}else{delete S.owned[old.id];}const nu=ssrPool[Math.floor(Math.random()*ssrPool.length)];const nd=data(nu.id);if(nd){nd.copies++;drawResults[idx]={id:nu.id,isCopy:true};}else{S.owned[nu.id]={lv:newCardJoinLv(),aff:isHero(nu.person)?heroAff(nu.person):0,lb:0,copies:0};drawResults[idx]={id:nu.id,isCopy:false};}}}}
+try{S.gems-=cost;drawResults=[];for(let i=0;i<n;i++){S.pulls++;const u=drawNormalGachaUnit();const d=data(u.id);if(d){drawResults.push(applyGachaDuplicate(u.id))}else{S.owned[u.id]={lv:newCardJoinLv(),aff:isHero(u.person)?heroAff(u.person):0,lb:0,copies:0};drawResults.push({id:u.id,isCopy:false})}}
+if(firstTen){const hasHigh=drawResults.some(r=>{const u=unit(r.id);return u&&(u.rarity==='SSR'||u.rarity==='UR')});if(!hasHigh){const ssrPool=availableNormalPool().filter(u=>u.rarity==='SSR');if(ssrPool.length){let idx=-1;for(let i=drawResults.length-1;i>=0;i--){const u=unit(drawResults[i].id);if(u&&u.rarity==='R'){idx=i;break}}if(idx<0)idx=drawResults.length-1;const old=drawResults[idx];if(old.isCopy){revertGachaDuplicate(old)}else{delete S.owned[old.id];}const nu=ssrPool[Math.floor(Math.random()*ssrPool.length)];const nd=data(nu.id);if(nd){drawResults[idx]=applyGachaDuplicate(nu.id);}else{S.owned[nu.id]={lv:newCardJoinLv(),aff:isHero(nu.person)?heroAff(nu.person):0,lb:0,copies:0};drawResults[idx]={id:nu.id,isCopy:false};}}}}
 if(n===10&&S.onboarding&&S.onboarding.enabled&&!S.onboarding.introPull)S.onboarding.introPull=true;
 }catch(e){S.gems=snap.gems;S.pulls=snap.pulls;S.gachaPity=snap.pity;S.gachaSrStreak=snap.streak;try{S.owned=JSON.parse(snap.owned);}catch(_){}drawResults=[];persist();render();return toast('募集でエラーが発生しました。星晶石は戻されました');}
 persist();render();openRecruitReveal(drawResults.slice());}
@@ -4776,10 +4780,15 @@ function openRecruitReveal(results){
  document.body.appendChild(root);root.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();skipRecruitReveal()}});
  root.tabIndex=-1;renderRecruitReveal();root.focus();
 }
-function recruitCardMarkup(result){const u=unit(result.id),p=person(u);return `<article class="recruit-stagecard v024-stagecard ${unitHasScene(u)?'unit-full-illustration':''}"><div class="v024-reveal-flare" aria-hidden="true"></div>${urRevealMedia(u)}<div class="detail"><span class="recruit-rarity">${u.rarity}</span><b>${esc(p.name)}</b><small>${esc(u.title)} ｜ ${result.isCopy?'重複（限界突破素材）':'新しい仲間'}</small><p class="v016-recruit-effects">${esc(u.s[0])}：${esc(skillDescription(u,0,skillRank(u.id)))}<br>${esc(u.s[1])}：${esc(skillDescription(u,1,skillRank(u.id)))}<br>特性：${esc(passiveDescription(u))}</p></div></article>`}
-function recruitSummaryMarkup(results){return `<div class="recruit-all-grid" aria-label="${results.length}件の募集結果">${results.map(r=>{const u=unit(r.id);return `<div class="recruit-mini-card" style="--mini-color:${rarityColor(u.rarity)}"><img src="${unitCardArt(u)}" class="${unitHasScene(u)?'unit-card-scene':''}" alt="${esc(person(u).name)}"><b>${u.rarity} ${esc(person(u).name)}</b><small>${r.isCopy?'重複':'新加入'}</small></div>`}).join('')}</div>`}
+function recruitCardMarkup(result){const u=unit(result.id),p=person(u);const status=result.capUp?`自動合成で上限レベルアップ`:result.capMax?'重複（上限レベルは最大です）':result.isCopy?'重複':'新しい仲間';const capLine=result.capUp?`<span class="recruit-capup-badge">上限レベルアップ</span><small class="recruit-capup-line">上限 Lv.${result.capBefore} → Lv.${result.capAfter}（限界突破 ${result.lbAfter} / 7）</small>`:result.capMax?`<span class="recruit-capmax-badge">上限レベル MAX</span>`:'';return `<article class="recruit-stagecard v024-stagecard ${unitHasScene(u)?'unit-full-illustration':''}"><div class="v024-reveal-flare" aria-hidden="true"></div>${urRevealMedia(u)}<div class="detail"><span class="recruit-rarity">${u.rarity}</span><b>${esc(p.name)}</b><small>${esc(u.title)} ｜ ${status}</small>${capLine}</div></article>`}
+function recruitSummaryMarkup(results){return `<div class="recruit-all-grid" aria-label="${results.length}件の募集結果">${results.map(r=>{const u=unit(r.id);const st=r.capUp?{t:`上限UP Lv.${r.capAfter}`,c:'mini-capup'}:r.capMax?{t:'上限MAX',c:'mini-capmax'}:r.isCopy?{t:'重複',c:''}:{t:'新加入',c:''};return `<div class="recruit-mini-card" data-rarity="${u.rarity}" role="button" tabindex="0" title="押すと詳細が見られます" onclick="openRecruitUnitDetail('${u.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRecruitUnitDetail('${u.id}')}" style="--mini-color:${rarityColor(u.rarity)}"><img src="${unitCardArt(u)}" class="${unitHasScene(u)?'unit-card-scene':''}" alt="${esc(person(u).name)}"><b>${u.rarity} ${esc(person(u).name)}</b><small class="${st.c}">${st.t}</small></div>`}).join('')}</div>`}
+// Ver.1.09.3.8: 結果一覧のカードを押したときの詳細（出現画面の上に重ねて出す。閉じれば結果に戻る）
+function recruitResultFor(id){if(typeof recruitPresentation==='undefined'||!recruitPresentation||!Array.isArray(recruitPresentation.results))return null;for(let i=recruitPresentation.results.length-1;i>=0;i--){if(recruitPresentation.results[i].id===id)return recruitPresentation.results[i]}return null}
+function recruitUnitDetailMarkup(id){const u=unit(id);if(!u)return '';const p=person(u),d=data(id),rank=d?skillRank(id):0,cap=d?levelCapFor(d):30,st=d?unitPower(id):null,r=recruitResultFor(id);const rLabel=r?(r.capUp?`<span class="recruit-capup-badge">上限レベルアップ（上限 Lv.${r.capBefore} → Lv.${r.capAfter}）</span>`:r.capMax?'<span class="recruit-capmax-badge">上限レベル MAX</span>':r.isCopy?'<span class="recruit-detail-state">重複</span>':'<span class="recruit-detail-state new">新しい仲間</span>'):'';return `<div class="recruit-detail-panel" role="document"><button type="button" class="recruit-detail-close" onclick="closeRecruitUnitDetail()" aria-label="詳細を閉じる">×</button><img class="recruit-detail-art" src="${unitCardArt(u)}" alt="${esc(p.name)}のイラスト"><div class="recruit-detail-head"><span class="recruit-rarity">${u.rarity}</span><span class="recruit-detail-role">${ROLES[u.role].name}</span>${rLabel}</div><h3>${esc(p.name)}</h3><p class="recruit-detail-title">${esc(u.title)}</p><p class="recruit-detail-status">${d?`所持中 · Lv.${d.lv} / 上限 Lv.${cap} · 限界突破 ${d.lb||0} / 7`:'未所持'}</p>${st?`<div class="recruit-detail-stats"><span>HP <b>${st.hp}</b></span><span>攻撃 <b>${st.atk}</b></span><span>防御 <b>${st.def}</b></span></div>`:''}<div class="recruit-detail-skills">${u.s.map((name,i)=>`<p><b>${esc(name)}</b><br>${esc(skillDescription(u,i,rank))}</p>`).join('')}<p><b>特性：${esc(unitPassive(u).name)}</b><br>${esc(passiveDescription(u))}</p></div><button type="button" class="btn primary recruit-detail-back" onclick="closeRecruitUnitDetail()">結果に戻る</button></div>`}
+function openRecruitUnitDetail(id){const root=$('recruit-reveal');if(!root||!unit(id))return;closeRecruitUnitDetail();const ov=document.createElement('div');ov.id='recruit-unit-detail';ov.className='recruit-unit-detail';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','ユニット詳細');ov.innerHTML=recruitUnitDetailMarkup(id);ov.addEventListener('click',function(e){if(e.target===ov)closeRecruitUnitDetail()});ov.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeRecruitUnitDetail()}});root.appendChild(ov);const btn=ov.querySelector('.recruit-detail-close');if(btn)btn.focus()}
+function closeRecruitUnitDetail(){const ov=$('recruit-unit-detail');if(ov)ov.remove()}
 function renderRecruitReveal(){const state=recruitPresentation,root=$('recruit-reveal');if(!root||!state)return;const index=state.index,all=index>=state.results.length, r=!all&&index>=0?state.results[index]:null,rar=r?unit(r.id).rarity:'';root.dataset.rarity=rar;const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- root.innerHTML=`<div class="recruit-box v024-recruit-box"><div class="v024-summon-circles" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="caption">✦ YOIBOSHI CONTRACT · STELLAR RECRUIT ✦</div><h2>${all?'募集結果一覧':index<0?'星灯の契約':'新たな出会い'}</h2>${all?recruitSummaryMarkup(state.results):index<0?`<div class="recruit-spark v024-recruit-spark" aria-hidden="true"><span class="v024-spark-orbit">✦</span>✧</div><p>星灯の輝きが、あなたと仲間を結びます。</p>`:recruitCardMarkup(r)}<p class="recruit-progress" aria-live="polite">${all?`${state.results.length}件の結果を確認できます`:index<0?`募集 ${state.results.length}回・演出を省略できます`:`${index+1} / ${state.results.length}`}</p><div class="recruit-reveal-actions">${all?`<button type="button" onclick="closeRecruitReveal()">結果を閉じる</button>`:`<button type="button" onclick="nextRecruitReveal()">${index<0?'結果を見る':index===state.results.length-1?'一覧を見る':'次の仲間へ'}</button><button type="button" class="secondary" onclick="skipRecruitReveal()">演出を省略</button>`}</div></div>`;
+ root.innerHTML=`<div class="recruit-box v024-recruit-box"><div class="v024-summon-circles" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="caption">✦ YOIBOSHI CONTRACT · STELLAR RECRUIT ✦</div><h2>${all?'募集結果一覧':index<0?'星灯の契約':'新たな出会い'}</h2>${all?recruitSummaryMarkup(state.results):index<0?`<div class="recruit-spark v024-recruit-spark" aria-hidden="true"><span class="v024-spark-orbit">✦</span>✧</div><p>星灯の輝きが、あなたと仲間を結びます。</p>`:recruitCardMarkup(r)}<p class="recruit-progress" aria-live="polite">${all?`${state.results.length}件の結果・カードを押すと詳細が見られます`:index<0?`募集 ${state.results.length}回・演出を省略できます`:`${index+1} / ${state.results.length}`}</p><div class="recruit-reveal-actions">${all?`<button type="button" onclick="closeRecruitReveal()">結果を閉じる</button>`:`<button type="button" onclick="nextRecruitReveal()">${index<0?'結果を見る':index===state.results.length-1?'一覧を見る':'次の仲間へ'}</button><button type="button" class="secondary" onclick="skipRecruitReveal()">演出を省略</button>`}</div></div>`;
 }
 function nextRecruitReveal(){if(!recruitPresentation)return;recruitPresentation.index++;renderRecruitReveal()}
 function skipRecruitReveal(){if(!recruitPresentation)return;recruitPresentation.index=recruitPresentation.results.length;renderRecruitReveal()}
@@ -5761,7 +5770,7 @@ function defeatCapped(){try{return !!(S.party&&S.party.length&&S.party.every(id=
 // Ver.1.09.3（クロード任意案を本人の指示で採用）: ガチャで新しく引いたカードは編成の平均Lv-2で加入する。
 // 編成平均は partyAvgLv()（編成の所持Lvの平均・四捨五入）。下限1、上限は新規カードのレベル上限30。
 // 重複（既存カードの copies 加算）には触れない。チケット・試遊加入などガチャ以外は対象外。
-function newCardJoinLv(){return Math.max(1,Math.min(30,partyAvgLv()-2))}
+function newCardJoinLv(){return 1}
 function partyAvgLv(){try{const ids=(S.party||[]).filter(id=>S.owned&&S.owned[id]);if(!ids.length)return 0;return Math.round(ids.reduce((a,id)=>a+((S.owned[id]&&S.owned[id].lv)||1),0)/ids.length);}catch(_){return 0}}
 function defeatResultMarkup(){const d=defeatResult;if(!d)return '';
  return `<div class="df-overlay" role="dialog" aria-modal="true" aria-label="敗北"><style>

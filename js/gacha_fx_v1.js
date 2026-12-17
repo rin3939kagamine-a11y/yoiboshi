@@ -12,7 +12,9 @@
    M6 フレアと粒子に、そのユニットの灯の色（unit.color）を混ぜる
    H1 URは urRevealMedia の受け口の絵の上に、光の帯と瞬く星を重ねる（新規の動画素材は作らない）
    H2 声が登録済みのキャラは、出現時に既存のホームボイス1本目を鳴らす
-   既存の gacha_star_v1.js と同じ流儀で、出現画面の表示関数を包んで後処理する。 */
+   既存の gacha_star_v1.js と同じ流儀で、出現画面の表示関数を包んで後処理する。
+   Ver.1.09.3.8 追加: 項目5 結果一覧で SSR/UR 全体にキラキラ（星＋発光、URは強め）。
+   あわせて UR の光の重ねの高さを、出現カード拡大後の画像高さに合わせた。 */
 (function(){
   'use strict';
   if (typeof renderRecruitReveal !== 'function') return;
@@ -171,8 +173,8 @@
       '.recruit-reveal .recruit-stagecard img.gachafx-chibi{width:34%;max-width:150px;height:auto;background:transparent;object-fit:contain}',
       '@keyframes gachafxChibiIn{0%{transform:translateY(26px) scale(.7);opacity:0}18%{transform:translateY(0) scale(1);opacity:1}30%{transform:rotate(-4deg)}42%{transform:rotate(4deg) translateY(-6px)}54%{transform:rotate(-3deg)}66%{transform:rotate(0deg)}100%{transform:rotate(0deg);opacity:1}}',
       /* H1 URの光の重ね */
-      '.gachafx-urfx{position:absolute;left:0;right:0;top:0;height:min(37vh,265px);z-index:3;pointer-events:none;overflow:hidden}',
-      '.unit-full-illustration .gachafx-urfx{height:min(51vh,600px)}',
+      '.gachafx-urfx{position:absolute;left:0;right:0;top:0;height:min(48vh,380px);z-index:3;pointer-events:none;overflow:hidden}',
+      '.unit-full-illustration .gachafx-urfx{height:min(58vh,640px)}',
       '.gachafx-urfx:before{content:"";position:absolute;inset:-30% -70%;background:linear-gradient(105deg,transparent 42%,rgba(255,244,200,.34) 50%,transparent 58%);animation:gachafxSweep 3.4s ease-in-out infinite}',
       '.gachafx-urfx:after{content:"";position:absolute;left:50%;top:-12%;width:46%;height:130%;transform:translateX(-50%);background:linear-gradient(to bottom,rgba(255,230,160,.30),transparent 75%);animation:gachafxBeam 2.8s ease-in-out infinite}',
       '@keyframes gachafxSweep{0%,55%{transform:translateX(-62%)}88%,100%{transform:translateX(62%)}}',
@@ -186,7 +188,12 @@
       '.recruit-mini-card.gachafx-isnew small{color:#e0497a;font-weight:800}',
       '.recruit-mini-card.gachafx-isnew:after{content:"NEW";position:absolute;top:4px;left:4px;background:linear-gradient(110deg,#ff5f8f,#ffb84d);color:#fff;font-size:9px;font-weight:900;letter-spacing:.08em;padding:2px 6px;border-radius:999px}',
       '.recruit-mini-card{position:relative}',
-      '@media (prefers-reduced-motion: reduce){.gachafx-star,.gachafx-p,.gachafx-chibi,.gachafx-urfx:before,.gachafx-urfx:after,.gachafx-urtw,.gachafx-lampflare{animation:none!important}}'
+      /* 項目5(Ver.1.09.3.8): 結果一覧で SSR/UR のカードをキラキラさせる（URは強め） */
+      '.gachafx-tw{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff7dd;box-shadow:0 0 9px 3px var(--mini-color,#ffd98a);opacity:0;pointer-events:none;animation:gachafxTwinkle 1.7s ease-in-out infinite}',
+      '.recruit-mini-card.gachafx-sparkle-ssr{box-shadow:0 0 0 1px #cfa4f2,0 0 14px #b783ee66}',
+      '.recruit-mini-card.gachafx-sparkle-ur{box-shadow:0 0 0 2px #ffd98a,0 0 24px #f4b84f99;animation:gachafxUrGlow 1.6s ease-in-out infinite alternate}',
+      '@keyframes gachafxUrGlow{0%{box-shadow:0 0 0 2px #ffd98a,0 0 14px #f4b84f66}100%{box-shadow:0 0 0 2px #ffe9b0,0 0 30px #f4b84fb8}}',
+      '@media (prefers-reduced-motion: reduce){.gachafx-star,.gachafx-p,.gachafx-chibi,.gachafx-urfx:before,.gachafx-urfx:after,.gachafx-urtw,.gachafx-lampflare,.gachafx-tw,.recruit-mini-card.gachafx-sparkle-ur{animation:none!important}}'
     ].join('');
     document.head.appendChild(st);
   }
@@ -449,6 +456,21 @@
       if (res){
         if (best && rarityOf(res) === best && (RANK[best] || 0) >= 2) el.classList.add('gachafx-best');
         if (!res.isCopy) el.classList.add('gachafx-isnew');
+        /* 項目5: SSR/UR 全体にキラキラ（最高レア強調とは別。URは星が多く発光も強め） */
+        var rr = rarityOf(res);
+        if ((rr === 'SSR' || rr === 'UR') && !reduced()){
+          el.classList.add(rr === 'UR' ? 'gachafx-sparkle-ur' : 'gachafx-sparkle-ssr');
+          var twN = rr === 'UR' ? 6 : 4;
+          for (var t = 0; t < twN; t++){
+            var tw = document.createElement('i');
+            tw.className = 'gachafx-tw';
+            tw.setAttribute('aria-hidden', 'true');
+            tw.style.left = (6 + Math.random() * 86) + '%';
+            tw.style.top = (5 + Math.random() * 55) + '%';
+            tw.style.animationDelay = (Math.random() * 1.5).toFixed(2) + 's';
+            el.appendChild(tw);
+          }
+        }
       }
     }
     if (best && (RANK[best] || 0) >= 3) chime(best);
