@@ -3256,3 +3256,49 @@ body:has(.qmap-sheet) .topbar,body:has(.qmap-sheet) .topbar *{pointer-events:non
 
 .gacha-v030-unit-item.unseen{border-style:dashed}
 .gacha-v030-unit-item.unseen img{filter:brightness(0);opacity:.5}
+
+/* ==== Ver.1.09.3.8 ガチャ出現画面の拡大・名前表示・上限レベルアップ表示・詳細パネル ==== */
+/* 項目2・7: 出現画面のカード絵と名前を大きく目立たせる */
+.recruit-reveal .recruit-box{width:min(700px,100%)}
+.recruit-reveal .recruit-stagecard{width:min(340px,88vw)}
+.recruit-reveal .recruit-stagecard img{height:min(48vh,380px)}
+.recruit-reveal .recruit-stagecard.unit-full-illustration{width:min(700px,94vw)}
+.recruit-reveal .recruit-stagecard.unit-full-illustration img{height:min(58vh,640px)}
+.recruit-reveal .recruit-stagecard .detail{padding:12px 16px 16px}
+.recruit-reveal .recruit-stagecard .detail b{font-size:clamp(23px,6.6vw,28px);line-height:1.3;letter-spacing:.02em}
+.recruit-reveal .recruit-stagecard .detail small{font-size:13.5px}
+.recruit-reveal .recruit-stagecard .recruit-rarity{font-size:13px;padding:5px 14px}
+/* 項目1: 上限レベルアップの表示 */
+.recruit-capup-badge{display:inline-block;margin-top:8px;padding:5px 14px;border-radius:999px;background:linear-gradient(110deg,#ffb84d,#ff7847);color:#fff;font-weight:900;font-size:13.5px;letter-spacing:.06em;box-shadow:0 0 16px #ff9a3c99}
+.recruit-capup-line{display:block;margin-top:5px;color:#b45f06;font-weight:700;font-size:12.5px}
+.recruit-capmax-badge{display:inline-block;margin-top:8px;padding:5px 14px;border-radius:999px;background:#e8e4da;color:#7a6a45;font-weight:900;font-size:13px;letter-spacing:.06em;border:1px solid #c9b98a}
+/* 項目2: 結果一覧のカードを大きくする */
+.recruit-all-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px}
+.recruit-mini-card{cursor:pointer}
+.recruit-mini-card img{aspect-ratio:4/5}
+.recruit-mini-card b{font-size:13.5px;margin:6px 8px 0}
+.recruit-mini-card small{font-size:11.5px;margin:2px 8px 8px}
+.recruit-mini-card small.mini-capup{color:#d95f02;font-weight:900}
+.recruit-mini-card small.mini-capmax{color:#7a6a45;font-weight:800}
+@media(max-width:520px){.recruit-all-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:56vh}}
+/* 項目4: SSR/UR（シーン絵）は画像が名前を隠していたため、一覧では R/SR と同じく画像の下に名前を出す */
+.recruit-mini-card img.unit-card-scene{height:auto!important}
+/* 項目3: 結果一覧から開くユニット詳細パネル（出現画面の上に重ねる） */
+.recruit-unit-detail{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(8,10,26,.74);padding:14px}
+.recruit-detail-panel{position:relative;background:#fdfdff;color:#293b5a;border-radius:18px;width:100%;max-width:430px;max-height:94%;overflow:auto;padding:16px;text-align:left;box-shadow:0 24px 70px #000a}
+.recruit-detail-close{position:absolute;top:8px;right:8px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:#293b5a;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.recruit-detail-art{width:100%;height:min(38vh,320px);object-fit:cover;object-position:center 16%;border-radius:12px;display:block}
+.recruit-detail-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.recruit-detail-head .recruit-rarity{margin:0}
+.recruit-detail-role{font-weight:800;color:#53677d;font-size:13px}
+.recruit-detail-state{font-weight:900;font-size:12.5px;color:#53677d}
+.recruit-detail-state.new{color:#e0497a}
+.recruit-detail-panel h3{font-size:23px;margin:8px 0 2px}
+.recruit-detail-title{color:#65718b;font-size:13.5px;margin:0}
+.recruit-detail-status{font-weight:800;font-size:13.5px;margin:8px 0 0}
+.recruit-detail-stats{display:flex;gap:8px;margin-top:10px}
+.recruit-detail-stats span{flex:1;background:#eef2fb;border-radius:10px;padding:7px 10px;font-size:12px;color:#53677d}
+.recruit-detail-stats b{display:block;font-size:16px;color:#293b5a}
+.recruit-detail-skills{margin-top:12px;font-size:13.5px;line-height:1.55}
+.recruit-detail-skills p{margin:0 0 9px;background:#f6f4ee;border-radius:10px;padding:9px 11px}
+.recruit-detail-back{width:100%;margin-top:4px}
