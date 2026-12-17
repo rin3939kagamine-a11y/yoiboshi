@@ -1064,6 +1064,12 @@ body:has(.chapter-story-v071) .bottomnav{display:none!important}
 .qmap-step-line{display:block;width:min(10vw,66px);height:3px;border-radius:999px;background:#dce6f1}
 .qmap-card-note{margin:0;font-size:12px;line-height:1.7;color:#63748d;background:#f7faff;border:1px solid #e6eef8;padding:10px 12px;border-radius:14px}
 .qmap-card-note.warn{background:#fff6ef;border-color:#f3d7c4;color:#a15f42}
+.qmap-weak-chip{display:inline-block;padding:0 10px;border-radius:999px;font-size:12px;font-weight:900;border:1px solid transparent;vertical-align:baseline}
+.qmap-weak-red{background:#fde8ea;color:#b03040;border-color:#f0bcc3}
+.qmap-weak-blue{background:#e5f0fe;color:#2f66b0;border-color:#bcd8f6}
+.qmap-weak-yellow{background:#fdf3d0;color:#8a6d1a;border-color:#ecd894}
+.qmap-weak-green{background:#e3f5e8;color:#2e7d46;border-color:#b9e4c6}
+.qmap-weak-white{background:#f2f4f8;color:#5a6a7d;border-color:#d3dce5}
 .qmap-card-subactions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .qmap-card-subactions .btn{padding:10px 8px;font-size:12px}
 .qmap-sheet-footer{padding:14px 16px 16px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 22%)}

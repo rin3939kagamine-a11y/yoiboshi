@@ -37,22 +37,22 @@ function tbColorForUnit(id){
  return canonicalHints[pid]||TB_WEAK_COLORS[tbHash(pid)%TB_WEAK_COLORS.length];
 }
 function tbColorName(id){return TB_WEAK_NAMES[id]||'?';}
+function tbQuestWeakColor(q){
+ // Ver.1.09.3.8: 弱点の統一（案A、本人の決定）。クエストごとに弱点色を1色に決める。
+ // 色はクエストIDの決定的ハッシュで割り当てるので、編成を変えても再挑戦しても
+ // そのクエストの弱点色は変わらない（クエスト画面の事前表示と必ず一致する）。
+ // 割り当ては q1〜q928 で各色およそ2割ずつ（実測: 赤186・青180・黄184・緑187・白191）。
+ // q1 の色は緑で、初期編成（赤・緑・黄・白の4人）のみるくが担当するため、
+ // 序盤の「2回弱点を突くまで倒れない」訓練クランプとも矛盾しない。
+ return TB_WEAK_COLORS[tbHash(String(q?.id||''))%TB_WEAK_COLORS.length];
+}
 function tbWeakInitWave(b,q){
- // Ver.1.09.3: 弱点の8割を編成の持ち色から決める（決定的ハッシュで毎回同じ結果）。
- // 当初は序盤（q1〜q6）だけだったが、本人の指示で全クエスト共通にした。弱点はこの関数が
- // 毎回決めるもので、固定の弱点を持つ敵はいないため、章が進んでも仕組みは破綻しない
- // （編成の色は最大4色。残り2割は持ち色以外から出すので、外の色も必ず混ざる）。
- const early=!!b.allies.length;
- const partyColors=early?[...new Set(b.allies.map(a=>tbColorForUnit(a.id)))]:[];
- const outsideColors=early?TB_WEAK_COLORS.filter(c=>!partyColors.includes(c)):[];
+ // Ver.1.09.3.8: そのクエストの全敵（全ウェーブ・ボス含む）の弱点色を
+ // tbQuestWeakColor の1色に統一する。旧仕様（編成色8割／編成外2割の
+ // 敵ごとの割り当てと、q1の味方色ローテーション）は廃止。
+ // 弱点の効果（弱体化・ほころび・BREAK）や敵の数値には触らない。
+ const weak=tbQuestWeakColor(q);
  b.enemies.forEach((e,i)=>{
-  const seed=`${q.id}/${b.wave}/${e.id}/${i}`;
-  let weak;
-  if(q.id==='q1'&&b.allies.length)weak=tbColorForUnit(b.allies[i%b.allies.length].id);
-  else if(early&&partyColors.length){
-   if(tbHash(seed+'/bias')%10<8||!outsideColors.length)weak=partyColors[tbHash(seed+'/pick')%partyColors.length];
-   else weak=outsideColors[tbHash(seed+'/pick')%outsideColors.length];
-  }else weak=TB_WEAK_COLORS[tbHash(seed)%TB_WEAK_COLORS.length];
   e.weakColor=weak;
   e.weakRevealed=!!b.investigation?.weakness;
   e.stagger=0;
