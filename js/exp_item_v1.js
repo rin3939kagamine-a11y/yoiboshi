@@ -142,6 +142,11 @@
   function checkLoginBonus(){
     if(bonusChecked)return;
     if(typeof S==='undefined'||!S||!S.gameStarted)return;
+    // Ver.1.09.3.7: 新規開始のチュートリアル（オンボーディング）の間は出さない。
+    // 区切りは「最初の依頼クリアで進む stage='home'」以降とする。ホーム案内（'home'→'done'）は
+    // 「つづきから」の回では本体が出さない作りのため、そこを条件にすると再開した人が受け取れなくなる。
+    // オンボーディングの無い既存セーブ（enabled=false）には影響せず、区切りまでは判定を繰り返す。
+    try{var ob=S.onboarding;if(ob&&ob.enabled&&ob.stage!=='home'&&ob.stage!=='done')return;}catch(_){}
     if(document.getElementById('boot-loading'))return;
     // Ver.1.09.2.0: ホーム以外のメニュー画面でも受け取れるようにする（物語・戦闘・調査の最中は待つ）
     if(!(typeof view==='string'&&['home','story','city','roster','gacha','talk','records','training'].includes(view)))return;

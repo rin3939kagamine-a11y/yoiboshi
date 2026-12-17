@@ -2,6 +2,7 @@
  * 1) 画面が大きく切り替わった直後のタップを少しだけ無視する（台詞送りの連打が次の画面のボタンに当たるのを防ぐ）
  * 2) 調査の特技は、確認のためにもう一度押して使う
  * 3) 受け取れる報酬があるとき、下メニューの「ホーム」に印を付ける
+ * Ver.1.09.3.7: 3) のログインボーナス分は、チュートリアルの最初の依頼クリア（オンボーディングのホーム段階）以降だけ数える（本体の表示タイミングと揃える）
  */
 (function(){
  var GUARD_MS=600, guardUntil=0, lastSig='';
@@ -70,7 +71,7 @@
  function claimable(){
   var n=0;
   try{n+=achievementCounts().claimable||0;}catch(_){}
-  try{var lb=S.loginBonus,d=new Date(),today=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);if(S.gameStarted&&(!lb||lb.last!==today))n++;}catch(_){}
+  try{var lb=S.loginBonus,d=new Date(),today=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);if(S.gameStarted&&!(S.onboarding&&S.onboarding.enabled&&S.onboarding.stage!=='home'&&S.onboarding.stage!=='done')&&(!lb||lb.last!==today))n++;}catch(_){}
   return n;
  }
  function badge(){
