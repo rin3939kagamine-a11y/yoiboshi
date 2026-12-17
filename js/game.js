@@ -5770,7 +5770,7 @@ function defeatCapped(){try{return !!(S.party&&S.party.length&&S.party.every(id=
 // Ver.1.09.3（クロード任意案を本人の指示で採用）: ガチャで新しく引いたカードは編成の平均Lv-2で加入する。
 // 編成平均は partyAvgLv()（編成の所持Lvの平均・四捨五入）。下限1、上限は新規カードのレベル上限30。
 // 重複（既存カードの copies 加算）には触れない。チケット・試遊加入などガチャ以外は対象外。
-function newCardJoinLv(){return Math.max(1,Math.min(30,partyAvgLv()-2))}
+function newCardJoinLv(){return 1}
 function partyAvgLv(){try{const ids=(S.party||[]).filter(id=>S.owned&&S.owned[id]);if(!ids.length)return 0;return Math.round(ids.reduce((a,id)=>a+((S.owned[id]&&S.owned[id].lv)||1),0)/ids.length);}catch(_){return 0}}
 function defeatResultMarkup(){const d=defeatResult;if(!d)return '';
  return `<div class="df-overlay" role="dialog" aria-modal="true" aria-label="敗北"><style>
