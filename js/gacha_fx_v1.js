@@ -29,10 +29,10 @@
     UR: { n:10, color:'#ffffff', cls:'gs-rainbow', dur:[1.0,1.6] }
   };
   var PARTICLE_N = { R:6, SR:10, SSR:16, UR:26 };
-  /* H2: 声が登録済みの人物（home_voices_v1.js の17人＋ももか・みるく）。
-     17人は {id}_home_0.mp3、ももか・みるくは好感度段階つきの {id}_home_{stage}_0.mp3。 */
+  /* H2: 声が登録済みの人物（home_voices_v1.js の19人＋ももか・みるく）。
+     19人は {id}_home_0.mp3、ももか・みるくは好感度段階つきの {id}_home_{stage}_0.mp3。 */
   var VOICE_HOME0 = { yukari:1, aoi:1, akane:1, reina:1, nagi:1, chinatsu:1, hiyori:1,
-    koyori:1, suiran:1, cocoa:1, jun:1, yui:1, fumika:1, kyoko:1, ena:1, shio:1, noel:1 };
+    koyori:1, suiran:1, cocoa:1, jun:1, yui:1, fumika:1, kyoko:1, ena:1, shio:1, noel:1, makoto:1, shino:1 };
   var VOICE_STAGE0 = { momoka:1, milku:1 };
 
   var fxResults = null;      // この回の表示結果（M2並べ替え後）

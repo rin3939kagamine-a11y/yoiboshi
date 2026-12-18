@@ -1,4 +1,4 @@
-/* 宵星の契約者 ホームボイス v1（ゆかり・葵・朱音・玲奈・凪・千夏・ひより・こより・翠蘭・ここあ・ジュン・結衣・文香・響子・えな・しお・ノエル）
+/* 宵星の契約者 ホームボイス v1（ゆかり・葵・朱音・玲奈・凪・千夏・ひより・こより・翠蘭・ここあ・ジュン・結衣・文香・響子・えな・しお・ノエル・真琴・シノ）
  * ホーム画面で対象のキャラが表示されているとき、表示中のセリフに対応する声を鳴らす。
  * ももか・みるくボイスと同じ仕組み（単一プレイヤーで再生し、画面を離れたら止める）。
  * セリフの対応は、ホーム画面が実際に表示に使う並び（isHero なら homeWords、
@@ -9,7 +9,7 @@
   'use strict';
   var DIR = 'assets/audio/voice/';
   // 値は音声のあるセリフの本数。朱音は百合子登場後に4本目が増える。
-  var IDS = {yukari:3, aoi:3, akane:4, reina:3, nagi:3, chinatsu:3, hiyori:3, koyori:3, suiran:3, cocoa:3, jun:3, yui:3, fumika:3, kyoko:3, ena:3, shio:3, noel:3};
+  var IDS = {yukari:3, aoi:3, akane:4, reina:3, nagi:3, chinatsu:3, hiyori:3, koyori:3, suiran:3, cocoa:3, jun:3, yui:3, fumika:3, kyoko:3, ena:3, shio:3, noel:3, makoto:3, shino:3};
   var lastKey = '';
   function volume(){
     try{
