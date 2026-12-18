@@ -58,6 +58,8 @@ function tbWeakInitWave(b,q){
   e.stagger=0;
   e.staggerMax=q.id==='q1'&&b.wave===0&&i===0?2:(TB_WEAK_BALANCE.staggerRequired[e.kind]||TB_WEAK_BALANCE.staggerRequired.normal);
   e.breakUntil=0;e.breakSkips=0;e.guardingUntil=0;e.charged=false;e.intent='single';
+  // Ver.1.09.3.13: ボスの仕掛けの状態初期化（ボスのみ）。
+  if(e.kind==='boss'&&typeof tbBossInitEnemy==='function')tbBossInitEnemy(e);
  });
 }
 function tbWeakPlanRound(b){
@@ -101,6 +103,8 @@ function tbWeakHit(i,e,damage){
   if(TB_WEAK_BALANCE.weakDefDownRounds>0)parts.push(`防御低下 ${TB_WEAK_BALANCE.weakDefDownRounds}ラウンド`);
   logBattle(`${e.name}が弱体化：${parts.join('・')}`);
  }
+ // Ver.1.09.3.13: 溜め中のボスへの弱点ヒットは大技を遅らせる。
+ if(typeof tbBossOnWeakHit==='function')tbBossOnWeakHit(e);
  if(tbIsBroken(e))return; // Cannot stagger again during an active break.
  e.stagger=Math.min(e.staggerMax,e.stagger+1);
  logBattle(`${e.name}に弱点攻撃！ ほころび ${e.stagger}/${e.staggerMax}、灯火+1`);
@@ -108,6 +112,8 @@ function tbWeakHit(i,e,damage){
  if(b.qid==='q1'&&b.wave===0&&e===b.enemies[0])t.q1BreakSeen=true;
  e.stagger=0;e.breakUntil=t.round+TB_WEAK_BALANCE.breakRounds;e.breakSkips=TB_WEAK_BALANCE.breakSkips;
  e.intent='broken';logBattle(`${e.name}がブレイク！ 次の行動を阻止、被ダメージ増加`);
+ // Ver.1.09.3.13: 溜め中のボスをブレイクさせると大技は中止される。
+ if(typeof tbBossOnBreak==='function')tbBossOnBreak(e);
  const active=t.queue[0];
  if(active?.side==='ally'&&b.allies[active.i]?.hp>0){
   for(let n=0;n<TB_WEAK_BALANCE.oneMorePerBreak;n++)t.queue.splice(1,0,{side:'ally',i:active.i,bonus:true});
@@ -118,11 +124,11 @@ function tbEnemyIntentLabel(e){
  if(e.hp<=0)return '撃破';
  if(e.breakSkips>0)return 'ブレイク：行動不可';
  if(e.stunRounds>0)return '足止め：行動不可';
- return ({single:'通常攻撃',aoe:'全体攻撃',guard:'ガード',charge:'力を溜める',heavy:'強打',broken:'ブレイク：行動不可',stunned:'足止め：行動不可'})[e.intent]||'通常攻撃';
+ return ({single:'通常攻撃',aoe:'全体攻撃',guard:'ガード',charge:'力を溜める',heavy:'強打',bigcharge:'大技を溜めている',broken:'ブレイク：行動不可',stunned:'足止め：行動不可'})[e.intent]||'通常攻撃';
 }
 function tbEnemyStatusMarkup(e){
  const name=e.weakRevealed?tbColorName(e.weakColor):'?';
  const type=e.weakRevealed?`tb-color-${e.weakColor}`:'tb-unknown';
  const pct=Math.round(e.stagger/Math.max(1,e.staggerMax)*100);
- return `<div class="tb-extra"><span class="tb-weakness ${type}">弱点 ${name}</span><small class="tb-intent">予告：${tbEnemyIntentLabel(e)}</small><span class="tb-stagger-label">${tbIsBroken(e)?'BREAK!':'ほころび '+e.stagger+'/'+e.staggerMax}</span><span class="tb-stagger" role="progressbar" aria-label="ほころび" aria-valuenow="${e.stagger}" aria-valuemin="0" aria-valuemax="${e.staggerMax}"><i style="width:${pct}%"></i></span></div>`;
+ return `<div class="tb-extra"><span class="tb-weakness ${type}">弱点 ${name}</span>${e.kind==='boss'&&e.bigCharge>0?`<span class="tb-bigcharge">大技まで あと${e.bigCharge}</span>`:''}<small class="tb-intent">予告：${tbEnemyIntentLabel(e)}</small><span class="tb-stagger-label">${tbIsBroken(e)?'BREAK!':'ほころび '+e.stagger+'/'+e.staggerMax}</span><span class="tb-stagger" role="progressbar" aria-label="ほころび" aria-valuenow="${e.stagger}" aria-valuemin="0" aria-valuemax="${e.staggerMax}"><i style="width:${pct}%"></i></span></div>`;
 }
