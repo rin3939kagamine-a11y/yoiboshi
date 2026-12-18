@@ -2398,6 +2398,7 @@ body:has(.vn-story.chapter-story .story-scene.has-bg) .page {padding:0!important
 .tb-root .tb-color-green{color:#9be4a2}.tb-root .tb-color-white{color:#f5f8ff}.tb-root .tb-unknown{color:#d9dce7}
 .tb-root .tb-intent{font-weight:700;white-space:normal;overflow-wrap:anywhere;text-align:center}
 .tb-root .tb-stagger-label{font-size:10px;color:#f6e1ad}
+.tb-root .tb-bigcharge{font-size:10px;font-weight:700;color:#ff9d94;border:1px solid currentColor;border-radius:999px;padding:1px 6px;background:#4a2432}
 .tb-root .tb-stagger{width:100%;height:7px;border-radius:8px;background:#080f2380;overflow:hidden;border:1px solid #ffffff55}
 .tb-root .tb-stagger>i{display:block;height:100%;background:linear-gradient(90deg,#ed91dd,#ffe4a4)}
 .tb-root .tb-broken{border-color:#f0b269;box-shadow:0 0 16px #f0b26966}
