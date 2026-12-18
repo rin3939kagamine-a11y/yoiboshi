@@ -72,6 +72,8 @@ function tbBeginRound(){
  }
  for(const e of b.enemies){e.defDownRounds=Math.max(0,(e.defDownRounds||0)-1);e.weakenRounds=Math.max(0,(e.weakenRounds||0)-1);e.weakDownRounds=Math.max(0,(e.weakDownRounds||0)-1);}
  tbWeakPlanRound(b);
+ // Ver.1.09.3.13: ボスの仕掛け（大技の溜め開始・予告の差し替え）。
+ if(typeof tbBossPlanRound==='function')tbBossPlanRound(b);
  const queue=[...b.allies.map((a,i)=>({side:'ally',i,rate:a.spd||ROLES[unit(a.id).role].rate})),
   ...b.enemies.map((e,i)=>({side:'enemy',i,rate:(e.interval||2.1)*(e.kind==='swift'?TB_BALANCE.swiftRate:1)})).filter(v=>b.enemies[v.i].kind!=='cage')];
  t.queue=queue.filter(v=>(v.side==='ally'?b.allies[v.i]:b.enemies[v.i])?.hp>0).sort((a,b)=>a.rate-b.rate|| (a.side==='ally'?-1:1)).map(v=>({side:v.side,i:v.i}));
@@ -111,7 +113,10 @@ function tbStrike(i,e,base,pierce=false){
  const lit=b.tb.lit===i?TB_BALANCE.litAttack:1;
  const raw=base*(a.atk/18)*TB_BALANCE.skill*rally*(a.rallyUntil>b.sim?(a.rallyMult||1):1)*lit*vulnerable*passiveAttackMultiplier(a,e)*(crit?TB_BALANCE.critBoost:1);
  const d=Math.max(1,Math.round(raw*tbWeakDamageFactor(i,e)*tbBreakDamageFactor(e)*tbGuardDamageFactor(e)*tbQ12BossFactor(e)*(pierce?1:1-(e.damageReduction||0))));
- const applied=tbQ1TrainingClamp(e,d),dealt=Math.min(e.hp,applied);e.hp=Math.max(0,e.hp-applied);bstatAdd(a,'dealt',dealt);logBattle(`${person(u).name} → ${e.name} ${dealt}${crit?' 会心':''}`);AudioDirector.sfx('hit');tbWeakHit(i,e,dealt);return dealt;
+ const applied=tbQ1TrainingClamp(e,d),dealt=Math.min(e.hp,applied);e.hp=Math.max(0,e.hp-applied);bstatAdd(a,'dealt',dealt);logBattle(`${person(u).name} → ${e.name} ${dealt}${crit?' 会心':''}`);AudioDirector.sfx('hit');tbWeakHit(i,e,dealt);
+ // Ver.1.09.3.13: ボスの仕掛け（HP区切りのお供呼び・弱点変化）。
+ if(typeof tbBossAfterDamage==='function')tbBossAfterDamage(e);
+ return dealt;
 }
 function tbHeal(i,j,base){const b=battle,a=b.allies[i],target=b.allies[j];if(!target||target.hp<=0)return 0;
  const factor=a.effects.heal>0?1+TB_BALANCE.attackBuff:1;
@@ -193,6 +198,18 @@ function tbEnemyMove(i){
  const intent=e.intent||'single';
  if(intent==='guard'){e.guardingUntil=b.tb.round+TB_WEAK_BALANCE.guardRounds;logBattle(`${e.name}はガードの姿勢を取った`);return;}
  if(intent==='charge'){e.charged=true;logBattle(`${e.name}は力を溜めている`);return;}
+ // Ver.1.09.3.13: ボスのカウントダウン大技。溜め切ると全体への大きな攻撃。
+ if(intent==='bigcharge'){
+  e.bigCharge=Math.max(0,(e.bigCharge||0)-1);
+  if(e.bigCharge>0){logBattle(`${e.name}は大技を溜めている（あと${e.bigCharge}）`);return;}
+  e.bigNextRound=b.tb.round+TB_BOSS_BIG.cooldownRounds;
+  logBattle(`${e.name}の大技！ 全体に大きな攻撃！`);
+  for(const {a} of b.allies.map((x,j)=>({a:x,j})).filter(v=>v.a.hp>0)){
+   const target=a.effects.coverDuration>0?b.allies[a.effects.cover-1]||a:a;
+   tbEnemyHit(e,target,TB_WEAK_BALANCE.heavyMultiplier*TB_WEAK_BALANCE.aoeMultiplier);
+  }
+  return;
+ }
  let targets=b.allies.map((a,j)=>({a,j})).filter(v=>v.a.hp>0);if(!targets.length)return;
  const taunter=targets.find(v=>v.a.effects.taunt>0);
  if(intent==='aoe'){
@@ -233,7 +250,10 @@ function tbAction(command,j=0){
   const target=b.enemies[tbTargetEnemy()];if(!target)return;
   const critical=Math.random()<TB_BALANCE.critChance;
   const raw=a.atk*TB_BALANCE.normal*passiveAttackMultiplier(a,target)*(b.tb.lit===i?TB_BALANCE.litAttack:1)*(a.effects.attack>0?1+TB_BALANCE.attackBuff:1)*(a.rallyUntil>b.sim?(a.rallyMult||1):1)*(target.defDownRounds>0?1+TB_BALANCE.debuff:1)*(critical?TB_BALANCE.critBoost:1);
-  const rawHit=Math.max(1,Math.round(raw*(1-(target.damageReduction||0))*tbWeakDamageFactor(i,target)*tbBreakDamageFactor(target)*tbGuardDamageFactor(target)*tbQ12BossFactor(target)));const hit=tbQ1TrainingClamp(target,rawHit);bstatAdd(a,'dealt',Math.min(target.hp,hit));target.hp=Math.max(0,target.hp-hit);logBattle(`${person(unit(a.id)).name}のこうげき → ${target.name} ${hit}ダメージ`);AudioDirector.sfx('hit');tbWeakHit(i,target,hit);acted=true;
+  const rawHit=Math.max(1,Math.round(raw*(1-(target.damageReduction||0))*tbWeakDamageFactor(i,target)*tbBreakDamageFactor(target)*tbGuardDamageFactor(target)*tbQ12BossFactor(target)));const hit=tbQ1TrainingClamp(target,rawHit);bstatAdd(a,'dealt',Math.min(target.hp,hit));target.hp=Math.max(0,target.hp-hit);logBattle(`${person(unit(a.id)).name}のこうげき → ${target.name} ${hit}ダメージ`);AudioDirector.sfx('hit');tbWeakHit(i,target,hit);
+  // Ver.1.09.3.13: ボスの仕掛け（HP区切りのお供呼び・弱点変化）。
+  if(typeof tbBossAfterDamage==='function')tbBossAfterDamage(target);
+  acted=true;
  }else if(command==='guard'){a.guarding=true;b.tb.light=Math.min(TB_BALANCE.maxLight,b.tb.light+TB_BALANCE.guardLight);logBattle(`${person(unit(a.id)).name}はまもる｜灯火+1`);acted=true;
  }else if(command==='skill'){
   const u=unit(a.id),kind=skillTarget(u,j);const target=kind==='enemy'?tbTargetEnemy():tbTargetAlly(i);
