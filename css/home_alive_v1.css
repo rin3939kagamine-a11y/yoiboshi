@@ -1,0 +1,27 @@
+/* 宵星の契約者 ホームの生きてる感 v1（Ver.1.09.3.18）
+   ホーム画面のキャラ絵に、呼吸のようなごく緩やかな動きを付ける表示だけの工夫。
+   ゲームの仕組み・セーブ・数値には一切触らない。
+   - 対象はホーム画面（.home-mock-v301 .mock-hero の .mock-character）だけ。他の画面には効かない。
+   - 動きは translate / scale の独立プロパティで付ける。位置決めに使われている transform
+     （styles.css の scale、hp-fit や横向きレイアウトの translateX）とは合成されるので、
+     既存の表示位置・大きさは壊さない。
+   - タッチ反応（home_touch_v0685 の is-touched / is-flinch / is-recoil）が付いている間は
+     そちらのアニメーションを優先し、呼吸は止める（:not で除外）。
+   - 動きを減らす設定（prefers-reduced-motion）の環境では動かさない。 */
+@media (prefers-reduced-motion:no-preference){
+ .home-mock-v301 .mock-hero .mock-character:not(.is-touched):not(.is-flinch):not(.is-recoil){
+  animation:home-alive-breathe 5.2s ease-in-out infinite;
+ }
+ /* 全面イラスト（シーン）は上下に動かすと端が見えるので、拡大縮小だけにする */
+ .home-mock-v301 .mock-hero.mock-hero-scene .mock-character:not(.is-touched):not(.is-flinch):not(.is-recoil){
+  animation-name:home-alive-breathe-scene;
+ }
+ @keyframes home-alive-breathe{
+  0%,100%{translate:0 0;scale:1}
+  50%{translate:0 -3px;scale:1.003}
+ }
+ @keyframes home-alive-breathe-scene{
+  0%,100%{scale:1}
+  50%{scale:1.012}
+ }
+}
