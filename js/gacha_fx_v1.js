@@ -6,7 +6,7 @@
    L5 カード周りの粒子の量と色をレア度で変える
    M1 昇格演出（SSR/URは1段下のレアの見た目で現れ、スパークして本来の色に化ける）
    M2 10連では最高レア/新規を最後に回す（見せる順序だけの並べ替え）
-   M3 「演出を省略」しても、まだ見ていないSSR/URの手前では一度止まる
+   M3 （Ver.1.09.3.19で廃止: スキップは結果一覧へ直行）
    M4 新規加入は大きなNEW表示＋専用色フレア＋専用音
    M5 新規加入時、そのキャラのちびがカード脇に現れて跳ねる
    M6 フレアと粒子に、そのユニットの灯の色（unit.color）を混ぜる
@@ -294,20 +294,7 @@
     return origOpen.call(this, fxResults);
   };
 
-  /* ---------- M3: スキップしても高レアで止まる ---------- */
-  if (typeof skipRecruitReveal === 'function'){
-    var origSkip = skipRecruitReveal;
-    skipRecruitReveal = function(){
-      var st = state();
-      if (st && Array.isArray(st.results)){
-        for (var i = Math.max(0, st.index + 1); i < st.results.length; i++){
-          var rk = RANK[rarityOf(st.results[i])] || 0;
-          if (rk >= 3){ st.index = i; renderRecruitReveal(); return; }
-        }
-      }
-      return origSkip.apply(this, arguments);
-    };
-  }
+  /* ---------- M3は Ver.1.09.3.19 で廃止（本人の指示: スキップは残りをまとめて結果一覧へ進む） ---------- */
   if (typeof closeRecruitReveal === 'function'){
     var origClose = closeRecruitReveal;
     closeRecruitReveal = function(){

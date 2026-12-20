@@ -20,6 +20,8 @@
       var id=ORDER[i],n=map?Math.floor(Number(map[id])||0):0;
       if(n>0){ it[id]=count(id)+n; lines.push(DEFS[id].name+' ×'+n); }
     }
+    var rt=map?Math.floor(Number(map['random_ticket'])||0):0;
+    if(rt>0){ it['random_ticket']=count('random_ticket')+rt; lines.push('ランダムチケット ×'+rt); }
     if(lines.length){ try{persist();}catch(_){} }
     return lines;
   }
@@ -114,7 +116,7 @@
     {gold:300},{items:{exp_s:1}},{mukimuki:1},{gems:50},{gold:500},{items:{exp_s:1}},{gems:100},
     {gold:800},{items:{exp_m:1}},{gems:50},{gold:300},{items:{exp_s:1}},{mukimuki:1},
     {gems:100},{gold:500},{items:{exp_s:1}},{gems:50},{gold:800},{items:{exp_m:1}},{gems:100},
-    {gold:1000},{items:{exp_s:1}},{gems:300,items:{exp_l:1}}
+    {gold:1000},{items:{exp_s:1}},{gems:300,items:{exp_l:1,random_ticket:1}}
   ];
   function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
   function applyReward(r){
@@ -197,11 +199,26 @@
         +(n>0&&d.lv<cap?'<button type="button" class="btn primary" style="padding:6px 14px" onclick="YoiItems.useOn(\''+unitId+'\',\''+id+'\')">使う</button>':'')
         +'</div>';
     }
+    var selN=0; try{selN=Number(S.heroSelectTickets)||0;}catch(_){selN=0;}
+    var rndN=count('random_ticket');
+    var ticketRows='';
+    ticketRows+='<div style="display:flex;align-items:center;gap:8px;padding:4px 0">'
+      +'<span style="width:34px;text-align:center;font-size:19px">✦</span>'
+      +'<span style="flex:1">選択チケット<small style="opacity:.7"> （出会ったヒロインのSSRを1つ選んで迎える）</small></span>'
+      +'<small>所持 '+selN+'</small>'
+      +(selN>0?'<button type="button" class="btn primary" style="padding:6px 14px" onclick="YoiItems.useSelectTicket()">使う</button>':'')
+      +'</div>';
+    ticketRows+='<div style="display:flex;align-items:center;gap:8px;padding:4px 0">'
+      +'<span style="width:34px;text-align:center;font-size:19px">✧</span>'
+      +'<span style="flex:1">ランダムチケット<small style="opacity:.7"> （通常募集を1回引ける）</small></span>'
+      +'<small>所持 '+rndN+'</small>'
+      +(rndN>0?'<button type="button" class="btn primary" style="padding:6px 14px" onclick="YoiItems.useRandomTicket()">使う</button>':'')
+      +'</div>';
     var panel=document.createElement('section');
     panel.id='yb-item-panel';
     panel.className='card pad';
     panel.style.marginTop='10px';
-    panel.innerHTML='<h3 style="margin:0 0 6px">アイテム</h3>'+rows;
+    panel.innerHTML='<h3 style="margin:0 0 6px">アイテム</h3>'+rows+'<h3 style="margin:12px 0 6px">チケット</h3>'+ticketRows;
     var row=btn.closest('.train-action-row')||btn.parentElement;
     if(row&&row.parentElement)row.parentElement.insertBefore(panel,row.nextSibling);
   }
@@ -212,5 +229,40 @@
     else setTimeout(startObserver,600);
   }
   startObserver();
-  window.YoiItems={defs:DEFS,count:count,grant:grant,useOn:useOn,grantUnitXp:grantUnitXp,version:1};
+  // ---- チケット（アイテム欄から使う） ----
+  function useRandomTicket(){
+    if(count('random_ticket')<=0){ try{toast('ランダムチケットがありません');}catch(_){} return; }
+    try{ pullRandomTicket(); }catch(_){ try{toast('募集を開けませんでした');}catch(__){} }
+  }
+  function closeSelectTicket(){ var ov=document.getElementById('yb-ticket-overlay'); if(ov)ov.remove(); }
+  function escHtml(s){ return String(s==null?'':s).replace(/</g,'&lt;'); }
+  function useSelectTicket(){
+    var n=0; try{n=Number(S.heroSelectTickets)||0;}catch(_){n=0;}
+    if(n<=0){ try{toast('選択チケットがありません');}catch(_){} return; }
+    var options=[]; try{options=ticketEligibleUnits();}catch(_){options=[];}
+    closeSelectTicket();
+    var ov=document.createElement('div');
+    ov.id='yb-ticket-overlay';
+    ov.setAttribute('style','position:fixed;inset:0;z-index:1400;background:rgba(10,18,34,.55);overflow-y:auto;padding:18px 12px;box-sizing:border-box');
+    var inner='<div class="card" style="max-width:560px;margin:6vh auto 0;padding:16px 18px;background:#f7f9ff;color:#1d2a44">'
+      +'<b style="font-size:16px">選択チケット <small>残り '+n+'枚</small></b>'
+      +'<p style="margin:10px 0;line-height:1.7">出会ったヒロインのSSRカードを1つ選んで迎えられます。すでに持っているカードは、重ねて迎えます。受け取った後は交流できます。</p>';
+    if(options.length){
+      inner+='<div class="ticket-choice-grid">'+options.map(function(u){
+        var nm=u.person; try{nm=PEOPLE[u.person].name;}catch(_){}
+        var ic=''; try{ic=unitIcon(u);}catch(_){}
+        return '<button type="button" class="ticket-choice" onclick="YoiItems.chooseSelectTicket(\''+u.id+'\')"><img src="'+ic+'" alt=""><b>'+escHtml(nm)+'</b><small>'+u.rarity+' · '+escHtml(u.title)+'</small></button>';
+      }).join('')+'</div>';
+    }else{
+      inner+='<p>現時点では選べるSSRカードがありません。出会いイベントや募集を確認してください。</p>';
+    }
+    inner+='<button type="button" class="btn outline" style="width:100%;margin-top:12px" onclick="YoiItems.closeSelectTicket()">閉じる</button></div>';
+    ov.innerHTML=inner;
+    document.body.appendChild(ov);
+  }
+  function chooseSelectTicket(id){
+    closeSelectTicket();
+    try{ grantTicketHero(id); }catch(_){}
+  }
+  window.YoiItems={defs:DEFS,count:count,grant:grant,useOn:useOn,grantUnitXp:grantUnitXp,useRandomTicket:useRandomTicket,useSelectTicket:useSelectTicket,chooseSelectTicket:chooseSelectTicket,closeSelectTicket:closeSelectTicket,version:1};
 })();
