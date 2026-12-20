@@ -1,0 +1,41 @@
+/* Ver.1.09.3.19: 募集の出現画面 — タップで1枚ずつ＋右上に小さなスキップ */
+.recruit-reveal .recruit-box[onclick] {
+  cursor: pointer;
+}
+.recruit-reveal .recruit-box .recruit-skip {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 30;
+  background: rgba(13, 20, 42, 0.35);
+  color: rgba(235, 242, 255, 0.7);
+  border: 1px solid rgba(235, 242, 255, 0.22);
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.recruit-reveal .recruit-box .recruit-skip:hover,
+.recruit-reveal .recruit-box .recruit-skip:focus-visible {
+  background: rgba(13, 20, 42, 0.6);
+  color: #fff;
+}
+.recruit-tap-hint {
+  font-size: clamp(22px, 6vw, 34px);
+  font-weight: 800;
+  letter-spacing: 0.35em;
+  text-indent: 0.35em;
+  text-align: center;
+  color: #eaf2ff;
+  text-shadow: 0 0 18px rgba(160, 200, 255, 0.65);
+  margin: 30px 0 10px;
+  animation: recruitTapPulse 1.6s ease-in-out infinite;
+}
+@keyframes recruitTapPulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recruit-tap-hint { animation: none; }
+}
