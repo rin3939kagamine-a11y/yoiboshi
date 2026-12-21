@@ -1,4 +1,4 @@
-/* 宵星の契約者 ホームボイス v1（ゆかり・葵・朱音・玲奈・凪・千夏・ひより・こより・翠蘭・ここあ・ジュン・結衣・文香・響子・えな・しお・ノエル・真琴・シノ・きらり・まろん・あげは・莉子・小春・ルナ・マリン・椿・エリカ・カナメ・楓・ユズ・サキ・ちよ・玲子・あんず・なずな・ゆえ・セナ・トワ・リツ・ミズキ・カレン・メル・マナツ・千尋・早苗・かがり・雅・百合子・かずさ・レン・セリ・せいら・うい・いちか・さくら・ひめか・みかん・ゆあ・あやか・はつね・冴子・ジュリ・ライム・ひめの・すみれ・キリエ・さつき・ののか・すみか・うらら・こむぎ・りんか・ゆきの・ミナミ・まどか・ねね・ことは・みゆ）
+/* 宵星の契約者 ホームボイス v1（ゆかり・葵・朱音・玲奈・凪・千夏・ひより・こより・翠蘭・ここあ・ジュン・結衣・文香・響子・えな・しお・ノエル・真琴・シノ・きらり・まろん・あげは・莉子・小春・ルナ・マリン・椿・エリカ・カナメ・楓・ユズ・サキ・ちよ・玲子・あんず・なずな・ゆえ・セナ・トワ・リツ・ミズキ・カレン・メル・マナツ・千尋・早苗・かがり・雅・百合子・かずさ・レン・セリ・せいら・うい・いちか・さくら・ひめか・みかん・ゆあ・あやか・はつね・冴子・ジュリ・ライム・ひめの・すみれ・キリエ・さつき・ののか・すみか・うらら・こむぎ・りんか・ゆきの・ミナミ・まどか・ねね・ことは・みゆ・美月・ましろ・せつな・しぐれ・りん）
  * ホーム画面で対象のキャラが表示されているとき、表示中のセリフに対応する声を鳴らす。
  * ももか・みるくボイスと同じ仕組み（単一プレイヤーで再生し、画面を離れたら止める）。
  * セリフの対応は、ホーム画面が実際に表示に使う並び（isHero なら homeWords、
@@ -9,7 +9,7 @@
   'use strict';
   var DIR = 'assets/audio/voice/';
   // 値は音声のあるセリフの本数。朱音は百合子登場後に4本目が増える。
-  var IDS = {yukari:3, aoi:3, akane:4, reina:3, nagi:3, chinatsu:3, hiyori:3, koyori:3, suiran:3, cocoa:3, jun:3, yui:3, fumika:3, kyoko:3, ena:3, shio:3, noel:3, makoto:3, shino:3, kirari:3, maron:3, ageha:3, riko:3, koharu:3, luna:3, marin:3, tsubaki:3, erika:3, kaname:3, kaede:3, yuzu:3, saki:3, chiyo:3, reiko:3, anzu:3, nazuna:3, yue:3, sena:3, towa:3, ritsu:3, mizuki:3, karen:3, meru:3, manatsu:3, chihiro:3, sanae:3, kagari:3, miyabi:3, yuriko:3, kazusa:3, ren:3, seri:3, seira:3, ui:3, ichika:3, sakura:3, himeka:3, mikan:3, yumemiya_yua:3, tsukimiya_ayaka:3, hatsune:3, saeko:3, juri:3, raimu:3, himeno:3, sumire:3, kirie:3, satsuki:3, nonoka:3, sumika:3, urara:3, komugi:3, rinka:3, yukino:3, minami:3, madoka:3, nene:3, kotoha:3, miyu:3};
+  var IDS = {yukari:3, aoi:3, akane:4, reina:3, nagi:3, chinatsu:3, hiyori:3, koyori:3, suiran:3, cocoa:3, jun:3, yui:3, fumika:3, kyoko:3, ena:3, shio:3, noel:3, makoto:3, shino:3, kirari:3, maron:3, ageha:3, riko:3, koharu:3, luna:3, marin:3, tsubaki:3, erika:3, kaname:3, kaede:3, yuzu:3, saki:3, chiyo:3, reiko:3, anzu:3, nazuna:3, yue:3, sena:3, towa:3, ritsu:3, mizuki:3, karen:3, meru:3, manatsu:3, chihiro:3, sanae:3, kagari:3, miyabi:3, yuriko:3, kazusa:3, ren:3, seri:3, seira:3, ui:3, ichika:3, sakura:3, himeka:3, mikan:3, yumemiya_yua:3, tsukimiya_ayaka:3, hatsune:3, saeko:3, juri:3, raimu:3, himeno:3, sumire:3, kirie:3, satsuki:3, nonoka:3, sumika:3, urara:3, komugi:3, rinka:3, yukino:3, minami:3, madoka:3, nene:3, kotoha:3, miyu:3, mitsuki:3, mashiro:3, setsuna:3, shigure:3, anzai_rin:3};
   var lastKey = '';
   function volume(){
     try{
