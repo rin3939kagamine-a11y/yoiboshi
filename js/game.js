@@ -443,12 +443,12 @@ const QUESTS=[
 {id:'q4',name:'誰もいない教室の黒板',location:'旧宵星第二小学校',lead:'夜ごとに黒板へ文字が現れる閉校舎。千夏が昔この学校に通っていたと言う。',clues:['千夏はこの学校の卒業生で、廊下のにおいまで覚えているという。黒板の文字は誰かを呼んでいるようで、毎晩少しずつ増えていた。','星灯に映った黒板の文字は、毎晩同じ時刻と、小さな観覧車の絵だった。監視記録の端に、白い髪の少女の影が一瞬だけ映り、すぐに消える。'],report:'文字を媒介に現れた、硬い殻を持つ擬似体が教室をふさぐ。千夏とともに避難経路を確保する。',reward:1000,enemy:'黒板を守る擬似体',waves:3,chapter:1,requires:['q3'],baseHp:96,baseAtk:11},
 {id:'q5',name:'止まった観覧車',location:'宵星臨海公園',lead:'閉園した遊園地の観覧車に、一晩中明かりがともる。小学校で見つけた時刻と符合している。',clues:['動かない観覧車の下に、白峰凪が現れた。「これ以上、近づかないほうがいい」とだけ告げると、返事を待たずに暗い通路へ消えた。','星灯で電源のないゴンドラの灯りを追うと、すべての残響が港側へ向かうのが分かった。増幅の発生源は、旧灯台の方角にある。'],report:'公園内に残る擬似体を鎮め、港へ向かう調査ルートを確保する。',reward:1100,enemy:'回転する残響核',waves:4,chapter:1,requires:['q4'],baseHp:107,baseAtk:12},
 {id:'q6',name:'宵の星灯台',location:'宵星港・旧灯台',lead:'港の旧灯台に、不自然な増幅波形が集まっている。相談室は最も強い擬似体との対峙を決める。',clues:['玲奈が灯台の入り口を確保した。葵は観測器を、責任者が預かる星灯に同期させた。','星灯の観測値は危険域に達した。波形の中心に、これまでとは桁違いの擬似体が形成されている。外部から干渉した痕跡は残っているが、操作者は特定できない。'],report:'朱音が港の立入制限を継続。相談室は星灯の共鳴を抑えながら、灯台の擬似体を鎮静する。',reward:1500,enemy:'灯台の巨大擬似体',waves:4,chapter:1,requires:['q5'],baseHp:124,baseAtk:13},
- {id:'q7',name:'消えた姉の部屋',location:'神楽坂家・旧住宅区',lead:'古い伝承を研究する神楽坂椿から、双子の姉・楓が3か月前に失踪したと相談が入る。部屋には楓の筆跡を模した残響が残されていた。',clues:['椿の研究ノートと楓の記録を照合。旧参道の紋様が同じ時刻に描かれている。楓の机の時計は、3か月前の失踪時刻で止まっている。','壁に現れる声は楓本人のものではなく、誰かの記憶に擬態した波形だった。葵の解析では、8年前に春野ゆめが閉じ込められた旧灯台の事件の波形と似ているが、同じ発信源とは断定できない。'],report:'椿と協力して偽りの呼び声を切り離し、楓の資料を保全する。姉の所在はまだ不明。',reward:1650,enemy:'部屋に潜む模倣擬似体',waves:4,chapter:2,requires:['q6'],baseHp:132,baseAtk:14},
+ {id:'q7',name:'消えた姉の部屋',location:'神楽坂家・旧住宅区',lead:'古い伝承を研究する神楽坂椿から、双子の姉・楓が3か月前に失踪したと相談が入る。部屋には楓の筆跡を模した残響が残されていた。',clues:['椿の研究ノートと楓の記録を照合。旧参道の紋様が同じ時刻に描かれている。楓の机の時計は、3か月前の失踪時刻で止まっている。','壁に現れる声は楓本人のものではなく、誰かの記憶に擬態した波形だった。葵は、どこかで見た覚えのある波形だと言い、過去の記録を探し始めた。'],report:'椿と協力して偽りの呼び声を切り離し、楓の資料を保全する。姉の所在はまだ不明。',reward:1650,enemy:'部屋に潜む模倣擬似体',waves:4,chapter:2,requires:['q6'],baseHp:132,baseAtk:14},
  {id:'q8',name:'仮面の夜会',location:'宵星市・夜会場／ルミエール',lead:'エリカの招待状を手掛かりに、仮面姿の契約者が集まる夜会へ潜入する。「黒い星灯」の噂が囁かれている。',clues:['招待状の封蝋には、椿のノートに残された紋様と似た図形が刻まれていた。','会場の監視装置が停止した時間だけ、星灯の反応が不自然に増幅されていた。'],report:'会場で発生した擬似体を鎮静し、参加者を避難させる。黒い星灯の持ち主は特定できない。',reward:1800,enemy:'仮面に宿る影の擬似体',waves:4,chapter:2,requires:['q7'],baseHp:142,baseAtk:15},
- {id:'q9',name:'二人目の契約者',location:'宵星港・倉庫街',lead:'夜会で拾った暗号を追うと、港で別の星灯反応が現れた。マスクの契約者と接触する。',clues:['倉庫に残された星灯の回路は、通常の擬似体の痕跡とは異なる構造だった。','同じ紋様が楓の調査記録にあった。ただし失踪との因果関係は確認できない。'],report:'擬似体を鎮め、契約者・紫藤カナメと接触。楓へ続く手掛かりを得るが、黒幕の正体には届かない。',reward:1950,enemy:'契約反応に寄る異形擬似体',waves:4,chapter:2,requires:['q8'],baseHp:152,baseAtk:16},
+ {id:'q9',name:'二人目の契約者',location:'宵星港・倉庫街',lead:'エリカの名刺の暗号を追うと、港で別の星灯反応が現れた。黒いマスクの人物と接触する。',clues:['倉庫に残された星灯の回路は、通常の擬似体の痕跡とは異なる構造だった。','同じ紋様が楓の調査記録にあった。ただし失踪との因果関係は確認できない。'],report:'擬似体を鎮め、契約者・紫藤カナメと接触。楓へ続く手掛かりを得るが、黒幕の正体には届かない。',reward:1950,enemy:'契約反応に寄る異形擬似体',waves:4,chapter:2,requires:['q8'],baseHp:152,baseAtk:16},
  {id:'q10',name:'八年前の記録',location:'市役所・地下書庫',lead:'文香が保管していた八年前の旧灯台事件の資料と、春野ゆめ本人の記憶を照合する。地下書庫に擬似体が巣くっている。',clues:['文香の保管記録には、八年前の旧灯台の被害者が残響の内側で外界から隔離されたことが記されている。ゆめは「出口を探しても、同じ場所へ戻った」と証言する。','葵が楓の部屋の波形と照合した結果、三か月前の楓の失踪と八年前のゆめの事件は「人を残響の中に閉じ込める」同じ手口だと確認できた。資料の紋様を見たノエルが理由もなく頭を押さえる。'],report:'書庫の擬似体を鎮め、凪からも同じ手口の使い手を追っていると聞く。埋立地の旧発電所に残された稼働記録を調べる。',reward:2100,enemy:'書庫に巣くう擬似体',waves:4,chapter:2,requires:['q9'],baseHp:164,baseAtk:17},
- {id:'q11',name:'黒い星灯',location:'埋立地・旧発電所',lead:'旧発電所に黒い星灯の反応。先に来ていたカナメと協力して、操られた擬似体に挑む。',clues:['廃止された発電機の回路に黒い星灯による遠隔操作の痕跡。カナメは、八年前にゆめを閉じ込めた契約者を探していたと話す。','発電所の記録に「朔夜」という署名が残る。黒い星灯を持つ契約者・朔夜が二つの監禁事件の実行犯で、星灯の反応が旧灯台地下へ続くと判明。'],report:'黒い星灯に操られた擬似体を鎮める。カナメは「ゆめが戻った」と知らされ、再会のため相談室へ向かう。',reward:2250,enemy:'黒い星灯の擬似体',waves:4,chapter:2,requires:['q10'],baseHp:178,baseAtk:18},
- {id:'q12',name:'残響の檻',location:'旧灯台・地下',lead:'黒い星灯の契約者・朔夜が作った残響の檻を破り、神楽坂楓を救出する。',clues:['地下の星灯装置は人間の記憶を閉じ込めるよう組まれている。内側に楓の微弱な反応を確認した。','黒い星灯の中核に朔夜が立つ。楓を閉じ込めた術を止めるには、契約者本人を退けて核を壊さなければならない。'],report:'朔夜との決戦。黒い星灯の契約者を倒して残響の檻を崩し、楓を救出する。朔夜は「あの方」と口にしかけ、何者かの名を残さず消える。',reward:2600,enemy:'黒い星灯の契約者・朔夜',waves:5,chapter:2,requires:['q11'],baseHp:200,baseAtk:20},
+ {id:'q11',name:'黒い星灯',location:'埋立地・旧発電所',lead:'旧発電所に黒い星灯の反応。先に来ていたカナメと協力して、操られた擬似体に挑む。',clues:['廃止された発電機の回路に黒い星灯による遠隔操作の痕跡。カナメは、八年前に人を閉じ込めた契約者を探していたと話す。','カナメの手帳に残る「朔夜」という名と、八年前と同じ信号の周期から、黒い星灯を持つ契約者・朔夜が二つの監禁事件の実行犯だとつながり、星灯の反応が旧灯台地下へ続くと判明。'],report:'黒い星灯に操られた擬似体を鎮める。カナメは「ゆめが戻った」と知らされ、再会のため相談室へ向かう。',reward:2250,enemy:'黒い星灯の擬似体',waves:4,chapter:2,requires:['q10'],baseHp:178,baseAtk:18},
+ {id:'q12',name:'残響の檻',location:'旧灯台・地下',lead:'黒い星灯の契約者・朔夜が作った残響の檻を破り、神楽坂楓を救出する。',clues:['地下の星灯装置は人間の記憶を閉じ込めるよう組まれている。内側に楓の微弱な反応を確認した。','黒い星灯の中核に朔夜が立つ。楓を閉じ込めた術を止めるには、契約者本人を退けて核を壊さなければならない。'],report:'朔夜との決戦。黒い星灯の契約者を倒して残響の檻を崩し、楓を救出する。朔夜は「あの方」と口にしかけ、何者かの名を残さず影の中へ退く。',reward:2600,enemy:'黒い星灯の契約者・朔夜',waves:5,chapter:2,requires:['q11'],baseHp:200,baseAtk:20},
 {id:'q13',name:'白い星の夢',location:'旧灯台のまわり',lead:'ノエルの夢と同じ波形の残響が旧灯台に現れた。以前、星灯を届けてくれた白鷺透子と再会し、八年前の点灯記録を調べる。',clues:['透子は「その灯、大切にしてくださっているのね」と喜び、点灯記録を見せてくれた。八年前の一部に説明のつかない空白がある。','透子は星が好きなノエルに、灯台の上から見える「はくちょう座」を教えた。ノエルが喜んだ姿に、透子はやさしい目を向けた。夢と同じ波形の残響が擬似体に変わる。'],report:'ノエルとともに夢の残響を鎮め、八年前の空白を記録する。夢の正体も、ノエルの正体もまだ不明。',reward:2750,enemy:'夢からこぼれた擬似体',waves:4,chapter:3,requires:['q12'],baseHp:207,baseAtk:21},
 {id:'q14',name:'夜の波止場',location:'港の倉庫街',lead:'クラブ「ドック」の前で暴れる擬似体にラッパー姉妹・黒羽サキと黒羽ユズが巻き込まれている。',clues:['ステージ帰りの二人を守ろうとすると、あなたの星灯が初めてサキの深い青の灯火「言葉で本音を届けたい」を灯す。','続いてユズの柚子の黄の灯火「姉の隣に並びたい」が灯る。二人の灯火を受けて一緒に擬似体を退ける。路面には黒い粉末が残る。'],report:'サキ・ユズの灯火と共闘して倉庫街の擬似体を鎮める。二人はドックのオーナー玲子へ知らせると言う。',reward:2900,enemy:'倉庫街の擬似体',waves:4,chapter:3,requires:['q13'],baseHp:216,baseAtk:22},
 {id:'q15',name:'ドックの女主人',location:'クラブ「ドック」',lead:'お礼に招かれた店で、オーナー鷹宮玲子から黒い星灯の売買と「イブキ」という女性の売人の噂を聞く。常連の七瀬あんずが客の異変に気づいた。',clues:['客が買ったらしい黒い結晶で擬似体が暴走する。あなたの星灯が玲子の深紅の灯火「店に来る子たちを守りたい」を初めて灯す。','あんずのパールの虹白の灯火「人の小さな変化に気づいてあげたい」も初めて灯る。二人と協力して擬似体だけを鎮め、女性客は無事に保護する。'],report:'玲子・あんずと共闘し女性客を保護。イブキの正体はまだ確認できず、誰かが想いを集めているらしいという疑いだけが残った。',reward:3100,enemy:'黒い星灯に引き寄せられた擬似体',waves:4,chapter:3,requires:['q14'],baseHp:226,baseAtk:23},
@@ -1789,7 +1789,7 @@ const CHAPTER_STORIES={...(typeof YAYOI_STORIES_V108319!=='undefined'?YAYOI_STOR
   q7_lead:{title:"消えた姉の部屋・導入",place:"神楽坂家・旧住宅区",requires:[],lines:[
    {"who":"narrator","text":"旧住宅区の坂道。古い家並みのあいだに、神楽坂家の門がある。"},
    {"who":"narrator","text":"門の前で、一人の女性が待っていた。分厚いノートを二冊、胸に抱えている。"},
-   {"who":"tsubaki","text":"「宵星相談室の方ね。神楽坂椿です。連絡したのは私。」"},
+   {"who":"tsubaki","text":"「宵星相談室の方ね。神楽坂椿です。連絡したのは私。……楓と二人で、宵星大学で街の古い伝承を研究してるの。旧参道に残る紋様とかね。」"},
    {"who":"you","text":"「お姉さんのことで相談があると聞いています。」"},
    {"who":"tsubaki","text":"「楓。双子の姉よ。三か月前、自分の部屋からいなくなった。届けも出したけど、手がかりはひとつも出てこなかった。」"},
    {"who":"aoi","text":"「この家の周辺で、個人の星灯に近い波形が観測されています。だから私たちが来ました。」"},
@@ -1817,7 +1817,7 @@ const CHAPTER_STORIES={...(typeof YAYOI_STORIES_V108319!=='undefined'?YAYOI_STOR
    {"who":"narrator","text":"エリカは仮面の奥で笑い、人波の中へ消えた。直後、ホールの照明が一瞬だけ揺らいだ。"},
    {"who":"aoi","text":"「監視装置の反応が……今、止まりました。」"}]},
   q9_lead:{title:"二人目の契約者・導入",place:"宵星港・倉庫街",requires:[],lines:[
-   {"who":"narrator","text":"夜会で拾った紙片には、数字と記号が並んでいた。玲奈が一晩かけて読み解いた先は、宵星港の倉庫街だった。"},
+   {"who":"narrator","text":"エリカの名刺の裏には、数字と記号が並んでいた。玲奈が一晩かけて読み解いた先は、宵星港の倉庫街だった。"},
    {"who":"reina","text":"「倉庫の番号と、満潮の時刻です。今夜、ここで何かが起きます。」"},
    {"who":"akane","text":"「この辺りは夜になると誰もいなくなるの。見回りは私がするね。倉庫の扉には勝手に触らないで！」"},
    {"who":"aoi","text":"「星灯の反応……擬似体とは違います。細くて、まっすぐな波形。契約者本人の反応に近いです。」"},
@@ -1832,9 +1832,9 @@ const CHAPTER_STORIES={...(typeof YAYOI_STORIES_V108319!=='undefined'?YAYOI_STOR
    {"who":"aoi","text":"「擬似体です！ ……でも、この人を狙っているんじゃない。この場所そのものに、何かが仕掛けられています。」"}]},
   q10_lead:{title:"八年前の記録・導入",place:"市役所・地下書庫",requires:[],lines:[
    {"who":"narrator","text":"市役所の地下。古い紙の匂いがする階段の先に、ふだんは鍵のかかった書庫がある。"},
-   {"who":"fumika","text":"「八年前の旧灯台事件の記録は、ここに保管してあります。……私がこの仕事に就いて、最初に担当した事件でした。」"},
+   {"who":"fumika","text":"「八年前の旧灯台事件の記録は、ここに保管してあります。……私が図書館へ移る前、市役所の記録係にいたころ、最初に整理を任された書類でした。」"},
    {"who":"you","text":"「文香さんが？」"},
-   {"who":"fumika","text":"「ええ。当時は、ただの行方不明として処理されました。でも、どうしても納得できなくて。記録だけは、捨てずに残してきたんです。」"},
+   {"who":"fumika","text":"「ええ。当時は、ただの行方不明として処理されました。でも、どうしても納得できなくて。……ゆめさんのお名前を記録で見つけたとき、本当は手が震えていたんです。」"},
    {"who":"narrator","text":"文香の後ろで、ゆめが階段の途中に立ち止まっていた。"},
    {"who":"yume","text":"「……ここに、私のことが書いてあるんですよね。」"},
    {"who":"you","text":"「無理に来なくてもよかったんだ。」"},
@@ -1842,7 +1842,7 @@ const CHAPTER_STORIES={...(typeof YAYOI_STORIES_V108319!=='undefined'?YAYOI_STOR
    {"who":"yume","text":"「それに……この八年に何があったのか、私も知りたいんです。」"},
    {"who":"aoi","text":"「書庫の奥から、擬似体の反応があります。資料を守りながら進みましょう。」"},
    {"who":"fumika","text":"「書類に触れる前に、私に声をかけてください。順番を崩すと、元に戻すのが大変なので。」"},
-   {"who":"narrator","text":"文香は鍵束から一本を選び、重い扉を押し開けた。冷えた空気の奥で、何かが紙をめくる音がした。"}]},
+   {"who":"narrator","text":"文香は、朱音が市役所で借りてきた鍵束から一本を選び、重い扉を押し開けた。冷えた空気の奥で、何かが紙をめくる音がした。"}]},
   q11_lead:{title:"黒い星灯・導入",place:"埋立地・旧発電所",requires:[],lines:[
    {"who":"narrator","text":"埋立地の外れ。止まったままの煙突の下に、旧発電所の建物が黒く沈んでいる。"},
    {"who":"fumika","text":"「地下書庫の記録にあった紋様と同じものが、ここの稼働記録にも残っていました。」"},
@@ -1850,7 +1850,7 @@ const CHAPTER_STORIES={...(typeof YAYOI_STORIES_V108319!=='undefined'?YAYOI_STOR
    {"who":"akane","text":"「中は床が抜けてるところもあるみたい。入れる場所は私が先に確かめるね！」"},
    {"who":"narrator","text":"正門の錠は、すでに壊されていた。真新しい傷だった。"},
    {"who":"reina","text":"「誰かが先に入っています。」"},
-   {"who":"narrator","text":"制御室へ続く通路で、黒いフリルの裾を揺らした背中が振り返った。港で会ったマスクの契約者――紫藤カナメだった。"},
+   {"who":"narrator","text":"制御室へ続く通路で、黒いフリルの裾を揺らした背中が振り返った。港で会った黒いマスクの人物――紫藤カナメだった。"},
    {"who":"kaname","text":"「……また、あなたたち。どうしてここが分かったの。」"},
    {"who":"you","text":"「同じものを追っているからだ。黒い星灯を。」"},
    {"who":"kaname","text":"「私は八年、一人で追ってきた。今さら誰かと組むつもりはないわ。」"},
@@ -1869,6 +1869,7 @@ const CHAPTER_STORIES={...(typeof YAYOI_STORIES_V108319!=='undefined'?YAYOI_STOR
    {"who":"aoi","text":"「解析は、一番近くで見るのがいちばん正確なので。……それだけです。」"},
    {"who":"reina","text":"「戦いになったら、椿さんは必ず後ろに。それだけは約束してください。」"},
    {"who":"tsubaki","text":"「約束する。」"},
+   {"who":"noel","text":"「私も行きます。ゆめさんには、相談室で待っていてもらいました。……それに、なぜか、この下のことが気になるんです。」"},
    {"who":"narrator","text":"階段を下りきった先に、黒い光の膜が揺れていた。その前に、一人の女性が立っている。"},
    {"who":"sakuya","text":"「ここまで来たのね、相談室。でも、この檻は私の星灯でしか開かないわ。」"},
    {"who":"you","text":"「朔夜。楓を返してもらう。」"},
@@ -3522,7 +3523,7 @@ function applyReaderSize(){try{const el=document.documentElement;el.classList.re
 function setReaderSize(z){readerPrefs().size=z;saveReaderPrefs();render();}
 function setReaderSpeed(v){readerPrefs().speed=v;saveReaderPrefs();render();}
 function setAmbientOn(on){readerPrefs().ambient=!!on;saveReaderPrefs();try{AmbientDirector.applySettings()}catch(_){}}
-function speakerNameFor(whoId){const p=PEOPLE[whoId];return p?.name||STORY_ONLY_CAST[whoId]||CHAPTER3_ONLY_VOICE[whoId]||(whoId==='you'?playerDisplayName():whoId==='masked'?'マスクの契約者':whoId==='sakuya'?'朔夜':'');}
+function speakerNameFor(whoId){const p=PEOPLE[whoId];return p?.name||STORY_ONLY_CAST[whoId]||CHAPTER3_ONLY_VOICE[whoId]||(whoId==='you'?playerDisplayName():whoId==='masked'?'黒いマスクの人物':whoId==='sakuya'?'朔夜':'');}
 function storyLogMarkup(story,index){
  const rows=story.lines.slice(0,index+1).filter(l=>!l.choices&&(l.text||'')).map(l=>{const n=l.who==='narrator'?'':speakerNameFor(l.who);return `<div class="vn-log-row ${n?'':'is-narration'}">${n?`<b>${esc(n)}</b>`:''}<p>${esc(storyLineText(l))}</p></div>`}).join('');
  return `<div class="vn-log" role="dialog" aria-label="読み返しログ" onclick="if(event.target===this)toggleStoryLog()"><div class="vn-log-panel"><div class="vn-log-head"><b>ログ</b><button type="button" class="vn-tool" onclick="toggleStoryLog()">閉じる</button></div><div class="vn-log-body" id="vn-log-body">${rows}</div></div></div>`;
@@ -3601,7 +3602,7 @@ function storyEndAdvance(targetId){
 function chapterStoryPage(){
  if(!storySession)return storyMenu();
  const story=romanceScript(storySession.id),index=storySession.step,sc=story.lines[index];
- const p=PEOPLE[sc.who],who=p?.name||STORY_ONLY_CAST[sc.who]||CHAPTER3_ONLY_VOICE[sc.who]||(sc.who==='you'?playerDisplayName():sc.who==='masked'?'マスクの契約者':sc.who==='sakuya'?'朔夜':'ナレーション');
+ const p=PEOPLE[sc.who],who=p?.name||STORY_ONLY_CAST[sc.who]||CHAPTER3_ONLY_VOICE[sc.who]||(sc.who==='you'?playerDisplayName():sc.who==='masked'?'黒いマスクの人物':sc.who==='sakuya'?'朔夜':'ナレーション');
  const isChoices=!!sc.choices,choices=isChoices?`<div class="story-choices">${sc.choices.map(([id,label])=>`<button type="button" class="btn outline" onclick="chooseChapterStory('${id}')">${esc(label)}　↗</button>`).join('')}</div>`:'';
  const canAdvance=!storyChoicesPending();
  const sceneTime=CHAPTER_SCENE_TIMES[storySession.id]||'';
