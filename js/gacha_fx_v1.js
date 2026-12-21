@@ -164,7 +164,7 @@
       '.gachafx-shake{animation:gachafxShake .45s ease-in-out 1}',
       '@keyframes gachafxShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-5px,2px)}45%{transform:translate(4px,-2px)}70%{transform:translate(-2px,1px)}}',
       /* M4 新規表示 */
-      '.gachafx-newbadge{position:absolute;top:10px;left:10px;z-index:5;background:linear-gradient(110deg,#ff5f8f,#ffb84d);color:#fff;font-weight:900;font-size:15px;letter-spacing:.14em;padding:5px 12px;border-radius:999px;box-shadow:0 0 16px #ff8a5c99;pointer-events:none;animation:gachafxNewPop .5s cubic-bezier(.2,1.4,.4,1) both}',
+      '.gachafx-newbadge{position:absolute;top:10px;right:10px;z-index:5;background:linear-gradient(110deg,#ff5f8f,#ffb84d);color:#fff;font-weight:900;font-size:15px;letter-spacing:.14em;padding:5px 12px;border-radius:999px;box-shadow:0 0 16px #ff8a5c99;pointer-events:none;animation:gachafxNewPop .5s cubic-bezier(.2,1.4,.4,1) both}',
       '@keyframes gachafxNewPop{0%{transform:scale(.4) rotate(-10deg);opacity:0}100%{transform:scale(1) rotate(-6deg);opacity:1}}',
       '.gachafx-newflare{position:absolute;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 36%,#ff8a5c55 0%,transparent 70%)}',
       /* M5 ちび登場 */
@@ -186,7 +186,7 @@
       '@keyframes gachafxMiniIn{0%{transform:translateY(14px) scale(.92);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}',
       '.recruit-mini-card.gachafx-best{box-shadow:0 0 0 2px var(--mini-color,#d8a953),0 0 22px var(--mini-color,#d8a953);transform:scale(1.05);z-index:2;position:relative}',
       '.recruit-mini-card.gachafx-isnew small{color:#e0497a;font-weight:800}',
-      '.recruit-mini-card.gachafx-isnew:after{content:"NEW";position:absolute;top:4px;left:4px;background:linear-gradient(110deg,#ff5f8f,#ffb84d);color:#fff;font-size:9px;font-weight:900;letter-spacing:.08em;padding:2px 6px;border-radius:999px}',
+      '.recruit-mini-card.gachafx-isnew:after{content:"NEW";position:absolute;top:4px;right:4px;background:linear-gradient(110deg,#ff5f8f,#ffb84d);color:#fff;font-size:9px;font-weight:900;letter-spacing:.08em;padding:2px 6px;border-radius:999px}',
       '.recruit-mini-card{position:relative}',
       /* 項目5(Ver.1.09.3.8): 結果一覧で SSR/UR のカードをキラキラさせる（URは強め） */
       '.gachafx-tw{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff7dd;box-shadow:0 0 9px 3px var(--mini-color,#ffd98a);opacity:0;pointer-events:none;animation:gachafxTwinkle 1.7s ease-in-out infinite}',
