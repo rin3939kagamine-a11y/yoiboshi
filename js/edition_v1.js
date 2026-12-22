@@ -7,7 +7,7 @@
  const ED=window.YOIBOSHI_EDITION;
  if(ED!=='trial'&&ED!=='debug')return;
  const TRIAL_LAST_CHAPTER=10;
- const LAST_CHAPTER=70;
+ const LAST_CHAPTER=167;
 
  // 物語IDが何章のものかを調べる（分からないものは null）
  function storyChapter(id){
