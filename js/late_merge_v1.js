@@ -460,6 +460,37 @@ function mergeLateChapters(){
  if(typeof CHAPTER157_STORIES!=='undefined')Object.assign(CHAPTER_STORIES,CHAPTER157_STORIES);
  if(typeof CHAPTER157_QUESTS!=='undefined')for(const q of CHAPTER157_QUESTS){if(q&&q.id&&!QUEST_BY_ID[q.id]){QUESTS.push(q);QUEST_BY_ID[q.id]=q;}}
  if(typeof CHAPTER157_INVESTIGATION_CASES!=='undefined'&&typeof INVESTIGATION_CASES!=='undefined')Object.assign(INVESTIGATION_CASES,CHAPTER157_INVESTIGATION_CASES);
+ /* Ver.1.09.4.0: 第3章「白い獣の面」（第158〜167章）。 */
+ if(typeof CHAPTER158_STORIES!=='undefined')Object.assign(CHAPTER_STORIES,CHAPTER158_STORIES);
+ if(typeof CHAPTER158_QUESTS!=='undefined')for(const q of CHAPTER158_QUESTS){if(q&&q.id&&!QUEST_BY_ID[q.id]){QUESTS.push(q);QUEST_BY_ID[q.id]=q;}}
+ if(typeof CHAPTER158_INVESTIGATION_CASES!=='undefined'&&typeof INVESTIGATION_CASES!=='undefined')Object.assign(INVESTIGATION_CASES,CHAPTER158_INVESTIGATION_CASES);
+ if(typeof CHAPTER159_STORIES!=='undefined')Object.assign(CHAPTER_STORIES,CHAPTER159_STORIES);
+ if(typeof CHAPTER159_QUESTS!=='undefined')for(const q of CHAPTER159_QUESTS){if(q&&q.id&&!QUEST_BY_ID[q.id]){QUESTS.push(q);QUEST_BY_ID[q.id]=q;}}
+ if(typeof CHAPTER159_INVESTIGATION_CASES!=='undefined'&&typeof INVESTIGATION_CASES!=='undefined')Object.assign(INVESTIGATION_CASES,CHAPTER159_INVESTIGATION_CASES);
+ if(typeof CHAPTER160_STORIES!=='undefined')Object.assign(CHAPTER_STORIES,CHAPTER160_STORIES);
+ if(typeof CHAPTER160_QUESTS!=='undefined')for(const q of CHAPTER160_QUESTS){if(q&&q.id&&!QUEST_BY_ID[q.id]){QUESTS.push(q);QUEST_BY_ID[q.id]=q;}}
+ if(typeof CHAPTER160_INVESTIGATION_CASES!=='undefined'&&typeof INVESTIGATION_CASES!=='undefined')Object.assign(INVESTIGATION_CASES,CHAPTER160_INVESTIGATION_CASES);
+ if(typeof CHAPTER161_STORIES!=='undefined')Object.assign(CHAPTER_STORIES,CHAPTER161_STORIES);
+ if(typeof CHAPTER161_QUESTS!=='undefined')for(const q of CHAPTER161_QUESTS){if(q&&q.id&&!QUEST_BY_ID[q.id]){QUESTS.push(q);QUEST_BY_ID[q.id]=q;}}
+ if(typeof CHAPTER161_INVESTIGATION_CASES!=='undefined'&&typeof INVESTIGATION_CASES!=='undefined')Object.assign(INVESTIGATION_CASES,CHAPTER161_INVESTIGATION_CASES);
+ if(typeof CHAPTER162_STORIES!=='undefined')Object.assign(CHAPTER_STORIES,CHAPTER162_STORIES);
+ if(typeof CHAPTER162_QUESTS!=='undefined')for(const q of CHAPTER162_QUESTS){if(q&&q.id&&!QUEST_BY_ID[q.id]){QUESTS.push(q);QUEST_BY_ID[q.id]=q;}}
+ if(typeof CHAPTER162_INVESTIGATION_CASES!=='undefined'&&typeof INVESTIGATION_CASES!=='undefined')Object.assign(INVESTIGATION_CASES,CHAPTER162_INVESTIGATION_CASES);
+ if(typeof CHAPTER163_STORIES!=='undefined')Object.assign(CHAPTER_STORIES,CHAPTER163_STORIES);
+ if(typeof CHAPTER163_QUESTS!=='undefined')for(const q of CHAPTER163_QUESTS){if(q&&q.id&&!QUEST_BY_ID[q.id]){QUESTS.push(q);QUEST_BY_ID[q.id]=q;}}
+ if(typeof CHAPTER163_INVESTIGATION_CASES!=='undefined'&&typeof INVESTIGATION_CASES!=='undefined')Object.assign(INVESTIGATION_CASES,CHAPTER163_INVESTIGATION_CASES);
+ if(typeof CHAPTER164_STORIES!=='undefined')Object.assign(CHAPTER_STORIES,CHAPTER164_STORIES);
+ if(typeof CHAPTER164_QUESTS!=='undefined')for(const q of CHAPTER164_QUESTS){if(q&&q.id&&!QUEST_BY_ID[q.id]){QUESTS.push(q);QUEST_BY_ID[q.id]=q;}}
+ if(typeof CHAPTER164_INVESTIGATION_CASES!=='undefined'&&typeof INVESTIGATION_CASES!=='undefined')Object.assign(INVESTIGATION_CASES,CHAPTER164_INVESTIGATION_CASES);
+ if(typeof CHAPTER165_STORIES!=='undefined')Object.assign(CHAPTER_STORIES,CHAPTER165_STORIES);
+ if(typeof CHAPTER165_QUESTS!=='undefined')for(const q of CHAPTER165_QUESTS){if(q&&q.id&&!QUEST_BY_ID[q.id]){QUESTS.push(q);QUEST_BY_ID[q.id]=q;}}
+ if(typeof CHAPTER165_INVESTIGATION_CASES!=='undefined'&&typeof INVESTIGATION_CASES!=='undefined')Object.assign(INVESTIGATION_CASES,CHAPTER165_INVESTIGATION_CASES);
+ if(typeof CHAPTER166_STORIES!=='undefined')Object.assign(CHAPTER_STORIES,CHAPTER166_STORIES);
+ if(typeof CHAPTER166_QUESTS!=='undefined')for(const q of CHAPTER166_QUESTS){if(q&&q.id&&!QUEST_BY_ID[q.id]){QUESTS.push(q);QUEST_BY_ID[q.id]=q;}}
+ if(typeof CHAPTER166_INVESTIGATION_CASES!=='undefined'&&typeof INVESTIGATION_CASES!=='undefined')Object.assign(INVESTIGATION_CASES,CHAPTER166_INVESTIGATION_CASES);
+ if(typeof CHAPTER167_STORIES!=='undefined')Object.assign(CHAPTER_STORIES,CHAPTER167_STORIES);
+ if(typeof CHAPTER167_QUESTS!=='undefined')for(const q of CHAPTER167_QUESTS){if(q&&q.id&&!QUEST_BY_ID[q.id]){QUESTS.push(q);QUEST_BY_ID[q.id]=q;}}
+ if(typeof CHAPTER167_INVESTIGATION_CASES!=='undefined'&&typeof INVESTIGATION_CASES!=='undefined')Object.assign(INVESTIGATION_CASES,CHAPTER167_INVESTIGATION_CASES);
  /* Ver.1.09.4: 後から合体したケースにも、手がかり題名と地点名の重なり解消を適用する。 */
  if(typeof normalizeInvestigationClueTitles==='function'&&typeof INVESTIGATION_CASES!=='undefined')for(const cd of Object.values(INVESTIGATION_CASES))normalizeInvestigationClueTitles(cd);
 }
