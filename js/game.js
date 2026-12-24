@@ -1702,7 +1702,7 @@ const PROLOGUE=[
    {who:'aoi',title:'葵の申し出',text:'「……{name}さん。私は解析役のつもりでしたけど、現場に出る以上、私も力をお貸しします。いざというときに、見ているだけではいたくないので。」'},
    {who:'akane',title:'朱音の申し出',text:'「私も！　避難誘導だけじゃなくて、いざってときは前に出るよ。住民さんを守るのが、私の仕事だからね！」'},
    {who:'narrator',title:'信じられる仲間',text:'あなたは四人の申し出を受け止め、心から力を貸してほしいと思った。星灯は、その想いに応えるように明るさを増す。'},
-   {who:'narrator',title:'はじめて灯る想い',text:'あなたが星灯を掲げると、ももか、みるく、葵、朱音の胸元に、小さな光が一つずつ灯った。色も温かさも、それぞれ違う。',light:[{id:'momoka',color:'#ff8fbf'},{id:'milku',color:'#d9b46c'},{id:'aoi',color:'#e6eeff'},{id:'akane',color:'#ffa040'}]},
+   {who:'narrator',title:'はじめて灯る想い',text:'あなたが星灯を掲げると、ももか、みるく、葵、朱音の胸元に、小さな光が一つずつ灯った。色も温かさも、それぞれ違う。',light:[{id:'momoka',color:'#ff8fbf'},{id:'milku',color:'#d9b46c'},{id:'aoi',color:'#e6eeff'},{id:'akane',color:'#ffa040'}],cg:{src:'assets/ART_V2/cg/prologue_tomosu.webp',alt:'星灯を掲げると、ももかの胸元にピンクの灯火がともる'}},
    {who:'momoka',title:'ももかの灯火',text:'「わあ、ピンク色！　商店街のみんなを笑顔にしたいって思ったら、こんな光になったよ！」'},
    {who:'milku',title:'みるくの灯火',text:'「私のは、淹れたてのお茶みたいな温かい色……。不安な人に、ほっとしてほしい気持ちが、形になったんですね。」'},
    {who:'akane',title:'朱音の灯火',text:'「オレンジだ！　夕焼けの色。防災無線の、帰りのチャイムが鳴る時間の色だね。」'},

@@ -1,6 +1,8 @@
 /* Ver.1.09.4.5: 物語の演出。
    - item：その行で、渡された物などの絵をカードで見せる（{src,name,caption}）。「受け取る」を押すまで先へ進まない。
    - light：その行で「星灯を掲げる」ボタンを出し、押すと灯された人の灯火が、その人の色で灯る（[{id,color,label}]）。
+   - cg：light と一緒に書くと、ボタンを押したあとに一枚絵（CG）を全画面で見せる（{src,alt}）。
+     絵のファイルがまだ無いときは、ふつうの light の演出になる（Ver.1.09.4.6）。
    プロローグと通常の物語の両方で動く。オート・スキップ中は止めない。 */
 (function(){
  const DONE=new Set();
@@ -49,9 +51,19 @@
       <span class="sfx-orb-glow"></span><img src="${esc(icon(p.id))}" alt=""><em>${esc(p.label||personName(p.id))}</em></div>`).join('')}</div>
     <button type="button" class="sfx-btn sfx-raise"><span class="sfx-star">✦</span>星灯を掲げる</button>
     <small>みんなの想いに応えて、星灯を掲げよう</small></div>`;
+   let cgOk=false;
+   if(c.line.cg&&c.line.cg.src){const im=new Image();im.onload=()=>{cgOk=true};im.src=c.line.cg.src;}
    layer.querySelector('button').addEventListener('click',e=>{
     e.stopPropagation();
-    if(layer.classList.contains('sfx-lit'))return;
+    if(layer.classList.contains('sfx-lit')||layer.classList.contains('sfx-cgmode'))return;
+    if(cgOk){
+     layer.classList.add('sfx-cgmode');sound('affection');setTimeout(()=>sound('gacha'),500);
+     const cg=document.createElement('div');cg.className='sfx-cg';
+     cg.innerHTML=`<img src="${esc(c.line.cg.src)}" alt="${esc(c.line.cg.alt||'')}"><span class="sfx-cg-hint">タップで続ける</span>`;
+     layer.appendChild(cg);
+     setTimeout(()=>cg.addEventListener('click',ev=>{ev.stopPropagation();finish(c.key,0);},{once:true}),900);
+     return;
+    }
     layer.classList.add('sfx-lit');sound('affection');
     setTimeout(()=>sound('gacha'),people.length*180+250);
     finish(c.key,people.length*180+1500);
@@ -86,6 +98,14 @@
  .sfx-orb img{position:relative;width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.5);background:rgba(20,24,50,.7)}
  .sfx-orb em{font-style:normal;font-size:12px;font-weight:700}
  .sfx-orb-glow{position:absolute;top:32px;left:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 var(--c);opacity:0}
+ .sfx-cgmode{padding:0}
+ .sfx-cgmode .sfx-light{opacity:0;transition:opacity .3s}
+ .sfx-cg{position:fixed;inset:0;z-index:9001;display:flex;align-items:center;justify-content:center;background:#05060c;pointer-events:auto;animation:sfxCgIn 1.2s ease}
+ .sfx-cg img{width:100%;height:100%;object-fit:contain;animation:sfxCgZoom 6s ease-out forwards}
+ .sfx-cg-hint{position:absolute;bottom:18px;right:22px;font-size:13px;color:#fff6dc;opacity:0;text-shadow:0 1px 4px #000;animation:sfxHint 1s ease 1.2s forwards}
+ @keyframes sfxCgIn{0%{opacity:0;filter:brightness(3)}40%{opacity:1;filter:brightness(1.8)}100%{opacity:1;filter:none}}
+ @keyframes sfxCgZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+ @keyframes sfxHint{to{opacity:.85}}
  .sfx-raise{font-size:17px;padding:14px 30px;animation:sfxBeat 1.6s ease-in-out infinite}
  .sfx-star{margin-right:6px}
  .sfx-lit .sfx-raise{animation:none;opacity:0;transform:scale(.9);transition:all .4s}
