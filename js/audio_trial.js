@@ -2,13 +2,13 @@
 // All loaded files remain in this browser tab only: no save key or network transfer.
 const AudioTrial = (() => {
   const labels = Object.freeze({
-    bgm: Object.freeze({home:'ホーム',daily:'日常・交流',story:'ストーリー',sad:'悲しい場面',battle:'通常戦闘',boss:'ボス戦',map:'街の探索'}),
+    bgm: Object.freeze({title:'タイトル',home:'ホーム',daily:'日常・交流',story:'ストーリー',sad:'悲しい場面',battle:'通常戦闘',boss:'ボス戦',map:'街の探索'}),
     sfx: Object.freeze({tap:'通常タップ',confirm:'決定',cancel:'キャンセル',page:'セリフ送り',affection:'親密度上昇',gacha:'ガチャ',victory:'戦闘勝利',defeat:'戦闘敗北',hit:'攻撃命中'})
   });
   const slots = Object.create(null);
   // Bundled trial BGM is preset as candidate A. Candidate B can be loaded privately.
   const bundledNames = Object.freeze({
-    bgm:{home:'静かな夜長に',daily:'人類救済部ボツ01',story:'記憶の欠片をなぞって',sad:'海辺のセレナーデ',battle:'Assault Mission',boss:'戦闘系06',map:'海辺の街'},
+    bgm:{title:'星灯（タイトル）',home:'星灯（ホーム）',daily:'人類救済部ボツ01',story:'記憶の欠片をなぞって',sad:'海辺のセレナーデ',battle:'星灯（通常戦闘）',boss:'戦闘系06',map:'海辺の街'},
     sfx:{tap:'Kenney / select_002',confirm:'Kenney / confirmation_002',cancel:'Kenney / back_002',page:'Kenney / tick_001',affection:'Kenney / maximize_005',gacha:'Kenney / glass_004',victory:'Kenney / confirmation_004',defeat:'Kenney / error_003',hit:'Kenney / impactPunch_heavy_000'}
   });
   let opened = false, message = '';
@@ -48,11 +48,11 @@ const AudioTrial = (() => {
   }
   function panelContents(){
     return `<header class="audio-trial-heading"><h4>音声テスト（候補A/B比較）</h4><button class="btn outline mini" type="button" onclick="AudioTrial.toggle()">閉じる</button></header>
-      <p class="desc">BGM7曲とKenneyのCC0素材を使ったSE9種類を候補Aに登録済みです。別の音と比較する場合は候補Bに音声ファイルを読み込んでください。音量・ミュートは上の設定を使用します。</p>
+      <p class="desc">BGM8曲とKenneyのCC0素材を使ったSE9種類を候補Aに登録済みです。別の音と比較する場合は候補Bに音声ファイルを読み込んでください。音量・ミュートは上の設定を使用します。</p>
       <p class="desc"><strong>テスト音源はセーブされません。</strong> ページを再読み込みすると読み込み・選択状態は消えます。ゲームのセーブには影響しません。利用権のある音源だけを指定してください。</p>
       <div class="audio-trial-actions"><button class="btn outline mini" type="button" onclick="AudioTrial.stop()">BGM停止</button><button class="btn outline mini" type="button" onclick="AudioTrial.restore()">現在のゲーム場面のBGMに戻す</button></div>
       <p role="status" class="audio-trial-message" aria-live="polite">${escape(message)}</p>
-      <details open><summary>BGM（7場面）</summary><div class="audio-trial-list">${Object.keys(labels.bgm).map(k=>row('bgm',k)).join('')}</div></details>
+      <details open><summary>BGM（8場面）</summary><div class="audio-trial-list">${Object.keys(labels.bgm).map(k=>row('bgm',k)).join('')}</div></details>
       <details><summary>効果音（9種類）</summary><div class="audio-trial-list">${Object.keys(labels.sfx).map(k=>row('sfx',k)).join('')}</div></details>`;
   }
   function toggle(){opened=!opened; if(!opened){AudioDirector.sync(currentAudioContext());} render();}

@@ -2,7 +2,7 @@
 // SFX: Kenney Interface Sounds / Impact Sounds (CC0); not Sound Effect Lab or synthetic placeholders.
 // Empty/missing files are intentionally silent. Do not change ART or save keys.
 const AUDIO_ASSETS = {
-  bgm: {home:'assets/audio/home.mp3', daily:'assets/audio/daily.mp3', story:'assets/audio/story.mp3', sad:'assets/audio/sad.mp3', battle:'assets/audio/battle.mp3', boss:'assets/audio/boss.mp3', dungeon:'assets/audio/dungeon_keiba_king.mp3?v=20261204-dungeon-bgm', sakuya_boss:'assets/audio/sakuya_boss.mp3?v=0.34.63.0', ibuki_boss:'assets/audio/ibuki_boss.mp3?v=0.34.63.0', haruka_boss:'assets/audio/haruka_boss.mp3',tokoyo_boss:'assets/audio/tokoyo_boss_harbor_sovereign.mp3',shion_boss:'assets/audio/shion_boss_titanium_heat.mp3?v=1.01.2.0',touko_boss:'assets/audio/touko_boss_sacrum_carcerem.mp3?v=1.01.2.0',enju_boss:'assets/audio/enju_boss_crimson_moon.mp3?v=1.01.3.0', aoi_boss:'assets/audio/aoi_boss_mahogany_ledger.mp3', ruri_boss:'assets/audio/ruri_boss.mp3?v=20261109-ruri-v1', saya_boss:'assets/audio/saya_boss.mp3?v=0.50.6.0', map:'assets/audio/map.mp3'},
+  bgm: {title:'assets/audio/title_hoshitomoshibi.mp3', home:'assets/audio/home_hoshitomoshibi.mp3', daily:'assets/audio/daily.mp3', story:'assets/audio/story.mp3', sad:'assets/audio/sad.mp3', battle:'assets/audio/battle_hoshitomoshibi.mp3', boss:'assets/audio/boss.mp3', dungeon:'assets/audio/dungeon_keiba_king.mp3?v=20261204-dungeon-bgm', sakuya_boss:'assets/audio/sakuya_boss.mp3?v=0.34.63.0', ibuki_boss:'assets/audio/ibuki_boss.mp3?v=0.34.63.0', haruka_boss:'assets/audio/haruka_boss.mp3',tokoyo_boss:'assets/audio/tokoyo_boss_harbor_sovereign.mp3',shion_boss:'assets/audio/shion_boss_titanium_heat.mp3?v=1.01.2.0',touko_boss:'assets/audio/touko_boss_sacrum_carcerem.mp3?v=1.01.2.0',enju_boss:'assets/audio/enju_boss_crimson_moon.mp3?v=1.01.3.0', aoi_boss:'assets/audio/aoi_boss_mahogany_ledger.mp3', ruri_boss:'assets/audio/ruri_boss.mp3?v=20261109-ruri-v1', saya_boss:'assets/audio/saya_boss.mp3?v=0.50.6.0', map:'assets/audio/map.mp3'},
   sfx: {tap:'assets/audio/sfx/tap.mp3', confirm:'assets/audio/sfx/confirm.mp3', cancel:'assets/audio/sfx/cancel.mp3', page:'assets/audio/sfx/page.mp3', affection:'assets/audio/sfx/affection.mp3', gacha:'assets/audio/sfx/gacha.mp3', victory:'assets/audio/sfx/victory.mp3', defeat:'assets/audio/sfx/defeat.mp3', hit:'assets/audio/sfx/hit.mp3'}
 };
 const AUDIO_SCENE_CUES = Object.freeze({
@@ -34,12 +34,32 @@ function validAudioSettings(v){const x=v&&typeof v==='object'&&!Array.isArray(v)
 }
 const AudioDirector=(()=>{
  let getSettings=()=>({bgm:50,sfx:60,muted:false}),unlocked=false,desired='',active='',activeSource='',music=null,fadeTimer=0,generation=0;
+ let duckCount=0,duckFactor=1,duckTimer=0;
  const history=[];const brokenSources=new Set();const maxHistory=1000;let lastHit=0;
  const config=()=>validAudioSettings(getSettings());
  const source=(group,name)=>typeof AUDIO_ASSETS[group]?.[name]==='string'?AUDIO_ASSETS[group][name].trim():'';
  const trace=(kind,name,detail)=>{history.push({kind,name,detail:detail||'',time:Date.now()});if(history.length>maxHistory)history.shift();};
  const stopFade=()=>{if(fadeTimer){clearInterval(fadeTimer);fadeTimer=0;}};
- const volume=(type)=>{const s=config();return s.muted?0:(type==='bgm'?s.bgm:s.sfx)/100;};
+ const volume=(type)=>{const s=config();return s.muted?0:(type==='bgm'?s.bgm*duckFactor:s.sfx)/100;};
+ // Voice ducking: while any home voice plays, BGM drops to half (-6dB) and
+ // returns over ~250ms. Counted so overlapping voice players do not unduck
+ // early. The factor is folded into volume('bgm'), so the fade-in timer and
+ // duck animation never fight over the same value: fade reads volume(),
+ // and the duck animation only writes volume when no fade is running.
+ function duck(on){
+   duckCount=Math.max(0,duckCount+(on?1:-1));
+   const target=duckCount>0?0.5:1;
+   if(duckTimer){clearInterval(duckTimer);duckTimer=0;}
+   const from=duckFactor,started=Date.now(),duration=250;
+   if(from===target){if(music&&!fadeTimer)music.volume=volume('bgm');return;}
+   const update=()=>{
+     const t=Math.min(1,(Date.now()-started)/duration);
+     duckFactor=from+(target-from)*t;
+     if(music&&!fadeTimer)music.volume=volume('bgm');
+     if(t>=1){clearInterval(duckTimer);duckTimer=0;}
+   };
+   duckTimer=setInterval(update,25);update();
+ }
  const safePlay=a=>{try{const p=a.play();if(p&&typeof p.catch==='function')p.catch(()=>{/* blocked, missing, unsupported: silent */});}catch(e){/* silent */}};
  // Play exactly one BGM at a time: stop/release the previous element BEFORE
  // starting the next. The former overlapping crossfade could leave an orphaned
@@ -95,6 +115,7 @@ const AudioDirector=(()=>{
      bossEncounter&&questId==='q46'?'ruri_boss':
      bossEncounter&&['q565','q577','q589','q625','q632','q649','q685','q697','q745','q757','q805','q811','q853','q865','q889','q907','q911','q915','q919','q923','q948','q964'].includes(questId)?'boss':
      (questId==='q6'||questId==='q12')?'boss':'battle';
+   else if(view==='title'||view==='opening'||view==='nameEntry'||view==='nameGreeting')key='title';
    else if(view==='city'||view==='investigation')key='map';
    else if(view==='talk'||view==='date'||view==='notebook')key='daily';
    else if(view==='story'||view==='prologue')key=audioSceneBgm(view==='prologue'?'prologue':storyId,Number(step)||0);
@@ -129,6 +150,6 @@ const AudioDirector=(()=>{
    document.addEventListener('visibilitychange',()=>{if(music){if(document.hidden)music.pause();else if(unlocked)safePlay(music)}});
  }
  function stopBgm(){stopFade();++generation;desired='';active='';activeSource='';releaseMusic(music);music=null;}
- return Object.freeze({stopBgm,configure(fn){getSettings=fn;},install,unlock,sync,setBgm,sfx,applySettings,sceneBgm:audioSceneBgm,
+ return Object.freeze({stopBgm,configure(fn){getSettings=fn;},install,unlock,sync,setBgm,sfx,applySettings,duck,sceneBgm:audioSceneBgm,
    snapshot(){return {unlocked,desired,active,volume:config(),events:history.slice()}}});
 })();
