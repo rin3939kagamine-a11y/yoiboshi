@@ -20,7 +20,7 @@
  function resolve(e,ctx={}){
    if(!e)return null;
    if(e.kind==='boss'&&Object.prototype.hasOwnProperty.call(dedicated,String(ctx.qid||'')))return {src:'assets/enemies/'+dedicated[String(ctx.qid)]+'.webp',catalogueId:null,kind:'boss'}; // 第3〜11話ボスは専用の絵を使う
-   if(e.kind==='cage')return {src:'assets/enemies/echo_cage.webp',catalogueId:null,kind:'cage'}; // 残響の檻は専用の絵を使う
+   if(e.kind==='cage')return {src:'assets/enemies/echo_cage_fade.webp?v=1',catalogueId:null,kind:'cage'}; // 残響の檻は専用の絵を使う
    // 名前つき擬似体: 依頼名を持つのはエリート（最終ウェーブ最終枠）だけなので、名前引きはエリートに限る
    if(e.elite&&e.name){
      const qidStr=String(ctx.qid||'');
@@ -47,7 +47,7 @@
    const slot=Math.max(0,parseInt(ctx.index,10)||0);
    const seed=(quest*13+wave*7+slot*3+(e.elite?17:0));
    const asset=pool[safeIndex(seed,pool.length)];
-   return {src:'assets/enemies/zankyo/'+asset+'.webp?v=0.50.7.0',catalogueId:asset,kind};
+   return {src:'assets/enemies/zankyo/'+asset+(e.kind==='boss'?'_stand':'')+'.webp?v=1.09.5.0',catalogueId:asset,kind};
  }
  window.YoiEnemyArt=Object.freeze({resolve,groups:pools,total:all.length});
 })();

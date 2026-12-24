@@ -32,7 +32,7 @@ const Q12HD=Object.freeze({
  },
  enemyFace(e){
   if(e.kind==='boss')return '<img class="v025-foe-art" src="assets/enemies/boss_stand/sakuya.webp" alt="">';
-  if(e.kind==='cage')return '<img class="v025-cage-art" src="assets/enemies/echo_cage.webp" alt="">';
+  if(e.kind==='cage')return '<img class="v025-cage-art" src="assets/enemies/echo_cage_fade.webp?v=1" alt="">';
   return e.icon||'✧';
  },
  update(b){

@@ -90,7 +90,7 @@
    ult:{name:'待ちぼうけの灯',warn:'若葉の残響の呼び声に応えて、路地の残響が沙耶へ向かっていく……！',mul:1.6},
    retort:[['aoi','「この呼び声の間合い、私が解析します！」'],['momoka','「やめて、やよいさんの声で……！」'],['you','「必ず、本物を迎えに行く。」']],
    defeat:'「……ただ……い……。」'},
-  q45:{id:'yayoi_dark',name:'黒い灯のやよい',title:'受付帳',art:'assets/enemies/yayoi_dark.webp',hp:2.1,
+  q45:{id:'yayoi_dark',name:'黒い灯のやよい',title:'受付帳',art:'assets/enemies/yayoi_dark_fade.webp',hp:2.1,
    intro:'「わからない……わからないなら、全部、お引き取りいただくしかありません！」',
    hp75:'「この字……わたしの、字……。」',
    hp50:'「お茶、六人分……？ 誰の……？」',
