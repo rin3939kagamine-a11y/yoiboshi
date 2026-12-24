@@ -16,28 +16,37 @@
       return (Number(v.sfx) || 0) / 100;
     }catch(e){ return 0; }
   }
+  var ducking = false;
+  function duckBgm(on){
+    if(ducking === !!on) return;
+    ducking = !!on;
+    try{ if(typeof AudioDirector !== 'undefined' && AudioDirector.duck) AudioDirector.duck(ducking); }catch(e){}
+  }
   var player = null;
   var playing = false;
   function play(path){
     var v = volume();
     if(v <= 0 || !path){
+      duckBgm(false);
       if(player){ try{ player.pause(); }catch(e){} }
       playing = false;
       return;
     }
     try{
-      if(!player) player = new Audio();
+      if(!player){ player = new Audio(); player.addEventListener('ended', function(){ duckBgm(false); }); }
       try{ player.pause(); player.currentTime = 0; }catch(e){}
       player.src = path;
       player.volume = v;
       playing = true;
+      duckBgm(true);
       var p = player.play();
-      if(p && typeof p.catch === 'function') p.catch(function(){});
+      if(p && typeof p.catch === 'function') p.catch(function(){ duckBgm(false); });
     }catch(e){/* silent */}
   }
   function stopHomeVoice(){
     if(!playing || !player) return;
     try{ player.pause(); player.currentTime = 0; }catch(e){}
+    duckBgm(false);
     playing = false;
     lastLine = '';
   }
