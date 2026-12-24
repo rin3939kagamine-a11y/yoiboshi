@@ -1699,12 +1699,15 @@ const PROLOGUE=[
    {who:'momoka',title:'一緒に、出かけよう',text:'「えへへ。さっそく最初のお仕事だね！　私も一緒に行っていい？」'},
    {who:'aoi',title:'聞き込みの準備',text:'「お店の方のお話と、残っている記録。両方を合わせれば、残響の位置を絞れます。まずは商店街へ行きましょう。」'},
    {who:'milku',title:'音の記憶',text:'「私にも手伝えることがあれば、言ってください。」'},
-   {who:'narrator',title:'信じられる仲間',text:'あなたは二人の申し出を受け止め、心から力を貸してほしいと思った。星灯は、その想いに応えるように明るさを増す。'},
-   {who:'narrator',title:'はじめて灯る想い',text:'あなたが星灯を掲げると、ももかとみるくの胸元に、小さな光が一つずつ灯った。色も温かさも、それぞれ違う。少し遅れて、記録を取っていた葵の胸元にも、細く白い光がともった。'},
+   {who:'aoi',title:'葵の申し出',text:'「……{name}さん。私は解析役のつもりでしたけど、現場に出る以上、私も力をお貸しします。いざというときに、見ているだけではいたくないので。」'},
+   {who:'akane',title:'朱音の申し出',text:'「私も！　避難誘導だけじゃなくて、いざってときは前に出るよ。住民さんを守るのが、私の仕事だからね！」'},
+   {who:'narrator',title:'信じられる仲間',text:'あなたは四人の申し出を受け止め、心から力を貸してほしいと思った。星灯は、その想いに応えるように明るさを増す。'},
+   {who:'narrator',title:'はじめて灯る想い',text:'あなたが星灯を掲げると、ももか、みるく、葵、朱音の胸元に、小さな光が一つずつ灯った。色も温かさも、それぞれ違う。'},
    {who:'momoka',title:'ももかの灯火',text:'「わあ、ピンク色！　商店街のみんなを笑顔にしたいって思ったら、こんな光になったよ！」'},
    {who:'milku',title:'みるくの灯火',text:'「私のは、淹れたてのお茶みたいな温かい色……。不安な人に、ほっとしてほしい気持ちが、形になったんですね。」'},
-   {who:'aoi',title:'葵の灯火',text:'「……私にも、灯っています。月白の光……。解析役のつもりだったんですけど。」'},
-   {who:'aoi',title:'ふたりの灯火',text:'「灯火が安定しました。{name}さんの星灯がそばにあれば、私たちも残響の中で戦えます。現場では私が記録と解析をしますが、いざというときは、私の灯火も使ってくださいね。」'},
+   {who:'akane',title:'朱音の灯火',text:'「オレンジだ！　夕焼けの色。防災無線の、帰りのチャイムが鳴る時間の色だね。」'},
+   {who:'aoi',title:'葵の灯火',text:'「……月白の光。私の灯火は、こんな色なんですね。」'},
+   {who:'aoi',title:'みんなの灯火',text:'「灯火が安定しました。{name}さんの星灯がそばにあれば、私たちも残響の中で戦えます。現場では私が記録と解析をしますが、いざというときは、私の灯火も使ってくださいね。」'},
    {who:'narrator',title:'商店街へ',text:'葵、朱音、ももか、みるく、そして新しい責任者。音が鳴りはじめる夕方を待って、五人は商店街へ向かった。'},
    {who:'narrator',title:'物語の始まり',text:'何でもない一日のはずだった。でも、あなたたちはまだ知らない。宵星市の夕暮れに、いくつもの過去が眠っていることを。'},
    {who:'narrator',title:'はじめての依頼',text:'商店街の時計音――相談室に届いた最初の依頼を、確かめに行こう。'}
@@ -1923,7 +1926,10 @@ const CHAPTER_STORIES={...(typeof YAYOI_STORIES_V108319!=='undefined'?YAYOI_STOR
    {who:'aoi',text:'「黒板に文字が現れるという報告はあります。でも、誰が何のために残したのかは、まだ分かりません。」'},
    {who:'chinatsu',text:'「……そっか。昔を知ってるからって、今のここが分かるわけじゃないよね。」'},
    {who:'you',text:'「一緒に確かめよう。」'},
-   {who:'chinatsu',text:'「うん。まずはちゃんと調べよっか。……責任者くん、足元には気をつけてね。」'}
+   {who:'chinatsu',text:'「うん。まずはちゃんと調べよっか。……責任者くん、足元には気をつけてね。」'},
+   {who:'chinatsu',text:'「それと……もし中で何か出てきたら、わたしも手伝いたいな。案内だけじゃなくて。」'},
+   {who:'narrator',title:'千夏の灯火',text:'千夏の申し出にうなずいて、あなたは星灯をかざした。千夏の胸元に、校庭の芝生みたいな、やわらかな緑の光が灯る。'},
+   {who:'chinatsu',text:'「わあ……あったかい。小学生のころの、休み時間の色だ。」'}
   ]},
   q5_lead:{title:'止まった観覧車・導入',place:'宵星臨海公園',requires:[],lines:[
    {who:'narrator',text:'夜の宵星臨海公園。閉園した遊園地の入口には、かつて客の列を区切っていた柵が残っていた。'},
@@ -2065,6 +2071,9 @@ q3_lead:{title:'消えない踏切の警報・導入',place:'東雲駅前',requi
    {who:'aoi',title:'方針を決めて',text:'branch'},
    {who:'aoi',title:'次の調査へ',text:'branch_followup'},
    {who:'akane',title:'市役所からの連絡',text:'「相談室のみんな、聞こえる？　同じ波形が、今度は東雲駅前で出たの！　まず駅前の避難誘導を始めるね！」'},
+   {who:'reina',title:'玲奈の申し出',text:'「{name}さん。駅前へ行く前に……私も、灯してもらえますか。次の現場から、見ているだけではいたくないので。」'},
+   {who:'narrator',title:'玲奈の灯火',text:'あなたが星灯を向けると、玲奈の胸元に、深い海のような青い光が、静かに灯った。'},
+   {who:'reina',title:'青い光',text:'「……冷たい色ですね。でも、遠くまでよく見える色です。」'},
    {who:'narrator',title:'第1章　増幅する残響',text:'ひとつだった異変は、街のあちこちにつながり始めた。答えのないまま、次の依頼が届く。'}
   ]},
  q3:{title:'消えない踏切の警報・後日談',place:'東雲駅前',requires:['q3'],lines:[
@@ -6148,7 +6157,7 @@ const INVESTIGATION_GENERIC_LINES=Object.freeze({
  reflect:['「もう一度、集めた情報を整理したいです。」','「この手がかりとの違いを覚えておきましょう。」','「次につなげられるよう、記録を残します。」']
 });
 // fix22: 推奨は「その調査で実際に役立つ特技を持つ」1〜2人だけに付ける（全員★の解消）
-const INVESTIGATION_RECOMMENDED=Object.freeze({q1:['momoka','milku'],q2:['momoka','reina'],q3:['reina','akane'],q4:['chinatsu','aoi'],q5:['aoi','milku'],q6:['aoi','nagi'],q7:['reina','chinatsu'],q8:['akane','reina'],q9:['nagi','reina'],q10:['aoi','milku'],q11:['akane','nagi'],q12:['akane','milku']});
+const INVESTIGATION_RECOMMENDED=Object.freeze({q1:['momoka','milku'],q2:['milku','aoi'],q3:['reina','akane'],q4:['chinatsu','aoi'],q5:['aoi','milku'],q6:['aoi','nagi'],q7:['reina','chinatsu'],q8:['akane','reina'],q9:['nagi','reina'],q10:['aoi','milku'],q11:['akane','nagi'],q12:['akane','milku']});
 const INVESTIGATION_RECOMMENDED_DEFAULT=Object.freeze(['milku','reina']);
 function investigationCompanionLine(st,q,kind='interview',index=0){
  if(kind==='reflect'&&typeof q.companionReflect?.[st.hero]==='string'&&q.companionReflect[st.hero].trim())return q.companionReflect[st.hero];
