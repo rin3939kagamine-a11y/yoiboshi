@@ -3547,3 +3547,36 @@ function readyStoryBackground(storyId,lineIndex){
   if(!STORY_BG_CACHE.has(path)) preloadStoryBackgroundFile(path);
   return STORY_BG_CACHE.get(path)?.state === 'ready' ? path : null;
 }
+
+/* Ver.1.09.5.4: 場所の名前と背景の絵が明らかに食い違っていた場面だけを、手持ちの背景で合うものに直す。
+   1行ごとに背景が指定されている場面はそのまま。 */
+(function(){
+  if(typeof resolveStoryBackground!=='function'||typeof storyBackgroundFile!=='function')return;
+  const base=resolveStoryBackground;
+  const RULES=[
+    {has:'相談室',from:'bg_soko_night',to:['soudan','night']},
+    {has:'エルムズ・市立病院',to:['shiyakusho','night']},
+    {has:'地下金庫',to:['hokan','night']},
+    {has:'エルムズ行きの船',to:['kaihin','dusk']},
+    {has:'小さなアパート',to:['studio','night']},
+    {has:'坑道',from:'bg_umisoko',to:['chika','dawn']}
+  ];
+  function placeOf(id){
+    try{const s=(typeof CHAPTER_STORIES!=='undefined'&&CHAPTER_STORIES[id])||(typeof romanceScript==='function'?romanceScript(id):null);return String(s&&s.place||'')}catch(_){return ''}
+  }
+  resolveStoryBackground=function(storyId,lineIndex){
+    const r=base(storyId,lineIndex);
+    try{
+      if(Number.isInteger(lineIndex)&&typeof romanceScript==='function'){const lb=romanceScript(storyId)?.lines?.[lineIndex]?.bg;if(typeof lb==='string'&&lb.trim())return r}
+      const place=placeOf(storyId); if(!place)return r;
+      const file=String(typeof r==='string'?r:(r&&(r.src||r.file||r.url))||'');
+      for(const rule of RULES){
+        if(!place.includes(rule.has))continue;
+        if(rule.from&&!file.includes(rule.from))continue;
+        const f=storyBackgroundFile(rule.to[0],rule.to[1]);
+        if(f)return f;
+      }
+    }catch(_){}
+    return r;
+  };
+})();
