@@ -1,4 +1,5 @@
 /* 2026-11-25: 1 new q6 R heroine; reuse existing standard role effects. */
-const NEW_UNIT_ROSTER_V1120=Object.freeze([{"id": "takagi_amu_work", "person": "takagi_amu", "title": "ビールジョッキのキャスト", "rarity": "R", "role": "attacker", "color": "#a87ca8", "gate": "q6", "s": ["あむの乾杯コール", "ビアガーデンの盛り上げ役"]}]);
-const NEW_UNIT_DESIGN_V1120=Object.freeze({"takagi_amu_work": {"skills": ["single", "rio_aoe_18"], "passive": ["v0950_attack", "底抜けの明るさ"]}});
-const NEW_UNIT_ARTWORK_V1120=Object.freeze(Object.fromEntries(NEW_UNIT_ROSTER_V1120.map(u=>[u.id,{portrait:'assets/ART_V2/full_body/'+u.person+'.webp'}])));
+const NEW_UNIT_ROSTER_V1120=Object.freeze([{"id": "takagi_amu_work", "person": "takagi_amu", "title": "ビールジョッキのキャスト", "rarity": "R", "role": "attacker", "color": "#a87ca8", "gate": "q6", "s": ["あむの乾杯コール", "ビアガーデンの盛り上げ役"]}, {"id": "takagi_amu_fest", "person": "takagi_amu", "title": "フェストの正装", "rarity": "SR", "role": "attacker", "color": "#a87ca8", "gate": "q6", "s": ["あむのフェストコール", "看板キャストの盛り上げ"]}]);
+const NEW_UNIT_DESIGN_V1120=Object.freeze({"takagi_amu_work": {"skills": ["single", "rio_aoe_18"], "passive": ["v0950_attack", "底抜けの明るさ"]}, "takagi_amu_fest": {"skills": ["single", "rio_aoe_18"], "passive": ["v0950_attack", "フェストの人気者"]}});
+const NEW_UNIT_ARTWORK_V1120_SR=Object.freeze({"takagi_amu_fest":{"portrait":"assets/UNIT_ART/takagi_amu_fest.webp?v=20261221-sr-v1120-b10"}});
+const NEW_UNIT_ARTWORK_V1120=Object.freeze({...Object.fromEntries(NEW_UNIT_ROSTER_V1120.map(u=>[u.id,{portrait:'assets/ART_V2/full_body/'+u.person+'.webp'}])),...NEW_UNIT_ARTWORK_V1120_SR});
