@@ -254,7 +254,11 @@ body.dlg-has-more .vn-menu-link{display:none!important}
 }
 .date-scene .story-dialogue.dlg-paged::before{bottom:56px}
 .v676-talk-dialog.dlg-paged::before{bottom:6px}
-.home-mock-v301 .mock-dialogue{position:relative}
+/* Ver.1.09.5.14: ここにあった .home-mock-v301 .mock-dialogue{position:relative} を削除。
+   styles.css の position:absolute（ヒーロー左下）を後勝ちで打ち消し、セリフ枠が
+   上部へ移って相談室パネルと重なっていた。ページ番号バッジ（::before）と ▼（::after）は
+   絶対配置のセリフ枠自体が基準になるので relative 化は不要。横画面は
+   home_landscape_v05010.css が position:relative!important を別途指定している。 */
 .home-mock-v301 .mock-dialogue.dlg-paged::before{
   content:attr(data-dlg-pages);position:absolute;right:26px;bottom:5px;
   font-size:9.5px;line-height:1;letter-spacing:.08em;color:#7d8aa3;pointer-events:none;
